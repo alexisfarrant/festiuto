@@ -1,18 +1,27 @@
-IF EXISTS DROP TABLE FAIT_PARTIE;
-IF EXISTS DROP TABLE ACCES;
-IF EXISTS DROP TABLE GROUPE_FAVORI;
-IF EXISTS DROP TABLE APPARTIENT;
-IF EXISTS DROP TABLE HEBERGER;
-IF EXISTS DROP TABLE MUSICIEN;
-IF EXISTS DROP TABLE HEBERGEMENT;
-IF EXISTS DROP TABLE SOUS_GENRE;
-IF EXISTS DROP TABLE GENRE_MUSICAL;
-IF EXISTS DROP TABLE PERSONNEL;
-IF EXISTS DROP TABLE CLIENT;
-IF EXISTS DROP TABLE PERSONNE;
-IF EXISTS DROP TABLE ACTIVITE;
-IF EXISTS DROP TABLE EVENEMENT;
-IF EXISTS DROP TABLE FESTIVAL;
+DROP TABLE IF EXISTS FAITPARTIE;
+DROP TABLE IF EXISTS ACCES;
+DROP TABLE IF EXISTS GROUPEFAVORI;
+DROP TABLE IF EXISTS APPARTIENT;
+DROP TABLE IF EXISTS HEBERGER;
+DROP TABLE IF EXISTS MUSICIEN;
+DROP TABLE IF EXISTS HEBERGEMENT;
+DROP TABLE IF EXISTS SOUS_GENRE;
+DROP TABLE IF EXISTS GENRE_MUSICAL;
+DROP TABLE IF EXISTS PERSONNEL;
+DROP TABLE IF EXISTS PREINSCRIPTION;
+DROP TABLE IF EXISTS BILLET;
+DROP TABLE IF EXISTS RESERVATION;
+DROP TABLE IF EXISTS CLIENT;
+DROP TABLE IF EXISTS PERSONNE;
+DROP TABLE IF EXISTS ACTIVITE;
+DROP TABLE IF EXISTS CONCERT;
+DROP TABLE IF EXISTS EVENEMENT;
+DROP TABLE IF EXISTS LIEUX;
+DROP TABLE IF EXISTS JOURNEE;
+DROP TABLE IF EXISTS FESTIVAL;
+DROP TABLE IF EXISTS LIEN;
+DROP TABLE IF EXISTS GROUPE;
+DROP TABLE IF EXISTS TYPEBILLET;
 
 CREATE TABLE FESTIVAL(
     idFest INT PRIMARY KEY,
@@ -39,14 +48,16 @@ CREATE TABLE LIEUX(
 
 CREATE TABLE EVENEMENT(
     idEvent INT,
+    idJournee INT,
+    idLieu INT,
     nomE VARCHAR(50),
     dateE DATE,
     duree INT,
     estGratuit BOOLEAN,
     nbPersonnneMax INT,
-    PRIMARY KEY (idEvent)
-    idJournee INT FOREIGN KEY REFERENCES JOURNEE(idJournee),
-    idLieu INT FOREIGN KEY REFERENCES LIEUX(idLieu)
+    PRIMARY KEY (idEvent),
+    FOREIGN KEY (idJournee) REFERENCES JOURNEE(idJournee),
+    FOREIGN KEY (idLieu) REFERENCES LIEUX(idLieu)
 );
 
 CREATE TABLE CONCERT(
@@ -59,8 +70,10 @@ CREATE TABLE CONCERT(
 );
 
 CREATE TABLE ACTIVITE(
-    idActivite INT PRIMARY KEY,
-    idEvent INT FOREIGN KEY REFERENCES EVENEMENT(idEvent)
+    idActivite INT,
+    idEvent INT,
+    PRIMARY KEY(idActivite),
+    FOREIGN KEY (idEvent) REFERENCES EVENEMENT(idEvent)
 );
 
 CREATE TABLE TYPEBILLET(
@@ -69,44 +82,35 @@ CREATE TABLE TYPEBILLET(
     PRIMARY KEY (idTypeBillet)
 );
 
-CREATE TABLE RESERVATION(
-    idReservation INT,
-    quantite INT,
-    idPersonne INT,
-    PRIMARY KEY (idReservation,idPersonne),
-    FOREIGN KEY (idPersonne) references CLIENT(idPersonne)
-);
-
-CREATE TABLE BILLET(
-    numBillet INT,
-    prixBillet INT,
-    idTypeBillet INT,
-    idReservation INT,
-    PRIMARY KEY (numBillet,idTypeBillet,idReservation),
-    FOREIGN KEY (idTypeBillet) references TYPEBILLET(idTypeBillet),
-    FOREIGN KEY (idReservation) references RESERVATION(idReservation)
-);
-
 CREATE TABLE PERSONNE(
-    idPersonne INT PRIMARY KEY,
+    idPersonne INT,
     prenomPersonne VARCHAR(20),
     dDN DATE,
     adressePersonne VARCHAR(50),
-    tel VARCHAR(12)
+    tel VARCHAR(12),
+    PRIMARY KEY (idPersonne)
 );
 
 CREATE TABLE CLIENT(
-    idPersonne INT PRIMARY KEY FOREIGN KEY REFERENCES PERSONNE(idPersonne)
+    idPersonne INT,
+    PRIMARY KEY (idPersonne),
+    FOREIGN KEY (idPersonne) REFERENCES PERSONNE(idPersonne)
 );
 
 CREATE TABLE PERSONNEL(
-    idPersonne INT PRIMARY KEY FOREIGN KEY REFERENCES PERSONNE(idPersonne),
-    poste VARCHAR(30)
+    idPersonne INT,
+    poste VARCHAR(30),
+    PRIMARY KEY (idPersonne),
+    FOREIGN KEY (idPersonne) REFERENCES PERSONNE(idPersonne)
+    
 );
 
 CREATE TABLE MUSICIEN(
-    idPersonne INT PRIMARY KEY FOREIGN KEY REFERENCES PERSONNE(idPersonne),
-    instrument VARCHAR(20)
+    idPersonne INT,
+    instrument VARCHAR(20),
+    PRIMARY KEY (idPersonne),
+    FOREIGN KEY (idPersonne) REFERENCES PERSONNE(idPersonne)
+    
 );
 
 CREATE TABLE GROUPE(
@@ -133,7 +137,7 @@ CREATE TABLE SOUS_GENRE(
     nomSousGenre VARCHAR(20),
     idStyle INT,
     PRIMARY KEY(idSousGenre,idStyle),
-    FOREIGN KEY (idStyle) references GENRE(idStyle)
+    FOREIGN KEY (idStyle) references GENRE_MUSICAL(idStyle)
 );
 
 CREATE TABLE HEBERGEMENT(
@@ -145,18 +149,12 @@ CREATE TABLE HEBERGEMENT(
     FOREIGN KEY (idFestival) references FESTIVAL(idFest)
 );
 
-CREATE TABLE ACCES(
-    idJournee INT,
-    numBillet INT,
-    PRIMARY KEY(idJournee,numBillet),
-    FOREIGN KEY(idJournee) references JOURNEE(idJournee),
-    FOREIGN KEY(numBillet) references BILLET(numBillet)
-);
-
 CREATE TABLE PREINSCRIPTION(
-    idEvent INT FOREIGN KEY REFERENCES EVENEMENT(idEvent),
-    idPersonne INT FOREIGN KEY REFERENCES CLIENT(idPersonne),
-    PRIMARY KEY (idEvent,idPersonne)
+    idEvent INT,
+    idPersonne INT,
+    PRIMARY KEY (idEvent,idPersonne),
+    FOREIGN KEY (idEvent) REFERENCES EVENEMENT(idEvent),
+    FOREIGN KEY (idPersonne) REFERENCES CLIENT(idPersonne)
 );
 
 
@@ -193,5 +191,31 @@ CREATE TABLE HEBERGER(
     PRIMARY KEY(idHebergement,idGroupe,idFestival),
     FOREIGN KEY(idHebergement) references HEBERGEMENT(idHebergement),
     FOREIGN KEY(idGroupe) references GROUPE(idGroupe),
-    FOREIGN KEY(idFestival) references FESTIVAL(idFestival)
+    FOREIGN KEY(idFestival) references FESTIVAL(idFest)
+);
+
+CREATE TABLE RESERVATION(
+    idReservation INT,
+    quantite INT,
+    idPersonne INT,
+    PRIMARY KEY (idReservation,idPersonne),
+    FOREIGN KEY (idPersonne) references CLIENT(idPersonne)
+);
+
+CREATE TABLE BILLET(
+    numBillet INT,
+    prixBillet INT,
+    idTypeBillet INT,
+    idReservation INT,
+    PRIMARY KEY (numBillet,idTypeBillet,idReservation),
+    FOREIGN KEY (idTypeBillet) references TYPEBILLET(idTypeBillet),
+    FOREIGN KEY (idReservation) references RESERVATION(idReservation)
+);
+
+CREATE TABLE ACCES(
+    idJournee INT,
+    numBillet INT,
+    PRIMARY KEY(idJournee,numBillet),
+    FOREIGN KEY(idJournee) references JOURNEE(idJournee),
+    FOREIGN KEY(numBillet) references BILLET(numBillet)
 );
