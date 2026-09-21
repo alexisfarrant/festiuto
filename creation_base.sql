@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 IF EXISTS DROP TABLE FAIT_PARTIE;
 IF EXISTS DROP TABLE ACCES;
 IF EXISTS DROP TABLE GROUPE_FAVORI;
@@ -22,6 +21,22 @@ CREATE TABLE FESTIVAL(
     ville VARCHAR(50)
 );
 
+CREATE TABLE JOURNEE(
+    idJournee INT,
+    idFest INT,
+    debut datetime,
+    fin datetime,
+    PRIMARY KEY (idJournee,idFest),
+    FOREIGN KEY (idFest) references FESTIVAL(idFest)
+);
+
+CREATE TABLE LIEUX(
+    idLieu INT,
+    adresse VARCHAR(20),
+    capacite INT
+    PRIMARY KEY (idLieu)
+);
+
 CREATE TABLE EVENEMENT(
     idEvent INT PRIMARY KEY,
     nomE VARCHAR(50),
@@ -33,57 +48,6 @@ CREATE TABLE EVENEMENT(
     idLieu INT FOREIGN KEY REFERENCES LIEU(idLieu)
 );
 
-CREATE TABLE ACTIVITE(
-    idActivite INT PRIMARY KEY,
-    idEvent INT FOREIGN KEY REFERENCES EVENEMENT(idEvent)
-);
-
-CREATE TABLE PERSONNE(
-    idPersonne INT PRIMARY KEY,
-    prenomPersonne VARCHAR(20),
-    dDN DATE,
-    adressePersonne VARCHAR(50),
-    tel VARCHAR(12)
-);
-
-CREATE TABLE CLIENT(
-    idPersonne INT PRIMARY KEY FOREIGN KEY REFERENCES PERSONNE(idPersonne)
-);
-
-CREATE TABLE PERSONNEL(
-    idPersonne INT PRIMARY KEY FOREIGN KEY REFERENCES PERSONNE(idPersonne),
-    poste VARCHAR(30)
-);
-
-CREATE TABLE MUSICIEN(
-    idPersonne INT PRIMARY KEY FOREIGN KEY REFERENCES PERSONNE(idPersonne),
-    instrument VARCHAR(20)
-);
-
-CREATE TABLE PREINSCRIPTION(
-    idEvent INT FOREIGN KEY REFERENCES EVENEMENT(idEvent),
-    idPersonne INT FOREIGN KEY REFERENCES CLIENT(idPersonne),
-    PRIMARY KEY (idEvent,idPersonne)
-);
-
-=======
-CREATE TABLE JOURNEE(
-    idJournee INT,
-    idFest INT,
-    debut datetime,
-    fin datetime,
-    PRIMARY KEY (idJournee,idFest),
-    FOREIGN KEY (idFest) references FESTIVAL(idFest)
-);
-
-
-CREATE TABLE LIEUX(
-    idLieu INT,
-    adresse VARCHAR(20),
-    capacite INT
-    PRIMARY KEY (idLieu)
-);
-
 CREATE TABLE CONCERT(
     idConcert INT,
     idEvent INT,
@@ -91,6 +55,11 @@ CREATE TABLE CONCERT(
     tpsInstalle INT,
     PRIMARY KEY (idConcert,idEvent),
     FOREIGN KEY (idEvent) references EVENEMENT(idEvent)
+);
+
+CREATE TABLE ACTIVITE(
+    idActivite INT PRIMARY KEY,
+    idEvent INT FOREIGN KEY REFERENCES EVENEMENT(idEvent)
 );
 
 CREATE TABLE TYPEBILLET(
@@ -115,6 +84,28 @@ CREATE TABLE BILLET(
     PRIMARY KEY (numBillet,idTypeBillet,idReservation),
     FOREIGN KEY (idTypeBillet) references TYPEBILLET(idTypeBillet),
     FOREIGN KEY (idReservation) references RESERVATION(idReservation)
+);
+
+CREATE TABLE PERSONNE(
+    idPersonne INT PRIMARY KEY,
+    prenomPersonne VARCHAR(20),
+    dDN DATE,
+    adressePersonne VARCHAR(50),
+    tel VARCHAR(12)
+);
+
+CREATE TABLE CLIENT(
+    idPersonne INT PRIMARY KEY FOREIGN KEY REFERENCES PERSONNE(idPersonne)
+);
+
+CREATE TABLE PERSONNEL(
+    idPersonne INT PRIMARY KEY FOREIGN KEY REFERENCES PERSONNE(idPersonne),
+    poste VARCHAR(30)
+);
+
+CREATE TABLE MUSICIEN(
+    idPersonne INT PRIMARY KEY FOREIGN KEY REFERENCES PERSONNE(idPersonne),
+    instrument VARCHAR(20)
 );
 
 CREATE TABLE GROUPE(
@@ -142,10 +133,6 @@ CREATE TABLE SOUS_GENRE(
     idStyle INT,
     PRIMARY KEY(idSousGenre,idStyle),
     FOREIGN KEY (idStyle) references GENRE(idStyle)
-<<<<<<< HEAD
-)
->>>>>>> 781a15b (création de 10 table)
-=======
 );
 
 CREATE TABLE HEBERGEMENT(
@@ -165,6 +152,13 @@ CREATE TABLE ACCES(
     FOREIGN KEY(numBillet) references BILLET(numBillet)
 );
 
+CREATE TABLE PREINSCRIPTION(
+    idEvent INT FOREIGN KEY REFERENCES EVENEMENT(idEvent),
+    idPersonne INT FOREIGN KEY REFERENCES CLIENT(idPersonne),
+    PRIMARY KEY (idEvent,idPersonne)
+);
+
+
 CREATE TABLE GROUPEFAVORI(
     idPersonne INT,
     idGroupe INT,
@@ -179,10 +173,6 @@ CREATE TABLE FAITPARTIE(
     PRIMARY KEY(idPersonne,idGroupe),
     FOREIGN KEY(idPersonne) references MUSICIEN(idPersonne),
     FOREIGN KEY(idGroupe) references GROUPE(idGroupe)
-<<<<<<< HEAD
-)
->>>>>>> c83b1f8 (creation des tables HEBERGEMENT, ACCES,GROUPEFAVORI,FAITPARTIE)
-=======
 );
 
 CREATE TABLE APPARTIENT(
@@ -204,4 +194,3 @@ CREATE TABLE HEBERGER(
     FOREIGN KEY(idGroupe) references GROUPE(idGroupe),
     FOREIGN KEY(idFestival) references FESTIVAL(idFestival)
 );
->>>>>>> af5582d (creation appartient, et heberger)
