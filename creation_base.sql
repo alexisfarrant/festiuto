@@ -74,7 +74,7 @@ CREATE TABLE JOURNEE(
     fin datetime,
     PRIMARY KEY (idJournee,idFest),
     FOREIGN KEY (idFest) references FESTIVAL(idFest)
-)
+);
 
 
 CREATE TABLE LIEUX(
@@ -82,7 +82,7 @@ CREATE TABLE LIEUX(
     adresse VARCHAR(20),
     capacite INT
     PRIMARY KEY (idLieu)
-)
+);
 
 CREATE TABLE CONCERT(
     idConcert INT,
@@ -91,13 +91,13 @@ CREATE TABLE CONCERT(
     tpsInstalle INT,
     PRIMARY KEY (idConcert,idEvent),
     FOREIGN KEY (idEvent) references EVENEMENT(idEvent)
-)
+);
 
 CREATE TABLE TYPEBILLET(
     idTypeBillet INT,
     nomType VARCHAR(20),
     PRIMARY KEY (idTypeBillet)
-)
+);
 
 CREATE TABLE RESERVATION(
     idReservation INT,
@@ -105,7 +105,7 @@ CREATE TABLE RESERVATION(
     idPersonne INT,
     PRIMARY KEY (idReservation,idPersonne),
     FOREIGN KEY (idPersonne) references CLIENT(idPersonne)
-)
+);
 
 CREATE TABLE BILLET(
     numBillet INT,
@@ -115,26 +115,26 @@ CREATE TABLE BILLET(
     PRIMARY KEY (numBillet,idTypeBillet,idReservation),
     FOREIGN KEY (idTypeBillet) references TYPEBILLET(idTypeBillet),
     FOREIGN KEY (idReservation) references RESERVATION(idReservation)
-)
+);
 
 CREATE TABLE GROUPE(
     idGroupe INT,
     descriptionGroupe VARCHAR(50),
     PRIMARY KEY (idGroupe)
-)
+);
 
 CREATE TABLE LIEN(
     lien VARCHAR(50),
     idGroupe INT,
     PRIMARY KEY(lien,idGroupe),
     FOREIGN KEY (idGroupe) references GROUPE(idGroupe)
-)
+);
 
 CREATE TABLE GENRE(
     idStyle INT,
     nomStyle VARCHAR(20),
     PRIMARY KEY(idStyle)
-)
+);
 
 CREATE TABLE SOUS_GENRE(
     idSousGenre INT,
@@ -142,5 +142,42 @@ CREATE TABLE SOUS_GENRE(
     idStyle INT,
     PRIMARY KEY(idSousGenre,idStyle),
     FOREIGN KEY (idStyle) references GENRE(idStyle)
+<<<<<<< HEAD
 )
 >>>>>>> 781a15b (création de 10 table)
+=======
+);
+
+CREATE TABLE HEBERGEMENT(
+    idHebergement INT,
+    nomHebergement VARCHAR(20),
+    idFestival INT,
+    nbPlaces INT,
+    PRIMARY KEY(idHebergement,idFestival),
+    FOREIGN KEY (idFestival) references FESTIVAL(idFestival)
+);
+
+CREATE TABLE ACCES(
+    idJournee INT,
+    numBillet INT,
+    PRIMARY KEY(idJournee,numBillet),
+    FOREIGN KEY(idJournee) references JOURNEE(idJournee),
+    FOREIGN KEY(numBillet) references BILLET(numBillet)
+);
+
+CREATE TABLE GROUPEFAVORI(
+    idPersonne INT,
+    idGroupe INT,
+    PRIMARY KEY(idPersonne,idGroupe),
+    FOREIGN KEY(idPersonne) references PERSONNE(idPersonne),
+    FOREIGN KEY(idGroupe) references GROUPE(idGroupe)
+);
+
+CREATE TABLE FAITPARTIE(
+    idPersonne INT,
+    idGroupe INT,
+    PRIMARY KEY(idPersonne,idGroupe),
+    FOREIGN KEY(idPersonne) references MUSICIEN(idPersonne),
+    FOREIGN KEY(idGroupe) references GROUPE(idGroupe)
+)
+>>>>>>> c83b1f8 (creation des tables HEBERGEMENT, ACCES,GROUPEFAVORI,FAITPARTIE)
