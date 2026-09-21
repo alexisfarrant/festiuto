@@ -179,5 +179,29 @@ CREATE TABLE FAITPARTIE(
     PRIMARY KEY(idPersonne,idGroupe),
     FOREIGN KEY(idPersonne) references MUSICIEN(idPersonne),
     FOREIGN KEY(idGroupe) references GROUPE(idGroupe)
+<<<<<<< HEAD
 )
 >>>>>>> c83b1f8 (creation des tables HEBERGEMENT, ACCES,GROUPEFAVORI,FAITPARTIE)
+=======
+);
+
+CREATE TABLE APPARTIENT(
+    idGroupe INT,
+    idStyle INT,
+    PRIMARY KEY(idStyle,idGroupe),
+    FOREIGN KEY(idStyle) references GENRE(idStyle),
+    FOREIGN KEY(idGroupe) references GROUPE(idGroupe)
+);
+
+CREATE TABLE HEBERGER(
+    idGroupe INT,
+    idHebergement INT,
+    idFestival INT,
+    debut datetime,
+    fin datetime,
+    PRIMARY KEY(idHebergement,idGroupe,idFestival),
+    FOREIGN KEY(idHebergement) references HEBERGEMENT(idHebergement),
+    FOREIGN KEY(idGroupe) references GROUPE(idGroupe),
+    FOREIGN KEY(idFestival) references FESTIVAL(idFestival)
+);
+>>>>>>> af5582d (creation appartient, et heberger)
