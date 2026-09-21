@@ -33,19 +33,20 @@ CREATE TABLE JOURNEE(
 CREATE TABLE LIEUX(
     idLieu INT,
     adresse VARCHAR(20),
-    capacite INT
+    capacite INT,
     PRIMARY KEY (idLieu)
 );
 
 CREATE TABLE EVENEMENT(
-    idEvent INT PRIMARY KEY,
+    idEvent INT,
     nomE VARCHAR(50),
     dateE DATE,
     duree INT,
     estGratuit BOOLEAN,
     nbPersonnneMax INT,
+    PRIMARY KEY (idEvent)
     idJournee INT FOREIGN KEY REFERENCES JOURNEE(idJournee),
-    idLieu INT FOREIGN KEY REFERENCES LIEU(idLieu)
+    idLieu INT FOREIGN KEY REFERENCES LIEUX(idLieu)
 );
 
 CREATE TABLE CONCERT(
@@ -121,7 +122,7 @@ CREATE TABLE LIEN(
     FOREIGN KEY (idGroupe) references GROUPE(idGroupe)
 );
 
-CREATE TABLE GENRE(
+CREATE TABLE GENRE_MUSICAL(
     idStyle INT,
     nomStyle VARCHAR(20),
     PRIMARY KEY(idStyle)
@@ -141,7 +142,7 @@ CREATE TABLE HEBERGEMENT(
     idFestival INT,
     nbPlaces INT,
     PRIMARY KEY(idHebergement,idFestival),
-    FOREIGN KEY (idFestival) references FESTIVAL(idFestival)
+    FOREIGN KEY (idFestival) references FESTIVAL(idFest)
 );
 
 CREATE TABLE ACCES(
@@ -179,7 +180,7 @@ CREATE TABLE APPARTIENT(
     idGroupe INT,
     idStyle INT,
     PRIMARY KEY(idStyle,idGroupe),
-    FOREIGN KEY(idStyle) references GENRE(idStyle),
+    FOREIGN KEY(idStyle) references GENRE_MUSICAL(idStyle),
     FOREIGN KEY(idGroupe) references GROUPE(idGroupe)
 );
 
