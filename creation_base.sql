@@ -26,7 +26,7 @@ DROP TABLE IF EXISTS TYPEBILLET;
 CREATE TABLE FESTIVAL(
     idFest INT PRIMARY KEY,
     dateFest DATE,
-    duree INT,
+    duree INT, -- en nombre journee
     ville VARCHAR(50)
 );
 
@@ -41,7 +41,7 @@ CREATE TABLE JOURNEE(
 
 CREATE TABLE LIEUX(
     idLieu INT,
-    adresse VARCHAR(20),
+    adresse VARCHAR(40),
     capacite INT,
     PRIMARY KEY (idLieu)
 );
@@ -51,8 +51,8 @@ CREATE TABLE EVENEMENT(
     idJournee INT,
     idLieu INT,
     nomE VARCHAR(50),
-    dateE DATE,
-    duree INT,
+    heureE TIME,
+    duree TIME,
     estGratuit BOOLEAN,
     nbPersonnneMax INT,
     PRIMARY KEY (idEvent),
@@ -61,18 +61,15 @@ CREATE TABLE EVENEMENT(
 );
 
 CREATE TABLE CONCERT(
-    idConcert INT,
     idEvent INT,
-    estGratuit boolean,
-    tpsInstalle INT,
-    PRIMARY KEY (idConcert,idEvent),
+    tpsInstalle TIME,
+    PRIMARY KEY (idEvent),
     FOREIGN KEY (idEvent) references EVENEMENT(idEvent)
 );
 
 CREATE TABLE ACTIVITE(
-    idActivite INT,
     idEvent INT,
-    PRIMARY KEY(idActivite),
+    PRIMARY KEY(idEvent),
     FOREIGN KEY (idEvent) REFERENCES EVENEMENT(idEvent)
 );
 
@@ -87,7 +84,7 @@ CREATE TABLE PERSONNE(
     prenomPersonne VARCHAR(20),
     dDN DATE,
     adressePersonne VARCHAR(50),
-    tel VARCHAR(12),
+    tel VARCHAR(13), -- on stocke le pays du numero (+33 pour la france)
     PRIMARY KEY (idPersonne)
 );
 
@@ -116,6 +113,7 @@ CREATE TABLE MUSICIEN(
 CREATE TABLE GROUPE(
     idGroupe INT,
     descriptionGroupe VARCHAR(50),
+    nomGroupe VARCHAR(40),
     PRIMARY KEY (idGroupe)
 );
 
