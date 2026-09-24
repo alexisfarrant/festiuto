@@ -115,7 +115,7 @@ CREATE TABLE MUSICIEN(
 
 CREATE TABLE GROUPE(
     idGroupe INT,
-    descriptionGroupe VARCHAR(50),
+    descriptionGroupe VARCHAR(200),
     nomGroupe VARCHAR(40),
     PRIMARY KEY (idGroupe)
 );

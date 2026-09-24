@@ -102,3 +102,4 @@ VALUES (1, 1);
 INSERT INTO ACCES_EVENT (idEvent, numBillet)
 VALUES (2, 3);
 
+INSERT INTO GROUPE VALUES (2,'un groupe rock britannique originaire de Londres, en Angleterre','The Rolling Stones');
