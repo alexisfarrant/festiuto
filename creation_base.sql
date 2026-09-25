@@ -271,6 +271,8 @@ END |
 
 -- trigger a faire pour la preinscription (limite)
 
--- trigger pour l'emploi du temps d'un groupe (temps d'installation )
+-- trigger a faire pour l'emploi du temps d'un groupe (temps d'installation )
+
+-- trigger a faire pour les horaires d'un evenement dans une journée (il ne dépasse pas)
 DELIMITER ;
 
