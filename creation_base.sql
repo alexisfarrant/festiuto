@@ -1,35 +1,8 @@
-DROP TABLE IF EXISTS ACCES_EVENT;
-DROP TABLE IF EXISTS ACCES_FEST;
-DROP TABLE IF EXISTS ACCES_JOUR;
-DROP TABLE IF EXISTS RESERVATION;
-DROP TABLE IF EXISTS BILLET;
-DROP TABLE IF EXISTS TYPEBILLET;
-DROP TABLE IF EXISTS HEBERGER;
-DROP TABLE IF EXISTS HEBERGEMENT;
-DROP TABLE IF EXISTS APPARTIENT;
-DROP TABLE IF EXISTS FAITPARTIE;
-DROP TABLE IF EXISTS GROUPEFAVORI;
-DROP TABLE IF EXISTS PREINSCRIPTION;
-DROP TABLE IF EXISTS CONCERT;
-DROP TABLE IF EXISTS ACTIVITE;
-DROP TABLE IF EXISTS EVENEMENT;
-DROP TABLE IF EXISTS LIEUX;
-DROP TABLE IF EXISTS JOURNEE;
-DROP TABLE IF EXISTS LIEN;
-DROP TABLE IF EXISTS GROUPE;
-DROP TABLE IF EXISTS SOUS_GENRE;
-DROP TABLE IF EXISTS GENRE_MUSICAL;
-DROP TABLE IF EXISTS CLIENT;
-DROP TABLE IF EXISTS MUSICIEN;
-DROP TABLE IF EXISTS PERSONNEL;
-DROP TABLE IF EXISTS PERSONNE;
-DROP TABLE IF EXISTS FESTIVAL;
-
 CREATE TABLE FESTIVAL(
     idFest INT PRIMARY KEY,
     dateFest DATE,
     duree INT, -- en nombre journee
-    ville VARCHAR(50)
+    idVille INT
 );
 
 CREATE TABLE JOURNEE(
@@ -41,11 +14,20 @@ CREATE TABLE JOURNEE(
     FOREIGN KEY (idFest) references FESTIVAL(idFest)
 );
 
+CREATE TABLE VILLE (
+    idVille INT,
+    nomVille VARCHAR(50),
+    codePostal INT,
+    PRIMARY KEY (idVille)
+);
+
 CREATE TABLE LIEUX(
     idLieu INT,
+    idVille INT,
     adresse VARCHAR(40),
     capacite INT,
-    PRIMARY KEY (idLieu)
+    PRIMARY KEY (idLieu, idVille),
+    FOREIGN KEY (idVille) references VILLE(idVille)
 );
 
 CREATE TABLE EVENEMENT(
@@ -115,7 +97,7 @@ CREATE TABLE MUSICIEN(
 
 CREATE TABLE GROUPE(
     idGroupe INT,
-    descriptionGroupe VARCHAR(50),
+    descriptionGroupe VARCHAR(200),
     nomGroupe VARCHAR(40),
     PRIMARY KEY (idGroupe)
 );
@@ -186,27 +168,29 @@ CREATE TABLE APPARTIENT(
 CREATE TABLE HEBERGER(
     idGroupe INT,
     idHebergement INT,
-    idFestival INT,
     debut datetime,
     fin datetime,
-    PRIMARY KEY(idHebergement,idGroupe,idFestival),
+    PRIMARY KEY(idHebergement, idGroupe),
     FOREIGN KEY(idHebergement) references HEBERGEMENT(idHebergement),
-    FOREIGN KEY(idGroupe) references GROUPE(idGroupe),
-    FOREIGN KEY(idFestival) references FESTIVAL(idFest)
+    FOREIGN KEY(idGroupe) references GROUPE(idGroupe)
 );
 
 CREATE TABLE BILLET(
     numBillet INT,
     prixBillet DECIMAL(6,2),
     idTypeBillet INT,
-    PRIMARY KEY (numBillet,idTypeBillet),
+    UUID VARCHAR(36),
+    estScannee BOOLEAN DEFAULT false,
+    dateScan DATETIME DEFAULT NULL,
+    statutBillet VARCHAR(10) DEFAULT NULL,
+    dateAnnulation DATETIME DEFAULT NULL,
+    PRIMARY KEY (numBillet),
     FOREIGN KEY (idTypeBillet) references TYPEBILLET(idTypeBillet)
 );
 
 CREATE TABLE RESERVATION(
     numBillet INT,
     idPersonne INT,
-    quantite INT,
     PRIMARY KEY (idPersonne, numBillet),
     FOREIGN KEY (idPersonne) references CLIENT(idPersonne),
     FOREIGN KEY (numBillet) references BILLET(numBillet)
@@ -235,3 +219,53 @@ CREATE TABLE ACCES_EVENT(
     FOREIGN KEY(idEvent) references EVENEMENT(idEvent),
     FOREIGN KEY(numBillet) references BILLET(numBillet)
 );
+
+DELIMITER |
+
+-- triggers pour verifier si un billet a deja un acces sinon on refuse
+CREATE TRIGGER trigger_verif_acces_jour
+BEFORE INSERT ON ACCES_JOUR
+FOR EACH ROW
+BEGIN
+    IF EXISTS (SELECT 1 FROM ACCES_FEST WHERE numBillet = NEW.numBillet)
+    OR EXISTS (SELECT 1 FROM ACCES_EVENT WHERE numBillet = NEW.numBillet) THEN
+        SIGNAL SQLSTATE '45000' 
+        SET MESSAGE_TEXT = 'le billet a deja un acces';
+    END IF;
+END |
+
+CREATE TRIGGER trigger_verif_acces_fest
+BEFORE INSERT ON ACCES_FEST
+FOR EACH ROW
+BEGIN
+    IF EXISTS (SELECT 1 FROM ACCES_JOUR WHERE numBillet = NEW.numBillet)
+    OR EXISTS (SELECT 1 FROM ACCES_EVENT WHERE numBillet = NEW.numBillet) THEN
+        SIGNAL SQLSTATE '45000' 
+        SET MESSAGE_TEXT = 'le billet a deja un acces';
+    END IF;
+END |
+
+CREATE TRIGGER trigger_verif_acces_event
+BEFORE INSERT ON ACCES_EVENT
+FOR EACH ROW
+BEGIN
+    IF EXISTS (SELECT 1 FROM ACCES_JOUR WHERE numBillet = NEW.numBillet)
+    OR EXISTS (SELECT 1 FROM ACCES_FEST WHERE numBillet = NEW.numBillet) THEN
+        SIGNAL SQLSTATE '45000' 
+        SET MESSAGE_TEXT = 'le billet a deja un acces';
+    END IF;
+END |
+
+--triggers pour verifier si la capacité du logement est suffisante pour le groupe
+
+CREATE TRIGGER trigger_verif_capacite_hebergement
+BEFORE INSERT ON HEBERGER
+FOR EACH ROW
+BEGIN
+    IF (SELECT nbPlaces FROM HEBERGEMENT WHERE idHebergement = NEW.idHebergement) < (SELECT COUNT(*) FROM FAITPARTIE WHERE idGroupe = NEW.idGroupe) THEN
+        SIGNAL SQLSTATE '45000' 
+        SET MESSAGE_TEXT = 'l''hébergement n''a pas assez de capacité';
+    END IF;
+END |
+DELIMITER ;
+

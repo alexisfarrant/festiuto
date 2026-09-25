@@ -1,12 +1,16 @@
-INSERT INTO FESTIVAL (idFest, dateFest, duree, ville) 
-VALUES (1, '2027-09-04', 2, 'Orléans');
+INSERT INTO VILLE (idVille, nomVille, codePostal)
+VALUES (1, 'Orléans', 45000);
+
+INSERT INTO FESTIVAL (idFest, dateFest, duree, idVille) 
+VALUES (1, '2027-09-04', 2, 1);
+
+
 
 INSERT INTO JOURNEE (idJournee, idFest, debut, fin)
-VALUES (-- question si l'id de la journée se fait sur le jour du festival (id 2 : jour 2 d'un festival ?)
-    1, 1, '2027-09-04 8:00:00', '2027-09-05 2:00:00');
+VALUES (1, 1, '2027-09-04 8:00:00', '2027-09-05 2:00:00');
 
-INSERT INTO LIEUX (idLieu, adresse, capacite)
-VALUES (1, '16 rue d''Issoudun, 45067 Orléans', 1000);
+INSERT INTO LIEUX (idLieu, idVille, adresse, capacite)
+VALUES (1, 1, '16 rue d''Issoudun', 1000);
 
 INSERT INTO EVENEMENT (idEvent, idJournee, idLieu, nomE, heureE, duree, estGratuit, nbPersonnneMax)
 VALUES (1, 1, 1, 'Fête d''ouverture du festival', '8:15:00', '1:00:00', true, 1000),
@@ -65,16 +69,16 @@ VALUES (3, 1);
 INSERT INTO APPARTIENT (idGroupe, idStyle)
 VALUES (1, 1);
 
-INSERT INTO HEBERGER (idGroupe, idHebergement, idFestival, debut, fin)
-VALUES (1, 1, 1, '2027-09-04 8:00:00', '2027-09-05 8:00:00');
+INSERT INTO HEBERGER (idGroupe, idHebergement, debut, fin)
+VALUES (1, 1, '2027-09-04 8:00:00', '2027-09-05 8:00:00');
 
-INSERT INTO BILLET (numBillet, prixBillet, idTypeBillet)
-VALUES (1, 100.00, 3),
-        (2, 50.00, 1),
-        (3, 10.00, 2);
+INSERT INTO BILLET (numBillet, prixBillet, idTypeBillet, UUID)
+VALUES (1, 100.00, 3, 'f47ac10b-58cc-4372-a567-0e02b2c3d479'),
+        (2, 50.00, 1, '6c71b5a2-94b2-4d7a-b5e1-8890cf2c35a6'),
+        (3, 10.00, 2, 'a8f3e5c1-2d4b-47e9-a1b8-6c3d5e2f7b40');
 
-INSERT INTO RESERVATION (numBillet, idPersonne, quantite)
-VALUES (1, 1, 1);
+INSERT INTO RESERVATION (numBillet, idPersonne)
+VALUES (1, 1);
 
 INSERT INTO ACCES_JOUR (idJournee, numBillet)
 VALUES (1, 2);
