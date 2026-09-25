@@ -7,11 +7,9 @@ CREATE TABLE FESTIVAL(
 
 CREATE TABLE JOURNEE(
     idJournee INT,
-    idFest INT,
     debut datetime,
     fin datetime,
-    PRIMARY KEY (idJournee,idFest),
-    FOREIGN KEY (idFest) references FESTIVAL(idFest)
+    PRIMARY KEY (idJournee)
 );
 
 CREATE TABLE VILLE (
@@ -26,13 +24,12 @@ CREATE TABLE LIEUX(
     idVille INT,
     adresse VARCHAR(40),
     capacite INT,
-    PRIMARY KEY (idLieu, idVille),
+    PRIMARY KEY (idLieu),
     FOREIGN KEY (idVille) references VILLE(idVille)
 );
 
 CREATE TABLE EVENEMENT(
     idEvent INT,
-    idJournee INT,
     idLieu INT,
     nomE VARCHAR(50),
     heureE TIME,
@@ -40,13 +37,13 @@ CREATE TABLE EVENEMENT(
     estGratuit BOOLEAN,
     nbPersonnneMax INT,
     PRIMARY KEY (idEvent),
-    FOREIGN KEY (idJournee) REFERENCES JOURNEE(idJournee),
     FOREIGN KEY (idLieu) REFERENCES LIEUX(idLieu)
 );
 
 CREATE TABLE CONCERT(
     idEvent INT,
     tpsInstalle TIME,
+    tpsDemontage TIME,
     PRIMARY KEY (idEvent),
     FOREIGN KEY (idEvent) references EVENEMENT(idEvent)
 );
@@ -99,6 +96,7 @@ CREATE TABLE GROUPE(
     idGroupe INT,
     descriptionGroupe VARCHAR(200),
     nomGroupe VARCHAR(40),
+    urlPhoto VARCHAR(60),
     PRIMARY KEY (idGroupe)
 );
 
@@ -126,10 +124,8 @@ CREATE TABLE SOUS_GENRE(
 CREATE TABLE HEBERGEMENT(
     idHebergement INT,
     nomHebergement VARCHAR(20),
-    idFest INT,
     nbPlaces INT,
-    PRIMARY KEY(idHebergement,idFest),
-    FOREIGN KEY (idFest) references FESTIVAL(idFest)
+    PRIMARY KEY(idHebergement)
 );
 
 CREATE TABLE PREINSCRIPTION(
@@ -168,9 +164,9 @@ CREATE TABLE APPARTIENT(
 CREATE TABLE HEBERGER(
     idGroupe INT,
     idHebergement INT,
-    debut datetime,
+    debutH datetime,
     fin datetime,
-    PRIMARY KEY(idHebergement, idGroupe),
+    PRIMARY KEY(idHebergement, idGroupe, debutH, fin),
     FOREIGN KEY(idHebergement) references HEBERGEMENT(idHebergement),
     FOREIGN KEY(idGroupe) references GROUPE(idGroupe)
 );
@@ -214,10 +210,52 @@ CREATE TABLE ACCES_FEST(
 
 CREATE TABLE ACCES_EVENT(
     idEvent INT,
-    numBillet Int,
+    numBillet INT,
     PRIMARY KEY(idEvent,numBillet),
     FOREIGN KEY(idEvent) references EVENEMENT(idEvent),
     FOREIGN KEY(numBillet) references BILLET(numBillet)
+);
+
+CREATE TABLE PARTICIPE(
+    idGroupe INT,
+    idEvent INT,
+    PRIMARY KEY(idGroupe, idEvent),
+    FOREIGN KEY(idGroupe) references GROUPE(idGroupe),
+    FOREIGN KEY(idEvent) references EVENEMENT(idEvent)
+);
+
+CREATE TABLE SEDEROULE(
+    idJournee INT,
+    idEvent INT,
+    PRIMARY KEY(idJournee, idEvent),
+    FOREIGN KEY(idJournee) references JOURNEE(idJournee),
+    FOREIGN KEY(idEvent) references EVENEMENT(idEvent)
+);
+
+CREATE TABLE ESTPROGRAMMEE(
+    idJournee INT,
+    idFest INT,
+    PRIMARY KEY(idJournee, idFest),
+    FOREIGN KEY(idJournee) references JOURNEE(idJournee),
+    FOREIGN KEY(idFest) references FESTIVAL(idFest)
+);
+
+CREATE TABLE ESTSITUE(
+    idHebergement INT,
+    idFest INT,
+    PRIMARY KEY(idHebergement, idFest),
+    FOREIGN KEY(idHebergement) references HEBERGEMENT(idHebergement),
+    FOREIGN KEY(idFest) references FESTIVAL(idFest)
+);
+
+CREATE TABLE PRESENCE(
+    idGroupe INT,
+    idJournee INT,
+    arrivee TIME,
+    depart TIME,
+    PRIMARY KEY(idGroupe, idJournee),
+    FOREIGN KEY(idGroupe) references GROUPE(idGroupe),
+    FOREIGN KEY(idJournee) references JOURNEE(idJournee)
 );
 
 DELIMITER |
@@ -262,17 +300,120 @@ CREATE TRIGGER trigger_verif_capacite_hebergement
 BEFORE INSERT ON HEBERGER
 FOR EACH ROW
 BEGIN
-    IF (SELECT nbPlaces FROM HEBERGEMENT WHERE idHebergement = NEW.idHebergement) < (SELECT COUNT(*) FROM FAITPARTIE WHERE idGroupe = NEW.idGroupe) THEN
+    DECLARE placesPrises INT;
+    DECLARE placeNouveauGroupe INT;
+    DECLARE placeHebergement INT;
+
+    -- recupere les places prises pendant la periode
+    SELECT IFNULL(COUNT(idPersonne), 0) INTO placesPrises FROM HEBERGER 
+    NATURAL JOIN FAITPARTIE 
+    WHERE idHebergement = NEW.idHebergement 
+    AND ((NEW.debutH BETWEEN debutH AND fin) 
+    OR (NEW.fin BETWEEN debutH AND fin) 
+    OR (debutH BETWEEN NEW.debutH AND NEW.fin));
+    
+    -- recupere la place que prendrai le nouveau groupe
+    SELECT COUNT(*) INTO placeNouveauGroupe FROM FAITPARTIE 
+    WHERE idGroupe = NEW.idGroupe;
+
+    -- recupere la place totale du logement
+    SELECT nbPlaces INTO placeHebergement FROM HEBERGEMENT 
+    WHERE idHebergement = NEW.idHebergement;
+
+    -- verifie si la capacité totale du logement suffit pour le groupe
+    IF placeHebergement < placeNouveauGroupe THEN
         SIGNAL SQLSTATE '45000' 
-        SET MESSAGE_TEXT = 'l''hébergement n''a pas assez de capacité';
+        SET MESSAGE_TEXT = 'l''hébergement n''a pas assez de capacité pour le groupe';
+    END IF;
+
+    -- verifie si il y a assez de place dans le logement pour le nouveau groupe en comptant les anciens
+    IF placesPrises + placeNouveauGroupe > placeHebergement THEN
+        SIGNAL SQLSTATE '45000' 
+        SET MESSAGE_TEXT = 'l''hébergement n''a pas assez de capacité pour le groupe';
     END IF;
 END |
 
 
--- trigger a faire pour la preinscription (limite)
+-- trigger pour la preinscription (limite)
 
--- trigger a faire pour l'emploi du temps d'un groupe (temps d'installation )
+CREATE TRIGGER trigger_verif_capacite_event
+BEFORE INSERT ON PREINSCRIPTION
+FOR EACH ROW
+BEGIN
+    DECLARE quantiteInscrite INT;
+    DECLARE quantiteMaxEvent INT;
 
--- trigger a faire pour les horaires d'un evenement dans une journée (il ne dépasse pas)
+    -- recupere la quantite de personne inscrite a l'evenement
+    SELECT IFNULL(count(idPersonne), 0) INTO quantiteInscrite FROM PREINSCRIPTION 
+    WHERE idEvent = NEW.idEvent;
+
+    -- recupere la capacité max de l'evenement
+    SELECT nbPersonnneMax INTO quantiteMaxEvent FROM EVENEMENT 
+    WHERE idEvent = NEW.idEvent;
+
+    IF quantiteInscrite + 1 > quantiteMaxEvent THEN
+        SIGNAL SQLSTATE '45000' 
+        SET MESSAGE_TEXT = 'l''evenement est déjà complet';
+    END IF;
+
+END |
+
+-- trigger de verification pour l'emploi du temps d'un groupe (temps d'installation )
+CREATE TRIGGER trigger_verif_temps_concert
+BEFORE INSERT ON PARTICIPE 
+FOR EACH ROW
+BEGIN
+    DECLARE tempsInstallation TIME;
+    DECLARE finDernierConcertGroupe DATETIME;
+    DECLARE debutConcertPrevu DATETIME;
+
+    -- recupere le temps d'installation d'un concert si la requete ne renvoie pas de temps d'installation, par exemple pour une activité alors il est a 00:00
+    SELECT IFNULL(tpsInstalle, '00:00:00') INTO tempsInstallation FROM CONCERT 
+    WHERE idEvent = NEW.idEvent;
+
+    -- recupere l'heure du concert prévu
+    SELECT ADDTIME(DATE(debut), heureE) INTO debutConcertPrevu FROM EVENEMENT NATURAL JOIN SEDEROULE NATURAL JOIN JOURNEE 
+    WHERE idEvent = NEW.idEvent; 
+
+
+    -- recupere l'heure et le jour du dernier concert du groupe qui a lieu avant le concert prévu
+    SELECT max(ADDTIME(DATE(debut), ADDTIME(heureE, duree))) INTO finDernierConcertGroupe 
+    FROM EVENEMENT NATURAL JOIN PARTICIPE NATURAL JOIN SEDEROULE NATURAL JOIN JOURNEE
+    WHERE idGroupe = NEW.idGroupe AND ADDTIME(DATE(debut), ADDTIME(heureE, duree)) < debutConcertPrevu;
+    
+    -- on verifie si ils ont assez de temps (si finDernierConcertGroupe est NULL alors le groupe n'a pas eu de concert recements donc ils auront forcement le temps)
+    IF ADDTIME(finDernierConcertGroupe, tempsInstallation) > debutConcertPrevu AND finDernierConcertGroupe IS NOT NULL THEN
+        SIGNAL SQLSTATE '45000' 
+        SET MESSAGE_TEXT = 'les artistes n''auront pas assez de temps pour s''installer';
+    END IF;
+
+
+END |
+
+-- trigger pour les horaires d'un evenement dans une journée (il ne dépasse pas)
+CREATE TRIGGER trigger_verif_horaires_evenement
+BEFORE INSERT ON SEDEROULE
+FOR EACH ROW
+BEGIN
+    DECLARE finJournee DATETIME;
+    DECLARE debutJournee DATETIME;
+    DECLARE finEvenement DATETIME;
+
+    -- recupere la fin de la journée et le début de la journée
+    SELECT fin, debut INTO finJournee, debutJournee FROM JOURNEE
+    WHERE idJournee = NEW.idJournee;
+
+    -- recupere la fin de l'evenement
+    SELECT ADDTIME(DATE(debutJournee), ADDTIME(heureE, duree)) INTO finEvenement
+    FROM EVENEMENT
+    WHERE idEvent = NEW.idEvent;
+
+    IF finEvenement > finJournee THEN
+        SIGNAL SQLSTATE '45000' 
+        SET MESSAGE_TEXT = 'l''evenement dure plus longtemps que la journée';
+    END IF;
+
+END |
+
 DELIMITER ;
 
