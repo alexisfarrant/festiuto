@@ -1,3 +1,5 @@
+-- insertion fait par nous
+
 INSERT INTO VILLE (idVille, nomVille, codePostal)
 VALUES (1, 'Orléans', 45000);
 
@@ -6,19 +8,19 @@ VALUES (1, '2027-09-04', 2, 1);
 
 
 
-INSERT INTO JOURNEE (idJournee, idFest, debut, fin)
-VALUES (1, 1, '2027-09-04 8:00:00', '2027-09-05 2:00:00');
+INSERT INTO JOURNEE (idJournee, debut, fin)
+VALUES (1, '2027-09-04 8:00:00', '2027-09-05 2:00:00');
 
 INSERT INTO LIEUX (idLieu, idVille, adresse, capacite)
 VALUES (1, 1, '16 rue d''Issoudun', 1000);
 
-INSERT INTO EVENEMENT (idEvent, idJournee, idLieu, nomE, heureE, duree, estGratuit, nbPersonnneMax)
-VALUES (1, 1, 1, 'Fête d''ouverture du festival', '8:15:00', '1:00:00', true, 1000),
-    (2, 1, 1, "activité pâte a modelé", '9:30:00', '1:30:00', false, 50);
+INSERT INTO EVENEMENT (idEvent, idLieu, nomE, heureE, duree, estGratuit, nbPersonnneMax)
+VALUES (1, 1, 'Fête d''ouverture du festival', '8:15:00', '1:00:00', true, 1000),
+    (2, 1, "activité pâte a modelé", '9:30:00', '1:30:00', false, 50);
 
 
-INSERT INTO CONCERT (idEvent, tpsInstalle)
-VALUES (1, '1:12:00');
+INSERT INTO CONCERT (idEvent, tpsInstalle, tpsDemontage)
+VALUES (1, '1:12:00', '0:30:00');
 
 INSERT INTO ACTIVITE (idEvent)
 VALUES (2);
@@ -42,8 +44,8 @@ VALUES (2, 'organisateur');
 INSERT INTO MUSICIEN (idPersonne, instrument)
 VALUES (3, 'voix');
 
-INSERT INTO GROUPE (idGroupe, descriptionGroupe, nomGroupe)
-VALUES (1, 'groupe de mickael jackson', 'jackson');
+INSERT INTO GROUPE (idGroupe, descriptionGroupe, nomGroupe, urlPhoto)
+VALUES (1, 'groupe de mickael jackson', 'jackson', 'lien photo');
 
 INSERT INTO LIEN (lien, idGroupe)
 VALUES ('https://youtu.be/SDDC-QdOR14?si=oOBlNIafZHZfoQgE', 1);
@@ -54,8 +56,8 @@ VALUES (1, 'pop');
 INSERT INTO SOUS_GENRE (idSousGenre, nomSousGenre, idStyle)
 VALUES (1, 'synthpop', 1);
 
-INSERT INTO HEBERGEMENT (idHebergement, nomHebergement, idFest, nbPlaces)
-VALUES (1, 'chambre de luxe', 1, 2);
+INSERT INTO HEBERGEMENT (idHebergement, nomHebergement, nbPlaces)
+VALUES (1, 'chambre de luxe', 2);
 
 INSERT INTO PREINSCRIPTION (idEvent, idPersonne)
 VALUES (1, 1);
@@ -69,7 +71,7 @@ VALUES (3, 1);
 INSERT INTO APPARTIENT (idGroupe, idStyle)
 VALUES (1, 1);
 
-INSERT INTO HEBERGER (idGroupe, idHebergement, debut, fin)
+INSERT INTO HEBERGER (idGroupe, idHebergement, debutH, fin)
 VALUES (1, 1, '2027-09-04 8:00:00', '2027-09-05 8:00:00');
 
 INSERT INTO BILLET (numBillet, prixBillet, idTypeBillet, UUID)
@@ -89,3 +91,20 @@ VALUES (1, 1);
 INSERT INTO ACCES_EVENT (idEvent, numBillet)
 VALUES (2, 3);
 
+INSERT INTO PARTICIPE (idGroupe, idEvent)
+VALUES (1, 1);
+
+INSERT INTO SEDEROULE (idJournee, idEvent)
+VALUES (1, 1),
+    (1, 2);
+
+INSERT INTO ESTPROGRAMMEE (idJournee, idFest)
+VALUES (1, 1);
+
+INSERT INTO ESTSITUE (idHebergement, idFest)
+VALUES (1, 1);
+
+INSERT INTO PRESENCE (idGroupe, idJournee, arrivee, depart)
+VALUES (1, 1, '8:00:00', '18:00:00');
+
+-- fin des insertions fait par nous
