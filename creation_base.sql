@@ -256,7 +256,7 @@ BEGIN
     END IF;
 END |
 
---triggers pour verifier si la capacité du logement est suffisante pour le groupe
+--trigger pour verifier si la capacité du logement est suffisante pour le groupe
 
 CREATE TRIGGER trigger_verif_capacite_hebergement
 BEFORE INSERT ON HEBERGER
@@ -267,5 +267,10 @@ BEGIN
         SET MESSAGE_TEXT = 'l''hébergement n''a pas assez de capacité';
     END IF;
 END |
+
+
+-- trigger a faire pour la preinscription (limite)
+
+-- trigger pour l'emploi du temps d'un groupe (temps d'installation )
 DELIMITER ;
 
