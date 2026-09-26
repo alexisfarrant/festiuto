@@ -364,11 +364,16 @@ BEFORE INSERT ON PARTICIPE
 FOR EACH ROW
 BEGIN
     DECLARE tempsInstallation TIME;
+    DECLARE tempsDemontage TIME;
     DECLARE finDernierConcertGroupe DATETIME;
     DECLARE debutConcertPrevu DATETIME;
 
-    -- recupere le temps d'installation d'un concert si la requete ne renvoie pas de temps d'installation, par exemple pour une activité alors il est a 00:00
-    SELECT IFNULL(tpsInstalle, '00:00:00') INTO tempsInstallation FROM CONCERT 
+    -- recupere le temps d'installation d'un concert si la requete ne renvoie pas de temps d'installation, par exemple pour une activité alors il est a 00:00 (on utilise max() pour optenir un NULL au lieu d'un empty set)
+    SELECT IFNULL(max(tpsInstalle), '00:00:00') INTO tempsInstallation FROM CONCERT 
+    WHERE idEvent = NEW.idEvent;
+
+    -- recupere le temps de démontage d'un concert si la requete ne renvoie pas de temps de démontage, par exemple pour une activité alors il est a 00:00 (on utilise max() pour optenir un NULL au lieu d'un empty set)
+    SELECT IFNULL(max(tpsDemontage), '00:00:00') INTO tempsDemontage FROM CONCERT 
     WHERE idEvent = NEW.idEvent;
 
     -- recupere l'heure du concert prévu
@@ -382,7 +387,7 @@ BEGIN
     WHERE idGroupe = NEW.idGroupe AND ADDTIME(DATE(debut), ADDTIME(heureE, duree)) < debutConcertPrevu;
     
     -- on verifie si ils ont assez de temps (si finDernierConcertGroupe est NULL alors le groupe n'a pas eu de concert recements donc ils auront forcement le temps)
-    IF ADDTIME(finDernierConcertGroupe, tempsInstallation) > debutConcertPrevu AND finDernierConcertGroupe IS NOT NULL THEN
+    IF ADDTIME(ADDTIME(finDernierConcertGroupe, tempsDemontage), tempsInstallation) > debutConcertPrevu AND finDernierConcertGroupe IS NOT NULL THEN
         SIGNAL SQLSTATE '45000' 
         SET MESSAGE_TEXT = 'les artistes n''auront pas assez de temps pour s''installer';
     END IF;
