@@ -53,11 +53,11 @@ CREATE TABLE EVENEMENT(
     idJournee INT,
     idLieu INT,
     nomE VARCHAR(50),
-    heureE TIME,
+    heureE TIME, -- check que l'heure est < 24
     duree TIME,
     estGratuit BOOLEAN,
-    nbPersonnneMax INT,
-    PRIMARY KEY (idEvent),
+    nbPersonnneMax INT, -- trigger que le nb de personne max est inférieur ou égale à la capacité du lieux
+    PRIMARY KEY (idEvent),  
     FOREIGN KEY (idJournee) REFERENCES JOURNEE(idJournee),
     FOREIGN KEY (idLieu) REFERENCES LIEUX(idLieu)
 );
@@ -85,7 +85,7 @@ CREATE TABLE PERSONNE(
     idPersonne INT,
     prenomPersonne VARCHAR(20),
     nomPersonne VARCHAR(20),
-    dDN DATE,
+    dDN DATE, -- check la personne est bien née avant la date actuelle
     adressePersonne VARCHAR(50),
     tel VARCHAR(13), -- on stocke le pays du numero (+33 pour la france)
     PRIMARY KEY (idPersonne)
