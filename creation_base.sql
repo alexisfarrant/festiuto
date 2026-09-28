@@ -420,8 +420,6 @@ BEGIN
 
 END |
 
-DELIMITER ;
-
 CREATE TRIGGER trigger_verif_evenement_chevauche
 BEFORE INSERT ON EVENEMENT
 FOR EACH ROW
@@ -431,3 +429,5 @@ BEGIN
         SET MESSAGE_TEXT = "le créneau est déjà utilisé par un autre évenement"
     END IF;
 END |
+
+DELIMITER ;
