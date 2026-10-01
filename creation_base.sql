@@ -420,11 +420,14 @@ BEGIN
 
 END |
 
-CREATE TRIGGER trigger_verif_evenement_chevauche
+CREATE OR REPLACE TRIGGER trigger_verif_evenement_chevauche
 BEFORE INSERT ON SEDEROULE
 FOR EACH ROW
 BEGIN
-    IF EXISTS (SELECT 1 FROM SEDEROULE NATURAL JOIN EVENEMENT NATURAL JOIN JOURNEE where idEvent=NEW.idEvent and idJournee=NEW.idJournee) THEN
+    DECLARE nouveauLieu int;
+    SELECT idLieu into nouveauLieu
+    FROM EVENEMENT where idEvent= NEW.idEvent;
+    IF EXISTS (SELECT 1 FROM SEDEROULE NATURAL JOIN EVENEMENT NATURAL JOIN JOURNEE where idLieu=nouveauLieu and idJournee=NEW.idJournee) THEN
         SIGNAL SQLSTATE '45000' 
         SET MESSAGE_TEXT = "le créneau est déjà utilisé par un autre évenement";
     END IF;

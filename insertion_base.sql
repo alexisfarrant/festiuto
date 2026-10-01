@@ -388,3 +388,8 @@ INSERT INTO SEDEROULE (idJournee, idEvent) VALUES (1, 6);
 -- Le groupe 1 joue déjà sur l'événement 1. L'associer au concert 6 doit échouer :
 -- Doit renvoyer : "les artistes n'auront pas assez de temps pour s'installer"
 INSERT INTO PARTICIPE (idGroupe, idEvent) VALUES (1, 6);
+
+INSERT INTO EVENEMENT (idEvent, idLieu, nomE, heureE, duree, estGratuit, nbPersonnneMax) VALUES 
+(7, 1, 'Concert en même temps que le 6', '09:30:00', '01:00:00', false, 500);
+
+INSERT INTO SEDEROULE (idJournee, idEvent) VALUES (1, 7);
