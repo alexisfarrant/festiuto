@@ -35,7 +35,7 @@ CREATE TABLE EVENEMENT(
     heureE TIME, -- check que l'heure est < 24
     duree TIME,
     estGratuit BOOLEAN,
-    nbPersonnneMax INT, -- trigger que le nb de personne max est inférieur ou égale à la capacité du lieux
+    nbPersonneMax INT, -- trigger que le nb de personne max est inférieur ou égale à la capacité du lieux
     PRIMARY KEY (idEvent),  
     FOREIGN KEY (idLieu) REFERENCES LIEUX(idLieu)
 );
@@ -348,7 +348,7 @@ BEGIN
     WHERE idEvent = NEW.idEvent;
 
     -- recupere la capacité max de l'evenement
-    SELECT nbPersonnneMax INTO quantiteMaxEvent FROM EVENEMENT 
+    SELECT nbPersonneMax INTO quantiteMaxEvent FROM EVENEMENT 
     WHERE idEvent = NEW.idEvent;
 
     IF quantiteInscrite + 1 > quantiteMaxEvent THEN
