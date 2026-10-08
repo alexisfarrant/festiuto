@@ -166,7 +166,7 @@ CREATE TABLE HEBERGER(
     idHebergement INT,
     debutH datetime,
     fin datetime,
-    PRIMARY KEY(idHebergement, idGroupe, debutH, fin),
+    PRIMARY KEY(idHebergement, idGroupe, debutH),
     FOREIGN KEY(idHebergement) references HEBERGEMENT(idHebergement),
     FOREIGN KEY(idGroupe) references GROUPE(idGroupe)
 );
@@ -175,7 +175,7 @@ CREATE TABLE BILLET(
     numBillet INT,
     prixBillet DECIMAL(6,2),
     idTypeBillet INT,
-    UUID VARCHAR(36),
+    UUID VARCHAR(36) UNIQUE,
     estScannee BOOLEAN DEFAULT false,
     dateScan DATETIME DEFAULT NULL,
     statutBillet VARCHAR(10) DEFAULT NULL,
