@@ -420,6 +420,7 @@ BEGIN
 
 END |
 
+-- trigger pour verifier que deux evenements ne se chevauchent pas au même endroit
 CREATE OR REPLACE TRIGGER trigger_verif_evenement_chevauche
 BEFORE INSERT ON SEDEROULE
 FOR EACH ROW
