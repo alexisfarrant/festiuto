@@ -419,19 +419,4 @@ BEGIN
     END IF;
 
 END |
-
--- trigger pour verifier que deux evenements ne se chevauchent pas au même endroit
-CREATE OR REPLACE TRIGGER trigger_verif_evenement_chevauche
-BEFORE INSERT ON SEDEROULE
-FOR EACH ROW
-BEGIN
-    DECLARE nouveauLieu int;
-    SELECT idLieu into nouveauLieu
-    FROM EVENEMENT where idEvent= NEW.idEvent;
-    IF EXISTS (SELECT 1 FROM SEDEROULE NATURAL JOIN EVENEMENT NATURAL JOIN JOURNEE where idLieu=nouveauLieu and idJournee=NEW.idJournee) THEN
-        SIGNAL SQLSTATE '45000' 
-        SET MESSAGE_TEXT = "le créneau est déjà utilisé par un autre évenement";
-    END IF;
-END |
-
 DELIMITER ;
