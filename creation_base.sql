@@ -365,7 +365,7 @@ FOR EACH ROW
 BEGIN
     DECLARE tempsInstallation TIME;
     DECLARE tempsDemontage TIME;
-    DECLARE finDernierConcer-- insertion fait par nous
+    DECLARE finDernierConcertGroupe DATETIME;
     DECLARE debutConcertPrevu DATETIME;
 
     -- recupere le temps d'installation d'un concert si la requete ne renvoie pas de temps d'installation, par exemple pour une activité alors il est a 00:00 (on utilise max() pour optenir un NULL au lieu d'un empty set)
