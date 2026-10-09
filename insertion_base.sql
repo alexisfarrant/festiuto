@@ -14,7 +14,7 @@ VALUES (1, '2027-09-04 8:00:00', '2027-09-05 2:00:00');
 INSERT INTO LIEUX (idLieu, idVille, adresse, capacite)
 VALUES (1, 1, '16 rue d''Issoudun', 1000);
 
-INSERT INTO EVENEMENT (idEvent, idLieu, nomE, heureE, duree, estGratuit, nbPersonnneMax)
+INSERT INTO EVENEMENT (idEvent, idLieu, nomE, heureE, duree, estGratuit, nbPersonneMax)
 VALUES (1, 1, 'Fête d''ouverture du festival', '8:15:00', '1:00:00', true, 1000),
     (2, 1, "activité pâte a modelé", '9:30:00', '1:30:00', false, 50);
 
@@ -161,7 +161,7 @@ INSERT INTO HEBERGER (idGroupe, idHebergement, debutH, fin)
 VALUES (2, 3, '2027-09-04 12:00:00', '2027-09-06 12:00:00');
 
 -- Événement VIP très restreint (max 2 personnes)
-INSERT INTO EVENEMENT (idEvent, idLieu, nomE, heureE, duree, estGratuit, nbPersonnneMax)
+INSERT INTO EVENEMENT (idEvent, idLieu, nomE, heureE, duree, estGratuit, nbPersonneMax)
 VALUES (3, 2, 'Masterclass Guitare VIP', '14:00:00', '02:00:00', false, 2);
 
 INSERT INTO ACTIVITE (idEvent) VALUES (3);
@@ -204,7 +204,7 @@ INSERT INTO PREINSCRIPTION (idEvent, idPersonne) VALUES (3, 4); -- 2/2 (Complet)
 
 -- TEST TRIGGER 4 : Événement qui déborde des horaires de la journée
 -- La journée 1 finit à 02:00:00 (le 05/09). Créons un événement qui dépasse cette fin.
-INSERT INTO EVENEMENT (idEvent, idLieu, nomE, heureE, duree, estGratuit, nbPersonnneMax)
+INSERT INTO EVENEMENT (idEvent, idLieu, nomE, heureE, duree, estGratuit, nbPersonneMax)
 VALUES (4, 1, 'After Late Night', '23:00:00', '04:00:00', true, 100); -- Finit à 03:00 (soit +1h après la journée)
 
 -- Cette association doit échouer avec l'erreur 'l''evenement dure plus longtemps que la journée' :
@@ -290,7 +290,7 @@ INSERT INTO HEBERGER (idGroupe, idHebergement, debutH, fin) VALUES
 (2, 3, '2027-09-04 12:00:00', '2027-09-06 12:00:00');
 
 -- Événements & Concerts
-INSERT INTO EVENEMENT (idEvent, idLieu, nomE, heureE, duree, estGratuit, nbPersonnneMax) VALUES 
+INSERT INTO EVENEMENT (idEvent, idLieu, nomE, heureE, duree, estGratuit, nbPersonneMax) VALUES 
 (3, 2, 'Concert Pink Floyd', '20:00:00', '02:00:00', false, 5000),
 (4, 2, 'Masterclass Guitare VIP', '14:00:00', '01:30:00', false, 2); -- Limité à 2 personnes
 
@@ -364,7 +364,7 @@ INSERT INTO PREINSCRIPTION (idEvent, idPersonne) VALUES (4, 1);
 -- La journée 1 finit à 02:00 le lendemain (durée totale couverte).
 -- Création d'un événement tardif durant 4h à partir de 23:30 (finit à 03:30).
 -- -----------------------------------------------------------------
-INSERT INTO EVENEMENT (idEvent, idLieu, nomE, heureE, duree, estGratuit, nbPersonnneMax) VALUES 
+INSERT INTO EVENEMENT (idEvent, idLieu, nomE, heureE, duree, estGratuit, nbPersonneMax) VALUES 
 (5, 1, 'Night Session', '23:30:00', '04:00:00', true, 100);
 
 -- Doit renvoyer : "l'evenement dure plus longtemps que la journée"
@@ -377,7 +377,7 @@ INSERT INTO SEDEROULE (idJournee, idEvent) VALUES (1, 5);
 -- Nouveau Concert (idEvent=6) : commence à 09:30:00, tpsInstalle='00:30:00'.
 -- Fin du concert 1 + démontage (09:15 + 30m = 09:45) > Début concert 6 (09:30) => Échec.
 -- -----------------------------------------------------------------
-INSERT INTO EVENEMENT (idEvent, idLieu, nomE, heureE, duree, estGratuit, nbPersonnneMax) VALUES 
+INSERT INTO EVENEMENT (idEvent, idLieu, nomE, heureE, duree, estGratuit, nbPersonneMax) VALUES 
 (6, 1, 'Deuxième concert enchaîné', '09:30:00', '01:00:00', false, 500);
 
 INSERT INTO CONCERT (idEvent, tpsInstalle, tpsDemontage) VALUES 
@@ -389,7 +389,7 @@ INSERT INTO SEDEROULE (idJournee, idEvent) VALUES (1, 6);
 -- Doit renvoyer : "les artistes n'auront pas assez de temps pour s'installer"
 INSERT INTO PARTICIPE (idGroupe, idEvent) VALUES (1, 6);
 
-INSERT INTO EVENEMENT (idEvent, idLieu, nomE, heureE, duree, estGratuit, nbPersonnneMax) VALUES 
+INSERT INTO EVENEMENT (idEvent, idLieu, nomE, heureE, duree, estGratuit, nbPersonneMax) VALUES 
 (7, 1, 'Concert en même temps que le 6', '09:30:00', '01:00:00', false, 500);
 
 INSERT INTO SEDEROULE (idJournee, idEvent) VALUES (1, 7);
