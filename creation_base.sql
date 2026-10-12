@@ -107,18 +107,10 @@ CREATE TABLE LIEN(
     FOREIGN KEY (idGroupe) references GROUPE(idGroupe)
 );
 
-CREATE TABLE GENRE_MUSICAL(
-    idStyle INT,
-    nomStyle VARCHAR(20),
-    PRIMARY KEY(idStyle)
-);
-
-CREATE TABLE SOUS_GENRE(
-    idSousGenre INT,
-    nomSousGenre VARCHAR(20),
-    idStyle INT,
-    PRIMARY KEY(idSousGenre,idStyle),
-    FOREIGN KEY (idStyle) references GENRE_MUSICAL(idStyle)
+CREATE TABLE GENRE(
+    idGenre INT,
+    nomGenre VARCHAR(20),
+    PRIMARY KEY(idGenre)
 );
 
 CREATE TABLE HEBERGEMENT(
@@ -154,11 +146,11 @@ CREATE TABLE FAITPARTIE(
 );
 
 CREATE TABLE APPARTIENT(
-    idGroupe INT,
-    idStyle INT,
-    PRIMARY KEY(idStyle,idGroupe),
-    FOREIGN KEY(idStyle) references GENRE_MUSICAL(idStyle),
-    FOREIGN KEY(idGroupe) references GROUPE(idGroupe)
+    idConcert INT,
+    idGenre INT,
+    PRIMARY KEY(idGenre,idConcert),
+    FOREIGN KEY(idGenre) references GENRE(idGenre),
+    FOREIGN KEY(idConcert) references CONCERT(idEvent)
 );
 
 CREATE TABLE HEBERGER(
@@ -256,6 +248,23 @@ CREATE TABLE PRESENCE(
     PRIMARY KEY(idGroupe, idJournee),
     FOREIGN KEY(idGroupe) references GROUPE(idGroupe),
     FOREIGN KEY(idJournee) references JOURNEE(idJournee)
+);
+
+CREATE TABLE AIME(
+    idPersonne INT,
+    idGenre INT,
+    note TINYINT,
+    PRIMARY KEY(idPersonne, idGenre),
+    FOREIGN KEY(idPersonne) references PERSONNE(idPersonne),
+    FOREIGN KEY(idGenre) references GENRE(idGenre)
+);
+
+CREATE TABLE EST_SOUS_GENRE(
+    idGenre INT,
+    idGenre_parent INT,
+    PRIMARY KEY(idGenre, idGenre_parent),
+    FOREIGN KEY(idGenre) references GENRE(idGenre),
+    FOREIGN KEY(idGenre_parent) references GENRE(idGenre)
 );
 
 DELIMITER |
