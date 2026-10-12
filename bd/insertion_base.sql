@@ -65,7 +65,7 @@ VALUES (1, 1);
 INSERT INTO FAITPARTIE (idPersonne, idGroupe)
 VALUES (3, 1);
 
-INSERT INTO APPARTIENT (idGroupe, idGenre)
+INSERT INTO APPARTIENT (idConcert, idGenre)
 VALUES (1, 1);
 
 INSERT INTO HEBERGER (idGroupe, idHebergement, debutH, fin)
