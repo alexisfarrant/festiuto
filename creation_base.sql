@@ -35,7 +35,7 @@ CREATE TABLE EVENEMENT(
     heureE TIME, -- check que l'heure est < 24
     duree TIME,
     estGratuit BOOLEAN,
-    nbPersonnneMax INT, -- trigger que le nb de personne max est inférieur ou égale à la capacité du lieux
+    nbPersonneMax INT, -- trigger que le nb de personne max est inférieur ou égale à la capacité du lieux
     PRIMARY KEY (idEvent),  
     FOREIGN KEY (idLieu) REFERENCES LIEUX(idLieu)
 );
@@ -158,7 +158,7 @@ CREATE TABLE HEBERGER(
     idHebergement INT,
     debutH datetime,
     fin datetime,
-    PRIMARY KEY(idHebergement, idGroupe, debutH, fin),
+    PRIMARY KEY(idHebergement, idGroupe, debutH),
     FOREIGN KEY(idHebergement) references HEBERGEMENT(idHebergement),
     FOREIGN KEY(idGroupe) references GROUPE(idGroupe)
 );
@@ -167,7 +167,7 @@ CREATE TABLE BILLET(
     numBillet INT,
     prixBillet DECIMAL(6,2),
     idTypeBillet INT,
-    UUID VARCHAR(36),
+    UUID VARCHAR(36) UNIQUE,
     estScannee BOOLEAN DEFAULT false,
     dateScan DATETIME DEFAULT NULL,
     statutBillet VARCHAR(10) DEFAULT NULL,
@@ -357,7 +357,7 @@ BEGIN
     WHERE idEvent = NEW.idEvent;
 
     -- recupere la capacité max de l'evenement
-    SELECT nbPersonnneMax INTO quantiteMaxEvent FROM EVENEMENT 
+    SELECT nbPersonneMax INTO quantiteMaxEvent FROM EVENEMENT 
     WHERE idEvent = NEW.idEvent;
 
     IF quantiteInscrite + 1 > quantiteMaxEvent THEN
@@ -374,7 +374,7 @@ FOR EACH ROW
 BEGIN
     DECLARE tempsInstallation TIME;
     DECLARE tempsDemontage TIME;
-    DECLARE finDernierConcer-- insertion fait par nous
+    DECLARE finDernierConcertGroupe DATETIME;
     DECLARE debutConcertPrevu DATETIME;
 
     -- recupere le temps d'installation d'un concert si la requete ne renvoie pas de temps d'installation, par exemple pour une activité alors il est a 00:00 (on utilise max() pour optenir un NULL au lieu d'un empty set)
@@ -428,15 +428,4 @@ BEGIN
     END IF;
 
 END |
-
-CREATE TRIGGER trigger_verif_evenement_chevauche
-BEFORE INSERT ON EVENEMENT
-FOR EACH ROW
-BEGIN
-    IF EXISTS (SELECT 1 FROM EVENEMENT NATURAL JOIN JOURNEE where idLieu=NEW.idLieu and idJournee=NEW.idJournee) THEN
-        SIGNAL SQLSTATE '45000' 
-        SET MESSAGE_TEXT = "le créneau est déjà utilisé par un autre évenement"
-    END IF;
-END |
-
 DELIMITER ;

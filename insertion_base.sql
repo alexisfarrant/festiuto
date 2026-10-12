@@ -14,7 +14,7 @@ VALUES (1, '2027-09-04 8:00:00', '2027-09-05 2:00:00');
 INSERT INTO LIEUX (idLieu, idVille, adresse, capacite)
 VALUES (1, 1, '16 rue d''Issoudun', 1000);
 
-INSERT INTO EVENEMENT (idEvent, idLieu, nomE, heureE, duree, estGratuit, nbPersonnneMax)
+INSERT INTO EVENEMENT (idEvent, idLieu, nomE, heureE, duree, estGratuit, nbPersonneMax)
 VALUES (1, 1, 'Fête d''ouverture du festival', '8:15:00', '1:00:00', true, 1000),
     (2, 1, "activité pâte a modelé", '9:30:00', '1:30:00', false, 50);
 
