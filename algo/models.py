@@ -5,6 +5,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.mysql import TINYINT
 from sqlalchemy.orm import declarative_base, relationship
 from sqlalchemy.sql import expression
+from sqlalchemy import create_engine
 
 Base = declarative_base()
 
@@ -266,3 +267,9 @@ class EstSousGenre(Base):
     __tablename__ = 'EST_SOUS_GENRE'
     idGenre = Column(Integer, ForeignKey('GENRE.idGenre'), primary_key=True)
     idGenre_parent = Column(Integer, ForeignKey('GENRE.idGenre'), primary_key=True)
+
+if __name__ == "__main__":
+    engine=create_engine('mysql://o22501394:o22501394@servinfo-maria/DBo22501394')
+    Base.metadata.drop_all(bind=engine)
+    Base.metadata.create_all(engine)
+    print("Toutes les tables ont été créées avec succès !")
