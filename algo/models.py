@@ -95,32 +95,40 @@ class Personne(Base):
     adressePersonne = Column(String(50))
     tel = Column(String(13))
 
-    client = relationship("Client", back_populates="personne", uselist=False)
-    personnel = relationship("Personnel", back_populates="personne", uselist=False)
-    musicien = relationship("Musicien", back_populates="personne", uselist=False)
+    type_personne = Column(String(50))
+
+    __mapper_args__ = {
+        'polymorphic_identity': 'PERSONNE',
+        'polymorphic_on': type_personne
+    }
 
 
-class Client(Base):
+class Client(Personne):
     __tablename__ = 'CLIENT'
     idPersonne = Column(Integer, ForeignKey('PERSONNE.idPersonne'), primary_key=True)
 
-    personne = relationship("Personne", back_populates="client")
+    __mapper_args__ = {
+        'polymorphic_identity': 'CLIENT',
+    }
 
-
-class Personnel(Base):
+class Personnel(Personne):
     __tablename__ = 'PERSONNEL'
     idPersonne = Column(Integer, ForeignKey('PERSONNE.idPersonne'), primary_key=True)
     poste = Column(String(30))
 
-    personne = relationship("Personne", back_populates="personnel")
+    __mapper_args__ = {
+        'polymorphic_identity': 'PERSONNEL',
+    }
 
 
-class Musicien(Base):
+class Musicien(Personne):
     __tablename__ = 'MUSICIEN'
     idPersonne = Column(Integer, ForeignKey('PERSONNE.idPersonne'), primary_key=True)
     instrument = Column(String(20))
 
-    personne = relationship("Personne", back_populates="musicien")
+    __mapper_args__ = {
+        'polymorphic_identity': 'MUSICIEN',
+    }
 
 
 class Groupe(Base):
