@@ -104,5 +104,19 @@ VALUES (1, 1);
 INSERT INTO PRESENCE (idGroupe, idJournee, arrivee, depart)
 VALUES (1, 1, '8:00:00', '18:00:00');
 
+INSERT INTO GENRE(idGenre, nomGenre)
+VALUES (2, 'k-pop'),
+       (3, 'rock'),
+       (4, 'classic rock'),
+       (5, 'hard rock');
+
+INSERT INTO EST_SOUS_GENRE (idGenre, idGenre_parent)
+VALUES (2, 1),
+       (4, 3),
+       (5, 3);
+
+INSERT INTO AIME (idPersonne, idGenre, note)
+VALUES (1, 1, 8);
+
 -- fin des insertions fait par nous
 
