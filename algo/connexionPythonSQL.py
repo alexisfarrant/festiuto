@@ -1,6 +1,8 @@
 import sqlalchemy  
 from sqlalchemy import create_engine
 from sqlalchemy import text
+
+from fonctionsGroupes import *
 # pour avoir sqlalchemy :
 # sudo apt-get update 
 # sudo apt-get install python3-sqlalchemy
@@ -41,3 +43,5 @@ def listGenre(connexion):
     return genres
 
 print(listGenre(connexion))
+
+print(get_groupes_par_genre(connexion, "pop"))
