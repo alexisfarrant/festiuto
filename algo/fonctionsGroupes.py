@@ -6,10 +6,10 @@ from sqlalchemy import text
 
 import getpass
 
+
 def get_groupes_par_genre(connexion, nom_genre: str):
     groupes = []
-    
-    # Requête SQL avec les jointures nécessaires et un paramètre sécurisé
+
     query = text("""
         SELECT DISTINCT g.idGroupe, g.descriptionGroupe, g.nomGroupe, g.urlPhoto
         FROM GROUPE g
@@ -18,10 +18,9 @@ def get_groupes_par_genre(connexion, nom_genre: str):
         JOIN GENRE ge ON a.idGenre = ge.idGenre
         WHERE ge.nomGenre = :nom_genre
     """)
-    
+
     result = connexion.execute(query, {"nom_genre": nom_genre})
-    
-    # On parcourt les résultats en récupérant toutes les colonnes du groupe
+
     for row in result:
         groupes.append(Groupe(
             idGroupe=row.idGroupe,
@@ -29,5 +28,5 @@ def get_groupes_par_genre(connexion, nom_genre: str):
             nomGroupe=row.nomGroupe,
             urlPhoto=row.urlPhoto
         ))
-        
+
     return groupes
