@@ -2,7 +2,8 @@ import sqlalchemy
 from sqlalchemy import create_engine
 from sqlalchemy import text
 
-from fonctionsGroupes import *
+from fonctionsGroupes import listGenre, groupeParGenre
+
 # pour avoir sqlalchemy :
 # sudo apt-get update 
 # sudo apt-get install python3-sqlalchemy
@@ -35,13 +36,6 @@ def ouvrir_connexion(user,passwd,host,database):
 
 connexion = ouvrir_connexion("o22506000","o22506000","servinfo-maria","DBo22506000")
 
-def listGenre(connexion):
-    genres=[]
-    result = connexion.execute(text("select idGenre, nomGenre from GENRE"))
-    for(id,nom) in result:
-        genres.append(Genre(idGenre=id,nomGenre=nom))
-    return genres
-
 print(listGenre(connexion))
 
-print(get_groupes_par_genre(connexion, "pop"))
+print(groupeParGenre(connexion, "pop"))
