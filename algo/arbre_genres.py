@@ -9,12 +9,22 @@ class Genre:
     def __init__(self, id, nom, id_parent):
         self.id = id
         self.nom = nom
+        self.score = 0
         self.id_parent = id_parent
         self.les_sous_genres = []
             
     def get_id(self):
         return self.id
     
+    def get_nom(self):
+        return self.nom
+    
+    def get_score(self):
+        return self.score
+    
+    def set_score(self, score):
+        self.score = score
+        
     def ajoute_enfant(self, sous_genre):
         self.les_sous_genres.append(sous_genre)
     
