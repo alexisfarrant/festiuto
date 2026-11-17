@@ -58,8 +58,13 @@ class Evenement(Base):
     nbPersonneMax = Column(Integer)
 
     lieu = relationship("Lieux", back_populates="evenements")
-    concert = relationship("Concert", back_populates="evenement", uselist=False)
-    activite = relationship("Activite", back_populates="evenement", uselist=False)
+
+    type_event = Column(String(50))
+    
+    __mapper_args__ = {
+            'polymorphic_identity': 'EVENEMENT',
+            'polymorphic_on': type_event
+        }
 
 
 class Concert(Base):
@@ -68,14 +73,19 @@ class Concert(Base):
     tpsInstalle = Column(Time)
     tpsDemontage = Column(Time)
 
-    evenement = relationship("Evenement", back_populates="concert")
+    __mapper_args__ = {
+            'polymorphic_identity': 'CONCERT',
+        }
 
 
 class Activite(Base):
     __tablename__ = 'ACTIVITE'
     idEvent = Column(Integer, ForeignKey('EVENEMENT.idEvent'), primary_key=True)
-
-    evenement = relationship("Evenement", back_populates="activite")
+    description = Column(String(200))
+    
+    __mapper_args__ = {
+            'polymorphic_identity': 'ACTIVITE',
+        }
 
 
 class TypeBillet(Base):
