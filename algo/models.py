@@ -164,6 +164,14 @@ class Genre(Base):
     idGenre = Column(Integer, primary_key=True, autoincrement=False)
     nomGenre = Column(String(20))
 
+    sous_genres = relationship(
+        'Genre',
+        secondary='EST_SOUS_GENRE',
+        primaryjoin='Genre.idGenre == EST_SOUS_GENRE.c.idGenre_parent',
+        secondaryjoin='Genre.idGenre == EST_SOUS_GENRE.c.idGenre',
+        backref='genres_parents' 
+    )
+
 
 class Hebergement(Base):
     __tablename__ = 'HEBERGEMENT'
