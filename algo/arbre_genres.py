@@ -45,6 +45,32 @@ class Genre:
             float: le score du genre
         """
         return self.score
+
+    def get_id_parent(self):
+        return self.id_parent
+
+    def get_genre(self, id: int):
+        if self.get_id() == id:
+            return self
+        for genre in self.les_sous_genres:
+            resultat = genre.get_genre(id)
+            if resultat is not None:
+                return resultat
+        return None
+
+    def get_genre_str(self, nom: str):
+        if self.get_nom() == nom:
+            return self
+        for genre in self.les_sous_genres:
+            resultat = genre.get_genre_str(nom)
+            if resultat is not None:
+                return resultat
+        return None
+
+    def reset_scores(self):
+        self.score = 0
+        for genre in self.les_sous_genres:
+            genre.reset_scores()
     
     def set_score(self, score):
         """met à jour la valeur du score
@@ -53,6 +79,9 @@ class Genre:
             score (float): le nouveau score
         """
         self.score = score
+
+    def add_score(self, score):
+            self.score += score
         
     def ajoute_enfant(self, sous_genre):
         """ajoute un sous genre au genre
@@ -66,9 +95,11 @@ class Genre:
         """ajoute les sous-genres du genre à partir de la bd
         """
         result = bd.execute(text("select idGenre, nomGenre, idGenre_parent from GENRE natural left join EST_SOUS_GENRE where idGenre_parent="+str(self.get_id())))
-        for (idGenre, nomGenre, idGenre_parent) in result:
+        lignes = result.fetchall()
+        for (idGenre, nomGenre, idGenre_parent) in lignes:
             enfant = Genre(idGenre, nomGenre, idGenre_parent)
             self.les_sous_genres.append(enfant)
+            enfant.ajoute_enfants_bd()
     
     def get_sous_genres(self):
         """renvoie les sous-genres
@@ -89,7 +120,7 @@ class Genre:
         Returns:
             _type_: _description_
         """
-        texte = str(self.id) + ", " + self.nom + ", " + str(self.id_parent)
+        texte = str(self.id) + ", " + self.nom + ", " + str(self.id_parent) + " " + str(self.score)
 
         if est_racine:
             lignes = [texte]
@@ -136,5 +167,5 @@ def cree_arbre():
         musique.ajoute_enfant(genre)
     return musique
 
-arbre = cree_arbre()
-print(arbre)    
+
+    
