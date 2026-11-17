@@ -6,7 +6,12 @@ VALUES (1, 'Orléans', 45000);
 INSERT INTO FESTIVAL (idFest, dateFest, duree, idVille) 
 VALUES (1, '2027-09-04', 2, 1);
 
-
+INSERT INTO GENRE(idGenre, nomGenre)
+VALUES (1, 'pop'),
+       (2, 'k-pop'),
+       (3, 'rock'),
+       (4, 'classic rock'),
+       (5, 'hard rock');
 
 INSERT INTO JOURNEE (idJournee, debut, fin)
 VALUES (1, '2027-09-04 8:00:00', '2027-09-05 2:00:00');
@@ -49,9 +54,6 @@ VALUES (1, 'groupe de mickael jackson', 'jackson', 'lien photo');
 
 INSERT INTO LIEN (lien, idGroupe)
 VALUES ('https://youtu.be/SDDC-QdOR14?si=oOBlNIafZHZfoQgE', 1);
-
-INSERT INTO GENRE(idGenre, nomGenre)
-VALUES (1, 'pop');
 
 INSERT INTO HEBERGEMENT (idHebergement, nomHebergement, nbPlaces)
 VALUES (1, 'chambre de luxe', 2);
@@ -104,5 +106,33 @@ VALUES (1, 1);
 INSERT INTO PRESENCE (idGroupe, idJournee, arrivee, depart)
 VALUES (1, 1, '8:00:00', '18:00:00');
 
+INSERT INTO EST_SOUS_GENRE (idGenre, idGenre_parent)
+VALUES (2, 1),
+       (4, 3),
+       (5, 3);
+
+INSERT INTO AIME (idPersonne, idGenre, note)
+VALUES (1, 1, 8);
+
 -- fin des insertions fait par nous
 
+--insertions par claude
+
+-- genres supplémentaires (3 niveaux, frères, 2e racine)
+INSERT INTO GENRE (idGenre, nomGenre)
+VALUES (6, 'heavy metal'),
+       (7, 'synth-pop'),
+       (8, 'dance k-pop'),
+       (9, 'jazz'),
+       (10, 'bebop'),
+       (11, 'cool jazz');
+
+INSERT INTO EST_SOUS_GENRE (idGenre, idGenre_parent)
+VALUES (6, 5),   -- heavy metal < hard rock < rock
+       (7, 1),   -- synth-pop < pop
+       (8, 2),   -- dance k-pop < k-pop < pop
+       (10, 9),  -- bebop < jazz
+       (11, 9);  -- cool jazz < jazz
+
+INSERT INTO AIME (idPersonne, idGenre, note)
+VALUES (1, 7, 9);
