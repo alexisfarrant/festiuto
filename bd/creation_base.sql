@@ -253,7 +253,7 @@ CREATE TABLE PRESENCE(
 CREATE TABLE AIME(
     idPersonne INT,
     idGenre INT,
-    note TINYINT,
+    note TINYINT NOT NULL,
     PRIMARY KEY(idPersonne, idGenre),
     FOREIGN KEY(idPersonne) references PERSONNE(idPersonne),
     FOREIGN KEY(idGenre) references GENRE(idGenre)
