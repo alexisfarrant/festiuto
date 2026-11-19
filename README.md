@@ -18,3 +18,9 @@ pip freeze>requirements.txt
 
 ### Pour installer les plugin
 pip install -r requirements.txt
+
+### Pour lancer le programme
+flask run
+
+### Pour lancer les tests
+coverage run -m pytest
