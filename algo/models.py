@@ -67,7 +67,7 @@ class Evenement(Base):
         }
 
 
-class Concert(Base):
+class Concert(Evenement):
     __tablename__ = 'CONCERT'
     idEvent = Column(Integer, ForeignKey('EVENEMENT.idEvent'), primary_key=True)
     tpsInstalle = Column(Time)
@@ -78,7 +78,7 @@ class Concert(Base):
         }
 
 
-class Activite(Base):
+class Activite(Evenement):
     __tablename__ = 'ACTIVITE'
     idEvent = Column(Integer, ForeignKey('EVENEMENT.idEvent'), primary_key=True)
     description = Column(String(200))

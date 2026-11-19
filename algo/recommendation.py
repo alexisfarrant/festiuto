@@ -1,5 +1,6 @@
+from File import *
 from connexionPythonSQL import *
-from arbre_genres import Genre, genereArbre
+from arbre_genres import Genre, cree_arbre
 
 la_connexion = ouvrir_connexion("o22501394", "o22501394", "servinfo-maria", "DBo22501394")
 
@@ -93,9 +94,27 @@ def naimePlus(arbreGenre: Genre, idPersonne: int, idGenre: int):
     bd.commit()
     getGenreAimee(idPersonne, arbreGenre)
 
+def getListRecommendationsGenre(idPersonne:int, arbreGenre:Genre):
+    arbreGenre = getGenreAimee(idPersonne,arbreGenre)
+    listeRecommendations = []
+    file = File()
+    file.enfiler(arbreGenre)
+    while not file.est_vide():
+        genre = file.defiler()
+        if genre.get_id() != 0 and genre.get_score() > 0:
+            listeRecommendations.append(genre)
+        for enfant in genre.get_sous_genres():
+            file.enfiler(enfant)
+    listeRecommendations.sort(key=lambda g: g.get_score(), reverse=True)
+    return listeRecommendations
+
+
+
 if __name__ == "__main__":
-    arbreGenre = genereArbre()
+    arbreGenre = cree_arbre()
 
-    arbreGenre = getGenreAimee(1, arbreGenre)
+    # arbreGenre = getGenreAimee(1, arbreGenre)
 
-    print(arbreGenre)
+    print(getListRecommendationsGenre(1,arbreGenre))
+
+    # print(arbreGenre)
