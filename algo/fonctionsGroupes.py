@@ -42,3 +42,7 @@ def listGenre(connexion):
     for(id,nom) in result:
         genres.append(Genre(idGenre=id,nomGenre=nom))
     return genres
+
+
+def groupeRecommandes (unGenre):
+    pass
