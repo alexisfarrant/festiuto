@@ -1,5 +1,7 @@
 from connexionPythonSQL import *
 from arbre_genres import Genre, cree_arbre
+from monApp.algo.connexionPythonSQL import *
+from monApp.algo.arbre_genres import Genre, genereArbre
 
 la_connexion = ouvrir_connexion("o22501394", "o22501394", "servinfo-maria", "DBo22501394")
 

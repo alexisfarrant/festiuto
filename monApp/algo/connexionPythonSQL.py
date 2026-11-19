@@ -8,7 +8,7 @@ from sqlalchemy import text
 
 import getpass
 
-from models import *
+from monApp.algo.models import *
 
 def ouvrir_connexion(user,passwd,host,database):
     """
