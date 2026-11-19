@@ -78,7 +78,7 @@ class Evenement(Base):
     def __repr__(self):
         return f"<Evenement(idEvent={self.idEvent}, idLieu={self.idLieu}, nomE='{self.nomE}', heureE={self.heureE}, duree={self.duree}, estGratuit={self.estGratuit}, nbPersonneMax={self.nbPersonneMax})>"
 
-class Concert(Base):
+class Concert(Evenement):
     __tablename__ = 'CONCERT'
     idEvent = Column(Integer, ForeignKey('EVENEMENT.idEvent'), primary_key=True)
     tpsInstalle = Column(Time)
@@ -91,7 +91,7 @@ class Concert(Base):
     def __repr__(self): 
         return f"<Concert(idEvent={self.idEvent}, tpsInstalle={self.tpsInstalle}, tpsDemontage={self.tpsDemontage})>"
 
-class Activite(Base):
+class Activite(Evenement):
     __tablename__ = 'ACTIVITE'
     idEvent = Column(Integer, ForeignKey('EVENEMENT.idEvent'), primary_key=True)
     description = Column(String(200))
