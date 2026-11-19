@@ -267,6 +267,21 @@ CREATE TABLE EST_SOUS_GENRE(
     FOREIGN KEY(idGenre_parent) references GENRE(idGenre)
 );
 
+CREATE TABLE CONNEXION(
+    identifiant VARCHAR(30),
+    motDePasse VARCHAR(30),
+    typeUtilisateur VARCHAR(10),
+    PRIMARY KEY(identifiant)
+);
+
+CREATE TABLE COMPTEAPPARTIENT(
+    identifiantConnexion VARCHAR(30),
+    identifiantPersonne INT,
+    PRIMARY KEY(identifiantConnexion, identifiantPersonne),
+    FOREIGN KEY(identifiantConnexion) references CONNEXION(identifiant),
+    FOREIGN KEY(identifiantPersonne) references PERSONNE(identifiant)
+);
+
 DELIMITER |
 
 -- triggers pour verifier si un billet a deja un acces sinon on refuse
