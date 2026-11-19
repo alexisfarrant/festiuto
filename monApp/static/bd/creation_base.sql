@@ -1,26 +1,27 @@
-CREATE TABLE FESTIVAL(
-    idFest INT PRIMARY KEY,
-    dateFest DATE,
-    duree INT, -- en nombre journee
-    idVille INT
-);
-
-CREATE TABLE JOURNEE(
-    idJournee INT,
-    debut datetime,
-    fin datetime,
-    PRIMARY KEY (idJournee)
-);
-
 CREATE TABLE VILLE (
-    idVille INT,
+    idVille INT AUTO_INCREMENT,
     nomVille VARCHAR(50),
     codePostal INT,
     PRIMARY KEY (idVille)
 );
 
+CREATE TABLE FESTIVAL(
+    idFest INT PRIMARY KEY AUTO_INCREMENT,
+    dateFest DATE,
+    duree INT, -- en nombre journee
+    idVille INT,
+    FOREIGN KEY(idVille) REFERENCES VILLE(idVille)
+);
+
+CREATE TABLE JOURNEE(
+    idJournee INT AUTO_INCREMENT,
+    debut datetime,
+    fin datetime,
+    PRIMARY KEY (idJournee)
+);
+
 CREATE TABLE LIEUX(
-    idLieu INT,
+    idLieu INT AUTO_INCREMENT,
     idVille INT,
     adresse VARCHAR(40),
     capacite INT,
@@ -29,7 +30,7 @@ CREATE TABLE LIEUX(
 );
 
 CREATE TABLE EVENEMENT(
-    idEvent INT,
+    idEvent INT AUTO_INCREMENT,
     idLieu INT,
     nomE VARCHAR(50),
     heureE TIME, -- check que l'heure est < 24
@@ -55,13 +56,13 @@ CREATE TABLE ACTIVITE(
 );
 
 CREATE TABLE TYPEBILLET(
-    idTypeBillet INT,
+    idTypeBillet INT AUTO_INCREMENT,
     nomType VARCHAR(20),
     PRIMARY KEY (idTypeBillet)
 );
 
 CREATE TABLE PERSONNE(
-    idPersonne INT,
+    idPersonne INT AUTO_INCREMENT,
     prenomPersonne VARCHAR(20),
     nomPersonne VARCHAR(20),
     dDN DATE, -- check la personne est bien née avant la date actuelle
@@ -93,7 +94,7 @@ CREATE TABLE MUSICIEN(
 );
 
 CREATE TABLE GROUPE(
-    idGroupe INT,
+    idGroupe INT AUTO_INCREMENT,
     descriptionGroupe VARCHAR(200),
     nomGroupe VARCHAR(40),
     urlPhoto VARCHAR(60),
@@ -108,13 +109,13 @@ CREATE TABLE LIEN(
 );
 
 CREATE TABLE GENRE(
-    idGenre INT,
+    idGenre INT AUTO_INCREMENT,
     nomGenre VARCHAR(20),
     PRIMARY KEY(idGenre)
 );
 
 CREATE TABLE HEBERGEMENT(
-    idHebergement INT,
+    idHebergement INT AUTO_INCREMENT,
     nomHebergement VARCHAR(20),
     nbPlaces INT,
     PRIMARY KEY(idHebergement)
@@ -164,7 +165,7 @@ CREATE TABLE HEBERGER(
 );
 
 CREATE TABLE BILLET(
-    numBillet INT,
+    numBillet INT AUTO_INCREMENT,
     prixBillet DECIMAL(6,2),
     idTypeBillet INT,
     UUID VARCHAR(36) UNIQUE,
@@ -269,7 +270,7 @@ CREATE TABLE EST_SOUS_GENRE(
 
 CREATE TABLE CONNEXION(
     identifiant VARCHAR(30),
-    motDePasse VARCHAR(30),
+    motDePasse VARCHAR(255),
     typeUtilisateur VARCHAR(10),
     PRIMARY KEY(identifiant)
 );
@@ -279,7 +280,7 @@ CREATE TABLE COMPTEAPPARTIENT(
     identifiantPersonne INT,
     PRIMARY KEY(identifiantConnexion, identifiantPersonne),
     FOREIGN KEY(identifiantConnexion) references CONNEXION(identifiant),
-    FOREIGN KEY(identifiantPersonne) references PERSONNE(identifiant)
+    FOREIGN KEY(identifiantPersonne) references PERSONNE(idPersonne)
 );
 
 DELIMITER |
@@ -318,7 +319,7 @@ BEGIN
     END IF;
 END |
 
---trigger pour verifier si la capacité du logement est suffisante pour le groupe
+-- trigger pour verifier si la capacité du logement est suffisante pour le groupe
 
 CREATE TRIGGER trigger_verif_capacite_hebergement
 BEFORE INSERT ON HEBERGER

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Connexion - Fest'IUT'O{% endblock %}
+
+{% block content %}
+<form method="POST" action="{{ url_for('login') }}">
+    {{ form.hidden_tag() }}
+    <div>
+        <label for="Login">{{ form.Login.label }}</label>
+        {{ form.Login(size=50) }}
+    </div>
+    <div>
+        <label for="Password">{{ form.Password.label }}</label>
+        {{ form.Password(size=50) }}
+    </div>
+    <input type="submit" value="Se connecter">
+</form>
+<p>Pas encore de compte ? <a href="{{ url_for('register') }}">S'inscrire</a></p>
+{% endblock %}

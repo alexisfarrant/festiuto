@@ -1,5 +1,3 @@
-from .app import app
+from .app import app, db
 import monApp.views
-from flask_login import LoginManager
-
-login_manager = LoginManager(app)
+import monApp.models
