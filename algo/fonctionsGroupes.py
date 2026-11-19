@@ -13,18 +13,18 @@ def groupeParGenre(connexion, genre):
     """
     groupes = []
     
-    # Requête propre avec jointures explicites et paramètre nommé :genre
     query = text("""
-        SELECT DISTINCT g.idGroupe, g.descriptionGroupe, g.nomGroupe, g.urlPhoto
+        SELECT DISTINCT g.idGroupe, g.nomGroupe, 
+        g.descriptionGroupe, g.urlPhoto
         FROM GROUPE g
-        JOIN PARTICIPE p ON g.idGroupe = p.idGroupe
-        JOIN APPARTIENT a ON p.idEvent = a.idConcert
-        JOIN GENRE ge ON a.idGenre = ge.idGenre
-        WHERE ge.nomGenre = :genre
+        NATURAL JOIN PARTICIPE
+        NATURAL JOIN CONCERT
+        NATURAL JOIN APPARTIENT
+        NATURAL JOIN GENRE
+        WHERE nomGenre = :genre
     """)
     
-    # On passe le dictionnaire dont la clé 'genre' correspond exactement au :genre de la requête
-    result = connexion.execute(query, {"genre": genre})
+    result = connexion.execute(query,{"genre":genre})
     
     for row in result:
         groupes.append(Groupe(

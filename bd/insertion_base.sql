@@ -50,7 +50,8 @@ INSERT INTO MUSICIEN (idPersonne, instrument)
 VALUES (3, 'voix');
 
 INSERT INTO GROUPE (idGroupe, descriptionGroupe, nomGroupe, urlPhoto)
-VALUES (1, 'groupe de mickael jackson', 'jackson', 'lien photo');
+VALUES (1, 'groupe de mickael jackson', 'jackson', 'lien photo'),
+
 
 INSERT INTO LIEN (lien, idGroupe)
 VALUES ('https://youtu.be/SDDC-QdOR14?si=oOBlNIafZHZfoQgE', 1);
