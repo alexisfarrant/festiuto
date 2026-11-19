@@ -162,6 +162,8 @@ def cree_arbre():
     musique = Genre(0, "musique", None)
     result = bd.execute(text("select idGenre, nomGenre, idGenre_parent from GENRE natural left join EST_SOUS_GENRE where idGenre_parent is NULL"))
     for(id, nom, id_parent) in result:
+        if id_parent is None:
+            id_parent = 0
         genre = Genre(id, nom, id_parent)
         genre.ajoute_enfants_bd()
         musique.ajoute_enfant(genre)

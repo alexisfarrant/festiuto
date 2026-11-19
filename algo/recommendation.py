@@ -1,5 +1,5 @@
 from connexionPythonSQL import *
-from arbre_genres import Genre, genereArbre
+from arbre_genres import Genre, cree_arbre
 
 la_connexion = ouvrir_connexion("o22501394", "o22501394", "servinfo-maria", "DBo22501394")
 
@@ -94,7 +94,7 @@ def naimePlus(arbreGenre: Genre, idPersonne: int, idGenre: int):
     getGenreAimee(idPersonne, arbreGenre)
 
 if __name__ == "__main__":
-    arbreGenre = genereArbre()
+    arbreGenre = cree_arbre()
 
     arbreGenre = getGenreAimee(1, arbreGenre)
 
