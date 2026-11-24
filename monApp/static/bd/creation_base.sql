@@ -58,6 +58,7 @@ CREATE TABLE ACTIVITE(
 CREATE TABLE TYPEBILLET(
     idTypeBillet INT AUTO_INCREMENT,
     nomType VARCHAR(20),
+    defautPrix DECIMAL(6,2) NOT NULL,
     PRIMARY KEY (idTypeBillet)
 );
 
