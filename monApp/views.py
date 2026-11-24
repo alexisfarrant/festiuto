@@ -66,5 +66,13 @@ def logout():
     logout_user()
     return redirect(url_for("index"))
 
+@app.route("/groupes/")
+def artistes():
+    res = db.execute(text("SELECT nomGroupe, descriptionGroupe, urlPhoto from GROUPE"))
+    groupes = []
+    for (nom, description, photo) in res:
+        groupes.append({"nom":nom, "description":description, "photo":photo})
+    return render_template("artistes.html", groupes=groupes)
+
 if __name__== "__main__" :
     app.run()
