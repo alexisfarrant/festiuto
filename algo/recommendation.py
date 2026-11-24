@@ -111,6 +111,9 @@ def getListRecommendationsGenre(idPersonne:int, arbreGenre:Genre):
 
 
 if __name__ == "__main__":
+    
+    
+    
     arbreGenre = cree_arbre()
 
     # arbreGenre = getGenreAimee(1, arbreGenre)
