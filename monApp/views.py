@@ -67,7 +67,7 @@ def logout():
     return redirect(url_for("index"))
 
 @app.route("/groupes/")
-def artistes():
+def groupes():
     res = db.execute(text("SELECT nomGroupe, descriptionGroupe, urlPhoto from GROUPE"))
     groupes = []
     for (nom, description, photo) in res:
