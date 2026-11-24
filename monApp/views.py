@@ -66,5 +66,9 @@ def logout():
     logout_user()
     return redirect(url_for("index"))
 
+@app.route("/billetterie")
+def billetterie():
+    return render_template("billetterieAccueil.html")
+
 if __name__== "__main__" :
     app.run()
