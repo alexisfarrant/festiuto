@@ -36,7 +36,7 @@ VALUES (1, 'journee'),
     (3, 'festival');
 
 INSERT INTO PERSONNE (idPersonne, prenomPersonne, nomPersonne, dDN, adressePersonne, tel)
-VALUES (1, 'Alexis', 'Farrant', '2007-09-03', '3 rue de vendôme, 45000 Orléans', '+330645527247'),
+VALUES (1, 'test', 'test', '2007-09-03', '3 rue de vendôme, 45000 Orléans', '+test'),
     (2, 'Bob', 'lebricoleur', '2010-04-12', '23 rue d''Issoudun, 45067 Orléans', '+330615231795'),
     (3, 'Mickael', 'Jackson', '1958-08-29', '40 rue d''Issoudun, 45067 Orléans', '+330701234534');
 

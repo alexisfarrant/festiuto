@@ -10,8 +10,8 @@ app.config.from_object('config')
 
 app.config['SECRET_KEY'] = 'ziojé&"_éée_çnhhwxuch'
 
-#app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+pymysql://o22501394:o22501394@servinfo-maria/DBo22501394'
-app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+pymysql://root:root@localhost/festiuto'
+app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+pymysql://o22501394:o22501394@servinfo-maria/DBo22501394'
+#app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+pymysql://root:root@localhost/festiuto'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db = SQLAlchemy(app)
