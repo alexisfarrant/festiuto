@@ -7,9 +7,7 @@ h2{
     align-items: flex-start;
     gap: 2rem;
     margin-bottom: 2rem;
-    align-content: center;
     width: 100%;
-    flex-grow: 1;
     justify-content: center;
 }
 
@@ -33,17 +31,24 @@ h2{
     margin-left: 1rem;
 }
 
-@media (max-width: 600px) {
-    .groupe {
+@media (max-width: 700px) {
+    .liste-groupes .groupe,
+    .liste-groupes .groupe:nth-child(even) {
         flex-direction: column;
+        align-items: stretch;
     }
+
     .groupe-gauche {
         flex: none;
+        width: 100%;
+    }
+
+    .photo-groupe {
+        margin: 0 auto;
     }
 }
-
 .liste-groupes{
-    max-width: 900px;
+    max-width: 1200px;
     margin: 0 auto;
     padding: 0 1rem;
 }

@@ -1,0 +1,47 @@
+h2{
+    margin-top: 1rem;
+    font-size: 5rem;
+}
+
+h3{
+    text-align: center;
+    font-size: 2rem;
+}
+
+p{
+    margin-top: 7rem;
+    font-size: 1rem;
+}
+
+.photo-groupe {
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s;
+}
+
+.groupe:hover .photo-groupe {
+    transform: scale(1.04);
+}
+
+.groupe {
+    background: #fff;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2.5rem;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.groupe-gauche h3 {
+    color: #4a6cf7;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+h2 {
+    text-align: center;
+    position: relative;
+    margin-bottom: 3rem;
+}
