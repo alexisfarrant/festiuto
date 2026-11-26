@@ -1,54 +1,57 @@
 {% extends "base.html" %}
 {% block title %}Inscription - Fest'IUT'O{% endblock %}
 
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/register/placementRegister.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/register/styleRegister.css') }}">
+{% endblock %}
+
 {% block content %}
-<h2>Créer un compte</h2>
 
-{% if erreur %}
-    <p>{{ erreur }}</p>
-{% endif %}
+<div class="conteneur_inscription">
+    <h1>Créer un compte</h2>
+    {% if erreur %}
+        <p class="erreur">{{ erreur }}</p>
+    {% endif %}
+    <form class="formulaire_inscription" method="POST" action="{{ url_for('register') }}">
+        {{ form.hidden_tag() }}
 
-<form method="POST" action="{{ url_for('register') }}">
-    {{ form.hidden_tag() }}
+        <div id="conteneur_identifiant">
+            {{ form.Login() }}
+        </div>
+        <div class="section_password">
+            <div>
+                {{ form.Password() }}
+            </div>
+            <div>
+                {{ form.ConfirmPassword() }}
+                {% for err in form.ConfirmPassword.errors %}
+                    <span>{{ err }}</span>
+                {% endfor %}
+            </div>
+        </div>
+        <h2>Informations personnelles</h2>
+        <div class="section_info_perso">
+            <div class="conteneur_field">
+                {{ form.Prenom() }}
+            </div>
+            <div class="conteneur_field">
+                {{ form.Nom() }}
+            </div>
+            <div class="conteneur_field">
+                {{ form.Adresse() }}
+            </div>
+            <div class="conteneur_field">
+                {{ form.Tel() }}
+            </div>
+        </div>
+        <div id="conteneur_date_naissance">
+            {{ form.DateNaissance() }}
+        </div>
 
-    <div>
-        <label>{{ form.Login.label }}</label>
-        {{ form.Login() }}
-    </div>
-    <div>
-        <label>{{ form.Password.label }}</label>
-        {{ form.Password() }}
-    </div>
-    <div>
-        <label>{{ form.ConfirmPassword.label }}</label>
-        {{ form.ConfirmPassword() }}
-        {% for err in form.ConfirmPassword.errors %}
-            <span>{{ err }}</span>
-        {% endfor %}
-    </div>
-    <div>
-        <label>{{ form.Prenom.label }}</label>
-        {{ form.Prenom() }}
-    </div>
-    <div>
-        <label>{{ form.Nom.label }}</label>
-        {{ form.Nom() }}
-    </div>
-    <div>
-        <label>{{ form.DateNaissance.label }}</label>
-        {{ form.DateNaissance() }}
-    </div>
-    <div>
-        <label>{{ form.Adresse.label }}</label>
-        {{ form.Adresse() }}
-    </div>
-    <div>
-        <label>{{ form.Tel.label }}</label>
-        {{ form.Tel() }}
-    </div>
+        <input class="btn_inscription" type="submit" value="S'inscrire">
+    </form>
 
-    <input type="submit" value="S'inscrire">
-</form>
-
-<p>Déjà un compte ? <a href="{{ url_for('login') }}">Se connecter</a></p>
+    <p>Déjà un compte ? <a href="{{ url_for('login') }}">Se connecter</a></p>
+</div>
 {% endblock %}

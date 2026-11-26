@@ -2,6 +2,13 @@
 
 {% block title %}Page d'accueil{% endblock %}
 
+{% block actifAccueil %}active{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/index/placementIndex.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/index/styleIndex.css') }}">
+{% endblock %}
+
 {% block hero %}
 <section class="hero d-flex align-items-center justify-content-center text-center text-white" style="background-image: url('{{ url_for('static', filename='img/hero.png') }}');">
     <div class="container">
