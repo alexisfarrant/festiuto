@@ -2,7 +2,7 @@
     color: white;
 }
 
-.btn_reserver_billets{
+.btn_reserver_billets, .btn_programmation, .btn_groupes{
     display: inline-block;
     text-decoration: none;
     color: white;
@@ -12,7 +12,7 @@
     font-weight: bold;
 }
 
-.btn_reserver_billets:hover{
+.btn_reserver_billets:hover, .btn_programmation:hover, .btn_groupes:hover{
     transform: scale(1.05);
     transition: transform 0.3s ease 0s;
 }
@@ -24,4 +24,24 @@
 
 .text_hero{
     font-size: 2.5rem;
+}
+
+.date, .lieu, .nb_groupes{
+    font-size: 1.5rem;
+}
+
+.carte_edition{
+    border-radius: 0.7rem;
+    box-shadow: 0 12px 16px rgba(0, 0, 0, 0.1);
+    background-color: #fafbfc;
+}
+
+.carte_edition img {
+    border-radius: 0.7rem;
+    filter: brightness(0.55);
+}
+
+.nb_groupes{
+    color: white;
+    font-weight: 700;
 }

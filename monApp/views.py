@@ -1,14 +1,48 @@
 from .app import app, db
 from .models import Connexion
 from .forms import LoginForm, RegisterForm
-from flask import render_template, redirect, url_for, request
-from flask_login import login_user, logout_user, login_required
+from flask import render_template, redirect, url_for, request, abort
+from flask_login import login_user, logout_user, login_required, current_user
 from werkzeug.security import generate_password_hash
 from sqlalchemy import text
 
 @app.route('/')
 def index() :
-    return render_template("index.html")
+    edition = db.session.execute(text("""
+                                    SELECT idFest, dateFest, duree, DATE_ADD(dateFest, INTERVAL (duree - 1) DAY) AS dateFin, nomVille, codePostal
+                                    FROM FESTIVAL 
+                                    NATURAL JOIN VILLE 
+                                    WHERE dateFest >= CURDATE()
+                                    ORDER BY dateFest ASC
+                                    LIMIT 1
+                                    """
+    )).mappings().first()
+    nb_groupes = 0
+    if edition:
+        nb_groupes = db.session.execute(text("""
+                                            SELECT COUNT(DISTINCT p.idGroupe)
+                                            FROM PARTICIPE p
+                                            NATURAL JOIN SEDEROULE
+                                            NATURAL JOIN ESTPROGRAMMEE
+                                            WHERE idFest = :id_fest
+                                            """
+        ), {"id_fest": edition["idFest"]}).scalar()
+    
+    if edition:
+        billets = db.session.execute(text("""
+                SELECT tb.idTypeBillet,
+                tb.nomType,
+                MIN(b.prixBillet) AS prixMin,
+                COUNT(CASE WHEN b.numBillet IS NOT NULL AND r.numBillet IS NULL THEN 1 END) AS nbDispo
+                FROM TYPEBILLET tb
+                LEFT JOIN BILLET b ON tb.idTypeBillet = b.idTypeBillet
+                LEFT JOIN RESERVATION r ON b.numBillet = r.numBillet
+                GROUP BY tb.idTypeBillet, tb.nomType
+                ORDER BY prixMin ASC
+            """)
+        ).mappings().all()
+    
+    return render_template("index.html", edition=edition, nb_groupes=nb_groupes, billets=billets)
 
 @app.route("/register/", methods=("GET", "POST"))
 def register():
@@ -50,6 +84,7 @@ def register():
 @app.route("/login/", methods=("GET", "POST"))
 def login():
     unForm = LoginForm()
+    erreur = None
     unUser = None
     if not unForm.is_submitted():
         unForm.next.data = request.args.get('next')
@@ -59,12 +94,22 @@ def login():
             login_user(unUser)
             next_page = unForm.next.data or url_for("index")
             return redirect(next_page)
-    return render_template("login.html", form=unForm)
+        else:
+            erreur = "Identifiant ou mot de passe incorrect."
+
+    return render_template("login.html", form=unForm, erreur=erreur)
 
 @app.route("/logout/")
 def logout():
     logout_user()
     return redirect(url_for("index"))
+
+@app.route("/admin")
+@login_required
+def admin():
+    if current_user.typeUtilisateur != "admin":
+        abort(403)
+    return render_template("admin.html")
 
 if __name__== "__main__" :
     app.run()

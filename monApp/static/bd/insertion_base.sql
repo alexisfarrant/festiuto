@@ -31,9 +31,9 @@ INSERT INTO ACTIVITE (idEvent)
 VALUES (2);
 
 INSERT INTO TYPEBILLET (idTypeBillet, nomType)
-VALUES (1, 'journee'),
-    (2, 'evenement'),
-    (3, 'festival');
+VALUES (1, 'Journée'),
+    (2, 'Évènement'),
+    (3, 'Festival');
 
 INSERT INTO PERSONNE (idPersonne, prenomPersonne, nomPersonne, dDN, adressePersonne, tel)
 VALUES (1, 'test', 'test', '2007-09-03', '3 rue de vendôme, 45000 Orléans', '+test'),
