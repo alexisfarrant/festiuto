@@ -66,5 +66,9 @@ def logout():
     logout_user()
     return redirect(url_for("index"))
 
+@app.route('/programmation/')
+def programmation() :
+    return render_template("programmation.html")
+
 if __name__== "__main__" :
     app.run()

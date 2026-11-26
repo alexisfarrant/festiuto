@@ -1,0 +1,54 @@
+
+.calendrier-page {
+    max-width: 1150px;
+    margin: 24px auto;
+    padding: 0 20px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.calendrier-titre {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: #555;
+    margin-bottom: 18px;
+}
+
+.grille-container {
+    width: 360px;
+    max-width: 100%;
+}
+
+.grille-horaire {
+    position: relative;
+    height: calc(var(--nb-heures) * var(--hauteur-heure));
+    border: 1px solid #999;
+    background-color: #fff;
+}
+
+.ligne-heure {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: var(--hauteur-heure);
+    display: flex;
+    align-items: stretch;
+}
+
+.label-heure {
+    width: 52px;
+    flex-shrink: 0;
+    background-color: #efefef;
+    border-right: 1px solid #999;
+    border-bottom: 1px solid #ccc;
+    font-size: 0.72rem;
+    color: #666;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+}
+
+.cellule-heure {
+    flex: 1;
+    border-bottom: 1px solid #ccc;
+}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Page d'accueil{% endblock %}
+
+{% block actifProgammation %}active{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/programmation/styleProgrammation.css') }}">
+<!-- <link rel="stylesheet" href="{{ url_for('static', filename='styles/programmation/styleProgrammation.css') }}"> -->
+{% endblock %}
+
+{% block content %}
+<section class="calendrier-page">
+    <h1 class="calendrier-titre">Calendrier journalier</h1>
+
+    <div class="grille-container" style="--nb-heures: 17; --hauteur-heure: 44px;">
+        <div class="grille-horaire">
+            {% for h in range(6, 23) %}
+                <div class="ligne-heure" style="top: {{ (h - 6) * 44 }}px;">
+                    <span class="label-heure">{{ "%02d:00"|format(h) }}</span>
+                    <div class="cellule-heure"></div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
