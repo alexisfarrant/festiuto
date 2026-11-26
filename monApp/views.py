@@ -2,7 +2,7 @@ from .app import app, db
 from .models import Connexion
 from .forms import LoginForm, RegisterForm
 from flask import render_template, redirect, url_for, request
-from flask_login import login_user, logout_user, login_required
+from flask_login import login_user, logout_user, login_required, current_user
 from werkzeug.security import generate_password_hash
 from sqlalchemy import text
 
@@ -66,9 +66,39 @@ def logout():
     logout_user()
     return redirect(url_for("index"))
 
-@app.route("/billetterie")
+@app.route("/billetterie/")
 def billetterie():
-    return render_template("billetterieAccueil.html")
+    q = request.args.get("q", "").strip()
+
+    types_billets = db.session.execute(text("""
+        SELECT idTypeBillet, nomType, prix
+        FROM TYPEBILLET
+        ORDER BY idTypeBillet
+    """)).mappings().all()
+
+    journees = db.session.execute(text("""
+        SELECT idJournee, debut, fin
+        FROM JOURNEE
+        ORDER BY debut
+    """)).mappings().all()
+
+    if q:
+        evenements_gratuits = db.session.execute(text("""
+            SELECT idEvent, nomEvent, nbPersonneMax
+            FROM EVENEMENT
+            WHERE estGratuit = true AND LOWER(nomEvent) LIKE :q
+            ORDER BY nomEvent
+        """), {"q": f"%{q.lower()}%"}).mappings().all()
+    else:
+        evenements_gratuits = db.session.execute(text("""
+            SELECT idEvent, nomEvent, nbPersonneMax
+            FROM EVENEMENT
+            WHERE estGratuit = true
+            ORDER BY nomEvent
+        """)).mappings().all()
+
+    return render_template("billetterieAccueil.html", title="Billetterie - Fest'IUT'O", q=q, types_billets=types_billets, journees=journees, evenements_gratuits=evenements_gratuits, utilisateur=current_user,
+    )
 
 if __name__== "__main__" :
     app.run()
