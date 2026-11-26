@@ -1,7 +1,45 @@
-.hero {
-    min-height: 45vh;
+.drawer-body{
+    display: flex;
+    width: 80%;
 }
 
-.btn_reserver_billets{
-    padding: 1rem;
+.navbar-nav{
+    gap: 2rem;
+    display: flex;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.info_connexion{
+    right: 0.5rem;
+    position: absolute;
+    align-items: center
+}
+
+.nom_connexion{
+    display: flex;
+    margin-left: 1rem;
+}
+
+.row{
+    display: flex;
+    flex-direction: row;
+}
+
+.row section{
+    display: flex;
+    flex-direction: column;
+    width: 45%;
+    color: white;
+    align-items: center;
+}
+
+@media (max-width: 1000px) {
+    .info_connexion{
+        position: relative;
+        left: 0rem;
+        margin-top: 2rem;
+    }
+    
 }

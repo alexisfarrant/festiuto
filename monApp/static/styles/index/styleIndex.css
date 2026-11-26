@@ -1,0 +1,27 @@
+.title_hero, .text_hero{
+    color: white;
+}
+
+.btn_reserver_billets{
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    background-color: #5170ff;
+    border-radius: 3rem;
+    font-size: larger;
+    font-weight: bold;
+}
+
+.btn_reserver_billets:hover{
+    transform: scale(1.05);
+    transition: transform 0.3s ease 0s;
+}
+
+
+.title_hero{
+    font-size: 5rem;
+}
+
+.text_hero{
+    font-size: 2.5rem;
+}
