@@ -95,7 +95,7 @@ CREATE TABLE MUSICIEN(
 
 CREATE TABLE GROUPE(
     idGroupe INT AUTO_INCREMENT,
-    descriptionGroupe VARCHAR(200),
+    descriptionGroupe VARCHAR(500),
     nomGroupe VARCHAR(40),
     urlPhoto VARCHAR(60),
     PRIMARY KEY (idGroupe)

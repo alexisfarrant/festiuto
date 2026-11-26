@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/placementGroupes.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/styleGroupes.css') }}">
+{% endblock %}
+
+{% block content %}
+    <h2>Artistes à l'affiche</h2>
+
+    <div class="liste-groupes">
+        {%for groupe in groupes%}
+        <article class="groupe">
+            <div class="groupe-gauche">
+                <h3>{{ groupe["nom"]}}</h3>
+                <img class="photo-groupe" src="{{ url_for('static', filename='img/' ~ groupe['photo']) }}" alt="{{ groupe['photo'] }}">
+            </div>
+            <div class="groupe-droite">
+                <p>{{ groupe["description"] }}</p>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+{% endblock %}

@@ -68,11 +68,11 @@ def logout():
 
 @app.route("/groupes/")
 def groupes():
-    res = db.execute(text("SELECT nomGroupe, descriptionGroupe, urlPhoto from GROUPE"))
+    res = db.session.execute(text("SELECT nomGroupe, descriptionGroupe, urlPhoto from GROUPE"))
     groupes = []
     for (nom, description, photo) in res:
         groupes.append({"nom":nom, "description":description, "photo":photo})
-    return render_template("artistes.html", groupes=groupes)
+    return render_template("groupes.html", groupes=groupes)
 
 if __name__== "__main__" :
     app.run()
