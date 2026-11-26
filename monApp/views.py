@@ -70,17 +70,21 @@ def logout():
 def billetterie():
     q = request.args.get("q", "").strip()
     resultat = db.session.execute(text("""
-        SELECT e.idEvent, e.nomE, e.estGratuit, j.debut
+        SELECT e.idEvent, e.nomE, e.estGratuit, j.debut,
+            (SELECT GROUP_CONCAT(nomGroupe SEPARATOR ', ')
+                FROM GROUPE
+                WHERE idGroupe IN (SELECT idGroupe FROM PARTICIPE WHERE idEvent = e.idEvent)) AS groupes
         FROM EVENEMENT e
         JOIN SEDEROULE s ON s.idEvent = e.idEvent
         JOIN JOURNEE j ON j.idJournee = s.idJournee
         WHERE e.nomE LIKE :q
         ORDER BY j.debut, e.heureE
-    """),{"q": f"%{q}%"})
+    """), {"q": f"%{q}%"})
     evenements = []
-    for (idEvent, nomE, estGratuit, debut) in resultat:
+    for (idEvent, nomE, estGratuit, debut, groupes) in resultat:
         evenements.append({"idEvent": idEvent, "nomE": nomE,
-                           "estGratuit": estGratuit, "debut": debut})
+                        "estGratuit": estGratuit, "debut": debut,
+                        "groupes": groupes})
     return render_template("billetterie.html", title="Billetterie - Fest'IUT'O", q=q, evenements=evenements)
 
 if __name__== "__main__" :
