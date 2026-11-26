@@ -1,6 +1,5 @@
 -- Ces insertions sont faites par Claude, elles sont provisoires le temps que je test
 
-
 INSERT INTO VILLE (idVille, nomVille, codePostal)
 VALUES (1, 'Orléans', 45000);
 
@@ -8,7 +7,7 @@ INSERT INTO FESTIVAL (idFest, dateFest, duree, idVille)
 VALUES (1, '2027-09-04', 2, 1);
 
 INSERT INTO JOURNEE (idJournee, debut, fin)
-VALUES (1, '2027-09-04 8:00:00', '2027-09-05 2:00:00');
+VALUES (1, '2027-09-04 08:00:00', '2027-09-05 02:00:00');
 
 INSERT INTO LIEUX (idLieu, idVille, adresse, capacite)
 VALUES (1, 1, '16 rue d''Issoudun', 1000);
@@ -37,31 +36,31 @@ VALUES (2, 1),
        (11, 9);
 
 INSERT INTO EVENEMENT (idEvent, idLieu, nomE, heureE, duree, estGratuit, nbPersonneMax)
-VALUES (1, 1, 'Fête d''ouverture du festival', '8:15:00', '1:00:00', true, 1000),
-       (2, 1, 'activité pâte a modelé', '9:30:00', '1:30:00', false, 50),
-       (3, 1, 'Concert k-pop', '11:00:00', '1:00:00', false, 1000),
-       (4, 1, 'Concert rock', '12:30:00', '1:00:00', false, 1000),
-       (5, 1, 'Concert classic rock', '14:00:00', '1:00:00', false, 1000),
-       (6, 1, 'Concert hard rock', '15:30:00', '1:00:00', false, 1000),
-       (7, 1, 'Concert heavy metal', '17:00:00', '1:00:00', false, 1000),
-       (8, 1, 'Concert synth-pop', '18:30:00', '1:00:00', false, 1000),
-       (9, 1, 'Concert dance k-pop', '20:00:00', '1:00:00', false, 1000),
-       (10, 1, 'Concert jazz', '21:30:00', '1:00:00', false, 1000),
-       (11, 1, 'Concert bebop', '23:00:00', '1:00:00', false, 1000),
-       (12, 1, 'Concert cool jazz', '00:30:00', '1:00:00', false, 1000);
+VALUES (1, 1, 'Fête d''ouverture du festival', '08:15:00', '01:00:00', TRUE, 1000),
+       (2, 1, 'activité pâte a modelé', '09:30:00', '01:00:00', FALSE, 50),
+       (3, 1, 'Concert k-pop', '10:45:00', '01:00:00', FALSE, 1000),
+       (4, 1, 'Concert rock', '12:00:00', '01:00:00', FALSE, 1000),
+       (5, 1, 'Concert classic rock', '14:30:00', '01:00:00', FALSE, 1000),
+       (6, 1, 'Concert hard rock', '17:00:00', '01:00:00', FALSE, 1000),
+       (7, 1, 'Concert heavy metal', '19:30:00', '01:00:00', FALSE, 1000),
+       (8, 1, 'Concert synth-pop', '13:15:00', '01:00:00', FALSE, 1000),
+       (9, 1, 'Concert dance k-pop', '15:45:00', '01:00:00', FALSE, 1000),
+       (10, 1, 'Concert jazz', '15:45:00', '01:00:00', FALSE, 1000),
+       (11, 1, 'Concert bebop', '18:15:00', '01:00:00', FALSE, 1000),
+       (12, 1, 'Concert cool jazz', '20:45:00', '01:00:00', FALSE, 1000);
 
 INSERT INTO CONCERT (idEvent, tpsInstalle, tpsDemontage)
-VALUES (1, '1:12:00', '0:30:00'),
-       (3, '1:00:00', '0:30:00'),
-       (4, '1:00:00', '0:30:00'),
-       (5, '1:00:00', '0:30:00'),
-       (6, '1:00:00', '0:30:00'),
-       (7, '1:00:00', '0:30:00'),
-       (8, '1:00:00', '0:30:00'),
-       (9, '1:00:00', '0:30:00'),
-       (10, '1:00:00', '0:30:00'),
-       (11, '1:00:00', '0:30:00'),
-       (12, '1:00:00', '0:30:00');
+VALUES (1, '01:12:00', '00:30:00'),
+       (3, '01:00:00', '00:30:00'),
+       (4, '01:00:00', '00:30:00'),
+       (5, '01:00:00', '00:30:00'),
+       (6, '01:00:00', '00:30:00'),
+       (7, '01:00:00', '00:30:00'),
+       (8, '01:00:00', '00:30:00'),
+       (9, '01:00:00', '00:30:00'),
+       (10, '01:00:00', '00:30:00'),
+       (11, '01:00:00', '00:30:00'),
+       (12, '01:00:00', '00:30:00');
 
 INSERT INTO ACTIVITE (idEvent)
 VALUES (2);
@@ -135,7 +134,7 @@ INSERT INTO HEBERGEMENT (idHebergement, nomHebergement, nbPlaces)
 VALUES (1, 'chambre de luxe', 2);
 
 INSERT INTO HEBERGER (idGroupe, idHebergement, debutH, fin)
-VALUES (1, 1, '2027-09-04 8:00:00', '2027-09-05 8:00:00');
+VALUES (1, 1, '2027-09-04 08:00:00', '2027-09-05 08:00:00');
 
 INSERT INTO ESTSITUE (idHebergement, idFest)
 VALUES (1, 1);
@@ -164,7 +163,7 @@ INSERT INTO ESTPROGRAMMEE (idJournee, idFest)
 VALUES (1, 1);
 
 INSERT INTO PRESENCE (idGroupe, idJournee, arrivee, depart)
-VALUES (1, 1, '8:00:00', '18:00:00');
+VALUES (1, 1, '08:00:00', '18:00:00');
 
 INSERT INTO AIME (idPersonne, idGenre, note)
 VALUES (1, 1, 8),
