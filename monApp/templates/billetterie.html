@@ -6,5 +6,10 @@
     <input class="form-control me-2" type="search" name="q" value="{{ q }}"
            placeholder="Rechercher un billet..." aria-label="Rechercher">
     <button class="btn btn-light" type="submit">Rechercher</button>
+    {% for e in evenements %}
+    <div class="carte-offre">
+        <h2>{{ e.nomE }}</h2>
+    </div>
+    {% endfor %}
 </form>
 {% endblock %}
