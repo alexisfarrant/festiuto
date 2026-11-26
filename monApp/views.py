@@ -1,13 +1,14 @@
 from .app import app, db
 from .models import Connexion
-from .forms import LoginForm, RegisterForm
-from flask import render_template, redirect, url_for, request, abort
+from .forms import LoginForm, RegisterForm, VilleForm, FestivalForm, JourneeForm, LieuForm
+from flask import render_template, redirect, url_for, request, abort, flash
 from flask_login import login_user, logout_user, login_required, current_user
 from werkzeug.security import generate_password_hash
 from sqlalchemy import text
+from sqlalchemy.exc import IntegrityError
 
 @app.route('/')
-def index() :
+def index():
     edition = db.session.execute(text("""
                                     SELECT idFest, dateFest, duree, DATE_ADD(dateFest, INTERVAL (duree - 1) DAY) AS dateFin, nomVille, codePostal
                                     FROM FESTIVAL 
@@ -28,6 +29,7 @@ def index() :
                                             """
         ), {"id_fest": edition["idFest"]}).scalar()
     
+    billets=None
     if edition:
         billets = db.session.execute(text("""
                 SELECT tb.idTypeBillet,
@@ -104,12 +106,110 @@ def logout():
     logout_user()
     return redirect(url_for("index"))
 
-@app.route("/admin")
+@app.route("/admin-festival", methods=["GET", "POST"])
 @login_required
-def admin():
+def admin_festival():
     if current_user.typeUtilisateur != "admin":
         abort(403)
-    return render_template("admin.html")
 
-if __name__== "__main__" :
-    app.run()
+    form_ville = VilleForm(prefix="ville")
+    form_fest = FestivalForm(prefix="fest")
+    form_journee = JourneeForm(prefix="journee")
+    form_lieu = LieuForm(prefix="lieu")
+
+    villes = db.session.execute(
+        text("SELECT idVille, nomVille, codePostal FROM VILLE ORDER BY nomVille")
+    ).mappings().all()
+    choix_villes = [(v["idVille"], f"{v['nomVille']} ({v['codePostal']})") for v in villes]
+    form_fest.IdVille.choices = choix_villes
+    form_lieu.IdVille.choices = choix_villes
+
+    festivals = db.session.execute(
+        text("""
+            SELECT f.idFest, f.dateFest, f.duree, v.nomVille
+            FROM FESTIVAL f
+            NATURAL JOIN VILLE v
+            ORDER BY f.dateFest DESC
+        """)
+    ).mappings().all()
+    form_journee.IdFest.choices = [
+        (f["idFest"], f"{f['nomVille']} - {f['dateFest'].strftime('%d/%m/%Y')} ({f['duree']}j)")
+        for f in festivals
+    ]
+
+    if form_ville.Submit.data and form_ville.validate_on_submit():
+        try:
+            db.session.execute(
+                text("INSERT INTO VILLE (nomVille, codePostal) VALUES (:nom, :departement)"),
+                {"nom": form_ville.NomVille.data.strip(), "departement": form_ville.CodePostal.data}
+            )
+            db.session.commit()
+            flash("Ville ajoutée avec succès.", "success")
+        except IntegrityError:
+            db.session.rollback()
+            flash("La ville existe déjà.", "warning")
+
+        return redirect(url_for("admin_festival"))
+
+    if form_fest.Submit.data and form_fest.validate_on_submit():
+        try:
+            db.session.execute(
+                text("INSERT INTO FESTIVAL (dateFest, duree, idVille) VALUES (:date_f, :duree, :id_v)"),
+                {"date_f": form_fest.DateFest.data, "duree": form_fest.Duree.data,"id_v": form_fest.IdVille.data}
+            )
+            db.session.commit()
+            flash("Édition du festival créée.", "success")
+            return redirect(url_for("admin_festival"))
+        except IntegrityError:
+            db.session.rollback()
+            flash("L'édition existe déjà.", "warning")
+
+    if form_journee.Submit.data and form_journee.validate_on_submit():
+        if form_journee.Debut.data >= form_journee.Fin.data:
+            flash("La date de fin doit être après la date de début.", "danger")
+        else:
+            existe = db.session.execute(
+                text("""
+                    SELECT 1
+                    FROM JOURNEE j
+                    NATURAL JOIN ESTPROGRAMMEE e
+                    WHERE e.idFest = :id_f
+                      AND j.debut < :fin
+                      AND j.fin > :debut
+                """),
+                {"id_f": form_journee.IdFest.data, "debut": form_journee.Debut.data, "fin": form_journee.Fin.data}
+            ).first()
+
+            if existe:
+                flash("Une journée existe déjà ou chevauche ce créneau pour cette édition.", "warning")
+            else:
+                res = db.session.execute(
+                    text("INSERT INTO JOURNEE (debut, fin) VALUES (:debut, :fin)"),
+                    {"debut": form_journee.Debut.data, "fin": form_journee.Fin.data}
+                )
+                db.session.execute(
+                    text("INSERT INTO ESTPROGRAMMEE (idJournee, idFest) VALUES (:id_j, :id_f)"),
+                    {"id_j": res.lastrowid, "id_f": form_journee.IdFest.data}
+                )
+                db.session.commit()
+                flash("Journée ajoutée.", "success")
+                return redirect(url_for("admin_festival"))
+
+    if form_lieu.Submit.data and form_lieu.validate_on_submit():
+        try:
+            db.session.execute(
+                text("INSERT INTO LIEUX (idVille, adresse, capacite) VALUES (:id_v, :adresse, :capacite)"),
+                {
+                    "id_v": form_lieu.IdVille.data,
+                    "adresse": form_lieu.Adresse.data.strip(),
+                    "capacite": form_lieu.Capacite.data
+                }
+            )
+            db.session.commit()
+            flash("Lieu ajouté avec succès.", "success")
+            return redirect(url_for("admin_festival"))
+        except IntegrityError:
+            db.session.rollback()
+            flash("Le lieu existe déjà.", "warning")
+
+    return render_template("adminFestival.html",form_ville=form_ville,form_fest=form_fest,form_journee=form_journee,form_lieu=form_lieu)

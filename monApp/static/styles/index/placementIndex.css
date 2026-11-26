@@ -52,3 +52,10 @@ h1{
     flex-direction: row;
     width: 60%;
 }
+
+@media (max-width: 1000px) {
+    .section_billets{
+        width: 90%;
+        flex-direction: column;
+    }
+}

@@ -2,12 +2,13 @@ CREATE TABLE VILLE (
     idVille INT AUTO_INCREMENT,
     nomVille VARCHAR(50),
     codePostal INT,
+    UNIQUE(nomVille, codePostal),
     PRIMARY KEY (idVille)
 );
 
 CREATE TABLE FESTIVAL(
     idFest INT PRIMARY KEY AUTO_INCREMENT,
-    dateFest DATE,
+    dateFest DATE UNIQUE,
     duree INT, -- en nombre journee
     idVille INT,
     FOREIGN KEY(idVille) REFERENCES VILLE(idVille)
@@ -23,7 +24,7 @@ CREATE TABLE JOURNEE(
 CREATE TABLE LIEUX(
     idLieu INT AUTO_INCREMENT,
     idVille INT,
-    adresse VARCHAR(40),
+    adresse VARCHAR(40) UNIQUE,
     capacite INT,
     PRIMARY KEY (idLieu),
     FOREIGN KEY (idVille) references VILLE(idVille)

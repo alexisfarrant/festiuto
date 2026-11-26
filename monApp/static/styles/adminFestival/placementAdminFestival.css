@@ -1,0 +1,30 @@
+.conteneur_admin_festival{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+}
+
+.carte_admin{
+    display: flex;
+    flex-direction: column;
+    width: 45%;
+    margin: 1rem;
+    padding: 1rem;
+}
+
+h1{
+    width: 100%;
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.btn_valider{
+    margin-top: 1rem;
+    padding: 0.5rem 1rem 0.5rem 1rem;
+}
+
+.alert{
+    width: 90%;
+}

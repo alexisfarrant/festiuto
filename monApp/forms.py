@@ -1,6 +1,6 @@
 from flask_wtf import FlaskForm
-from wtforms import PasswordField, StringField, HiddenField, DateField
-from wtforms.validators import DataRequired, EqualTo, Length
+from wtforms import PasswordField, StringField, HiddenField, DateField, IntegerField, SubmitField, SelectField, DateTimeLocalField
+from wtforms.validators import DataRequired, EqualTo, Length, NumberRange
 from werkzeug.security import check_password_hash
 from .app import db
 from .models import Connexion
@@ -29,3 +29,26 @@ class RegisterForm(FlaskForm):
     DateNaissance = DateField('Date de naissance', validators=[DataRequired()])
     Adresse = StringField('Adresse', validators=[Length(max=50)], render_kw={"placeholder": "Adresse"})
     Tel = StringField('Téléphone (ex: +33612345678)', validators=[Length(max=13)], render_kw={"placeholder": "Numéro de téléphone"})
+
+class VilleForm(FlaskForm):
+    NomVille = StringField('Nom de la ville', validators=[DataRequired(), Length(max=50)], render_kw={"placeholder": "Orléans"})
+    CodePostal = IntegerField('Code postal', validators=[DataRequired(), NumberRange(min=1000, max=99999)], render_kw={"placeholder": "45000"})
+    Submit = SubmitField('Ajouter la ville')
+
+class FestivalForm(FlaskForm):
+    DateFest = DateField('Date de début', validators=[DataRequired()])
+    Duree = IntegerField('Durée (en jours)', validators=[DataRequired(), NumberRange(min=1)], render_kw={"placeholder": "3"})
+    IdVille = SelectField('Ville', coerce=int, validators=[DataRequired()])
+    Submit = SubmitField("Créer l'édition")
+
+class JourneeForm(FlaskForm):
+    IdFest = SelectField('Édition du festival', coerce=int, validators=[DataRequired()])
+    Debut = DateTimeLocalField('Début de la journée', format='%Y-%m-%dT%H:%M', validators=[DataRequired()])
+    Fin = DateTimeLocalField('Fin de la journée', format='%Y-%m-%dT%H:%M', validators=[DataRequired()])
+    Submit = SubmitField('Ajouter la journée')
+
+class LieuForm(FlaskForm):
+    IdVille = SelectField('Ville', coerce=int, validators=[DataRequired()])
+    Adresse = StringField('Adresse', validators=[DataRequired(), Length(max=40)], render_kw={"placeholder": "3 rue de Vendôme"})
+    Capacite = IntegerField('Capacité', validators=[DataRequired(), NumberRange(min=1)], render_kw={"placeholder": "500"})
+    Submit = SubmitField('Ajouter le lieu')
