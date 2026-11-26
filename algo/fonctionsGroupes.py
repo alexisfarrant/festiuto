@@ -14,8 +14,13 @@ import getpass
 from collections import defaultdict
 
 def groupeParGenre(connexion, genre):
-    """
-    retourne la liste des groupes d'un genre donné
+    """Renvoie la liste de groupes pratiquant un genre
+
+    Args:
+        connexion (connexion): la connexion/base
+
+    Returns:
+        list: La liste des genres
     """
     groupes = []
     
@@ -43,6 +48,15 @@ def groupeParGenre(connexion, genre):
     return groupes
 
 def listGenre(connexion):
+    """Renvoie la liste de genres existants sur 
+    toute la base de données
+
+    Args:
+        connexion (connexion): la connexion/base
+
+    Returns:
+        list: La liste des genres
+    """
     genres=[]
     result = connexion.execute(text("select idGenre, nomGenre from GENRE"))
     for(id,nom) in result:
@@ -50,6 +64,16 @@ def listGenre(connexion):
     return genres
 
 def nbApparition(element, liste):
+    """Renvoie le nombre d'appartition d'un élément
+    dans une liste
+
+    Args:
+        element (any): l'élément recherché
+        liste (list): la liste à consulter
+
+    Returns:
+        int: le nombre de fois qu'un élément apparaît
+    """
     cpt = 0
     for ele in liste:
         if ele == element:
@@ -57,6 +81,15 @@ def nbApparition(element, liste):
     return cpt
 
 def dico_occurences(liste):
+    """Fait un dictionnaire d'apparitions d'éléments à
+    partir d'une liste
+
+    Args:
+        liste (list): La liste à examiner
+
+    Returns:
+        dict : le dictionnaire d'occurences.
+    """
     dico = defaultdict(list)
     for ele in liste:
         nb = nbApparition(ele, liste)
@@ -65,7 +98,14 @@ def dico_occurences(liste):
     return dict(dico)
 
 def getId(connexion, genre):
-    """Retourne l'identifiant d'un genre donné."""
+    """Retourne l'identifiant d'un genre à partir de son nom
+    Args:
+        connexion (connexion): la connexion/base
+        genre (str)          : Le nom du genre
+
+    Returns:
+        int : le numero du genre
+    """
     query = text("""
         SELECT idGenre
         FROM GENRE
@@ -77,6 +117,18 @@ def getId(connexion, genre):
 
 
 def groupesRecommandes(connexion, unGenre):
+    """Renvoie un dictionnaire de groupes recommandés
+    en fonction d'un genre ciblé.
+    Plus la clé associé au groupe est haut, plus il est 
+    succeptible de plaire.
+
+    Args:
+        connexion (connexion): la connexion/base
+        unGenre (str): le nom du genre recherché
+
+    Returns:
+        dict: Un dictionnaire de groupes recommandés
+    """
     import recommendation
 
     print("\n RECOMMANDATIONS \n")
