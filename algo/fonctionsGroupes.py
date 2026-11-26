@@ -92,9 +92,7 @@ def groupesRecommandes(connexion, unGenre):
     
     for genre in top3:
         nom = genre.get_nom()
-        
         groupesAInserer = groupeParGenre(connexion,nom)
-                
         for ele in groupesAInserer:
             lesGroupes.append(ele.nomGroupe)
                 

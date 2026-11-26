@@ -119,5 +119,6 @@ if __name__ == "__main__":
     # arbreGenre = getGenreAimee(1, arbreGenre)
 
     print(getListRecommendationsGenre(1,arbreGenre))
+    print(getListRecommendationsGenre(2,arbreGenre))
 
     # print(arbreGenre)
