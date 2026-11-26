@@ -8,7 +8,7 @@
     <button class="btn btn-light" type="submit">Rechercher</button>
     {% for e in evenements %}
     <div class="carte-offre">
-        <h2>{{ e.nomE }}</h2>
+        <h2>{{ e.nomE }},{{ e.debut.strftime('%d/%m/%Y') }}</h2>
     </div>
     {% endfor %}
 </form>

@@ -74,8 +74,9 @@ def billetterie():
         FROM EVENEMENT e
         JOIN SEDEROULE s ON s.idEvent = e.idEvent
         JOIN JOURNEE j ON j.idJournee = s.idJournee
+        WHERE e.nomE LIKE :q
         ORDER BY j.debut, e.heureE
-    """))
+    """),{"q": f"%{q}%"})
     evenements = []
     for (idEvent, nomE, estGratuit, debut) in resultat:
         evenements.append({"idEvent": idEvent, "nomE": nomE,
