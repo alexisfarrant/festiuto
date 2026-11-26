@@ -28,3 +28,13 @@ h1{
 .alert{
     width: 90%;
 }
+
+li{
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+}
+
+ul{
+    padding: 0;
+}

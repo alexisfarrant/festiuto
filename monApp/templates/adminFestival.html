@@ -104,4 +104,80 @@
         </div>
 
     </div>
+
+    <div class="conteneur_admin_festival">
+        <h1>Données enregistrées</h1>
+
+        <div class="carte_admin">
+            <h2 class="titre_carte">Villes</h2>
+            <ul>
+                {% for v in villes %}
+                <li>
+                    <span>{{ v.nomVille }} ({{ v.codePostal }})</span>
+                    <form method="POST" onsubmit="return confirm('Supprimer la ville ?');">
+                        {{ form_suppr.csrf_token }}
+                        {{ form_suppr.TypeObjet(value="ville") }}
+                        {{ form_suppr.IdObjet(value=v.idVille) }}
+                        {{ form_suppr.Submit() }}
+                    </form>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+                
+        <div class="carte_admin">
+            <h2 class="titre_carte">Lieux</h2>
+            <ul>
+                {% for l in lieux %}
+                <li>
+                    <span>{{ l.adresse }} - {{ l.nomVille }} ({{ l.capacite }} pers.)</span>
+                    <form method="POST" onsubmit="return confirm('Supprimer le lieu ?');">
+                        {{ form_suppr.csrf_token }}
+                        {{ form_suppr.TypeObjet(value="lieu") }}
+                        {{ form_suppr.IdObjet(value=l.idLieu) }}
+                        {{ form_suppr.Submit() }}
+                    </form>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+            
+        <div class="carte_admin">
+            <h2 class="titre_carte">Éditions du festival</h2>
+            <ul>
+                {% for f in festivals %}
+                <li>
+                    <span>{{ f.nomVille }} - {{ f.dateFest.strftime('%d/%m/%Y') }} ({{ f.duree }}j)</span>
+                    <form method="POST" onsubmit="return confirm('Supprimer le festival ?');">
+                        {{ form_suppr.csrf_token }}
+                        {{ form_suppr.TypeObjet(value="festival") }}
+                        {{ form_suppr.IdObjet(value=f.idFest) }}
+                        {{ form_suppr.Submit() }}
+                    </form>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        
+        <div class="carte_admin">
+            <h2 class="titre_carte">Journées</h2>
+            <ul>
+                {% for j in journees %}
+                <li>
+                    <span>
+                        <strong>{{ j.nomVille }}</strong> :
+                        {{ j.debut.strftime('%d/%m %H:%M') }} : {{ j.fin.strftime('%d/%m %H:%M') }}
+                    </span>
+                    <form method="POST" onsubmit="return confirm('Supprimer la journée ?');">
+                        {{ form_suppr.csrf_token }}
+                        {{ form_suppr.TypeObjet(value="journee") }}
+                        {{ form_suppr.IdObjet(value=j.idJournee) }}
+                        {{ form_suppr.Submit() }}
+                    </form>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+            
+    </div>
 {% endblock %}

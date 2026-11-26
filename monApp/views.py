@@ -1,11 +1,12 @@
 from .app import app, db
 from .models import Connexion
-from .forms import LoginForm, RegisterForm, VilleForm, FestivalForm, JourneeForm, LieuForm
+from .forms import LoginForm, RegisterForm, VilleForm, FestivalForm, JourneeForm, LieuForm, SupprimerForm
 from flask import render_template, redirect, url_for, request, abort, flash
 from flask_login import login_user, logout_user, login_required, current_user
 from werkzeug.security import generate_password_hash
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
+from .supression import supprimer_festival
 
 @app.route('/')
 def index():
@@ -116,6 +117,7 @@ def admin_festival():
     form_fest = FestivalForm(prefix="fest")
     form_journee = JourneeForm(prefix="journee")
     form_lieu = LieuForm(prefix="lieu")
+    form_suppr = SupprimerForm(prefix="suppr")
 
     villes = db.session.execute(
         text("SELECT idVille, nomVille, codePostal FROM VILLE ORDER BY nomVille")
@@ -136,6 +138,26 @@ def admin_festival():
         (f["idFest"], f"{f['nomVille']} - {f['dateFest'].strftime('%d/%m/%Y')} ({f['duree']}j)")
         for f in festivals
     ]
+
+    journees = db.session.execute(
+        text("""
+            SELECT j.idJournee, j.debut, j.fin, f.dateFest, v.nomVille
+            FROM JOURNEE j
+            NATURAL JOIN ESTPROGRAMMEE ep
+            NATURAL JOIN FESTIVAL f
+            NATURAL JOIN VILLE v
+            ORDER BY j.debut DESC
+        """)
+    ).mappings().all()
+
+    lieux = db.session.execute(
+        text("""
+            SELECT l.idLieu, l.adresse, l.capacite, v.nomVille
+            FROM LIEUX l
+            NATURAL JOIN VILLE v
+            ORDER BY v.nomVille, l.adresse
+        """)
+    ).mappings().all()
 
     if form_ville.Submit.data and form_ville.validate_on_submit():
         try:
@@ -159,10 +181,11 @@ def admin_festival():
             )
             db.session.commit()
             flash("Édition du festival créée.", "success")
-            return redirect(url_for("admin_festival"))
         except IntegrityError:
             db.session.rollback()
             flash("L'édition existe déjà.", "warning")
+        
+        return redirect(url_for("admin_festival"))
 
     if form_journee.Submit.data and form_journee.validate_on_submit():
         if form_journee.Debut.data >= form_journee.Fin.data:
@@ -207,9 +230,41 @@ def admin_festival():
             )
             db.session.commit()
             flash("Lieu ajouté avec succès.", "success")
-            return redirect(url_for("admin_festival"))
         except IntegrityError:
             db.session.rollback()
             flash("Le lieu existe déjà.", "warning")
+        return redirect(url_for("admin_festival"))
 
-    return render_template("adminFestival.html",form_ville=form_ville,form_fest=form_fest,form_journee=form_journee,form_lieu=form_lieu)
+    if form_suppr.Submit.data and form_suppr.validate_on_submit():
+        type_obj = form_suppr.TypeObjet.data
+        id_obj = int(form_suppr.IdObjet.data)
+
+        try:
+            if type_obj == "ville":
+                db.session.execute(text("DELETE FROM VILLE WHERE idVille = :id"), {"id": id_obj})
+                db.session.commit()
+                flash("Ville supprimée.", "success")
+
+            elif type_obj == "lieu":
+                db.session.execute(text("DELETE FROM LIEUX WHERE idLieu = :id"), {"id": id_obj})
+                db.session.commit()
+                flash("Lieu supprimé.", "success")
+
+            elif type_obj == "journee":
+                db.session.execute(text("DELETE FROM ESTPROGRAMMEE WHERE idJournee = :id"), {"id": id_obj})
+                db.session.execute(text("DELETE FROM JOURNEE WHERE idJournee = :id"), {"id": id_obj})
+                db.session.commit()
+                flash("Journée supprimée.", "success")
+
+            elif type_obj == "festival":
+                supprimer_festival(id_obj)
+                db.session.commit()
+                flash("L'édition du festival à été supprimée.", "success")
+
+        except IntegrityError:
+            db.session.rollback()
+            flash("Impossible de supprimer l'élément", "danger")
+
+        return redirect(url_for("admin_festival"))
+
+    return render_template("adminFestival.html",form_ville=form_ville,form_fest=form_fest,form_journee=form_journee,form_lieu=form_lieu, form_suppr=form_suppr, villes=villes, festivals=festivals, journees=journees, lieux=lieux)

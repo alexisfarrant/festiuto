@@ -52,3 +52,8 @@ class LieuForm(FlaskForm):
     Adresse = StringField('Adresse', validators=[DataRequired(), Length(max=40)], render_kw={"placeholder": "3 rue de Vendôme"})
     Capacite = IntegerField('Capacité', validators=[DataRequired(), NumberRange(min=1)], render_kw={"placeholder": "500"})
     Submit = SubmitField('Ajouter le lieu')
+
+class SupprimerForm(FlaskForm):
+    TypeObjet = HiddenField(validators=[DataRequired()])
+    IdObjet = HiddenField(validators=[DataRequired()])
+    Submit = SubmitField('Supprimer')

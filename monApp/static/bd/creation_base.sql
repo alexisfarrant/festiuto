@@ -11,7 +11,7 @@ CREATE TABLE FESTIVAL(
     dateFest DATE UNIQUE,
     duree INT, -- en nombre journee
     idVille INT,
-    FOREIGN KEY(idVille) REFERENCES VILLE(idVille)
+    FOREIGN KEY(idVille) REFERENCES VILLE(idVille) ON DELETE CASCADE
 );
 
 CREATE TABLE JOURNEE(
@@ -27,7 +27,7 @@ CREATE TABLE LIEUX(
     adresse VARCHAR(40) UNIQUE,
     capacite INT,
     PRIMARY KEY (idLieu),
-    FOREIGN KEY (idVille) references VILLE(idVille)
+    FOREIGN KEY (idVille) references VILLE(idVille) ON DELETE CASCADE
 );
 
 CREATE TABLE EVENEMENT(
@@ -39,7 +39,7 @@ CREATE TABLE EVENEMENT(
     estGratuit BOOLEAN,
     nbPersonneMax INT, -- trigger que le nb de personne max est inférieur ou égale à la capacité du lieux
     PRIMARY KEY (idEvent),  
-    FOREIGN KEY (idLieu) REFERENCES LIEUX(idLieu)
+    FOREIGN KEY (idLieu) REFERENCES LIEUX(idLieu) ON DELETE CASCADE
 );
 
 CREATE TABLE CONCERT(
@@ -47,13 +47,13 @@ CREATE TABLE CONCERT(
     tpsInstalle TIME,
     tpsDemontage TIME,
     PRIMARY KEY (idEvent),
-    FOREIGN KEY (idEvent) references EVENEMENT(idEvent)
+    FOREIGN KEY (idEvent) references EVENEMENT(idEvent) ON DELETE CASCADE
 );
 
 CREATE TABLE ACTIVITE(
     idEvent INT,
     PRIMARY KEY(idEvent),
-    FOREIGN KEY (idEvent) REFERENCES EVENEMENT(idEvent)
+    FOREIGN KEY (idEvent) REFERENCES EVENEMENT(idEvent) ON DELETE CASCADE
 );
 
 CREATE TABLE TYPEBILLET(
@@ -75,14 +75,14 @@ CREATE TABLE PERSONNE(
 CREATE TABLE CLIENT(
     idPersonne INT,
     PRIMARY KEY (idPersonne),
-    FOREIGN KEY (idPersonne) REFERENCES PERSONNE(idPersonne)
+    FOREIGN KEY (idPersonne) REFERENCES PERSONNE(idPersonne) ON DELETE CASCADE
 );
 
 CREATE TABLE PERSONNEL(
     idPersonne INT,
     poste VARCHAR(30),
     PRIMARY KEY (idPersonne),
-    FOREIGN KEY (idPersonne) REFERENCES PERSONNE(idPersonne)
+    FOREIGN KEY (idPersonne) REFERENCES PERSONNE(idPersonne) ON DELETE CASCADE
     
 );
 
@@ -90,7 +90,7 @@ CREATE TABLE MUSICIEN(
     idPersonne INT,
     instrument VARCHAR(20),
     PRIMARY KEY (idPersonne),
-    FOREIGN KEY (idPersonne) REFERENCES PERSONNE(idPersonne)
+    FOREIGN KEY (idPersonne) REFERENCES PERSONNE(idPersonne) ON DELETE CASCADE
     
 );
 
@@ -106,7 +106,7 @@ CREATE TABLE LIEN(
     lien VARCHAR(50),
     idGroupe INT,
     PRIMARY KEY(lien,idGroupe),
-    FOREIGN KEY (idGroupe) references GROUPE(idGroupe)
+    FOREIGN KEY (idGroupe) references GROUPE(idGroupe) ON DELETE CASCADE
 );
 
 CREATE TABLE GENRE(
@@ -126,8 +126,8 @@ CREATE TABLE PREINSCRIPTION(
     idEvent INT,
     idPersonne INT,
     PRIMARY KEY (idEvent,idPersonne),
-    FOREIGN KEY (idEvent) REFERENCES EVENEMENT(idEvent),
-    FOREIGN KEY (idPersonne) REFERENCES CLIENT(idPersonne)
+    FOREIGN KEY (idEvent) REFERENCES EVENEMENT(idEvent) ON DELETE CASCADE,
+    FOREIGN KEY (idPersonne) REFERENCES CLIENT(idPersonne) ON DELETE CASCADE
 );
 
 
@@ -135,24 +135,24 @@ CREATE TABLE GROUPEFAVORI(
     idPersonne INT,
     idGroupe INT,
     PRIMARY KEY(idPersonne,idGroupe),
-    FOREIGN KEY(idPersonne) references PERSONNE(idPersonne),
-    FOREIGN KEY(idGroupe) references GROUPE(idGroupe)
+    FOREIGN KEY(idPersonne) references PERSONNE(idPersonne) ON DELETE CASCADE,
+    FOREIGN KEY(idGroupe) references GROUPE(idGroupe) ON DELETE CASCADE
 );
 
 CREATE TABLE FAITPARTIE(
     idPersonne INT,
     idGroupe INT,
     PRIMARY KEY(idPersonne,idGroupe),
-    FOREIGN KEY(idPersonne) references MUSICIEN(idPersonne),
-    FOREIGN KEY(idGroupe) references GROUPE(idGroupe)
+    FOREIGN KEY(idPersonne) references MUSICIEN(idPersonne) ON DELETE CASCADE,
+    FOREIGN KEY(idGroupe) references GROUPE(idGroupe) ON DELETE CASCADE
 );
 
 CREATE TABLE APPARTIENT(
     idConcert INT,
     idGenre INT,
     PRIMARY KEY(idGenre,idConcert),
-    FOREIGN KEY(idGenre) references GENRE(idGenre),
-    FOREIGN KEY(idConcert) references CONCERT(idEvent)
+    FOREIGN KEY(idGenre) references GENRE(idGenre) ON DELETE CASCADE,
+    FOREIGN KEY(idConcert) references CONCERT(idEvent) ON DELETE CASCADE
 );
 
 CREATE TABLE HEBERGER(
@@ -161,8 +161,8 @@ CREATE TABLE HEBERGER(
     debutH datetime,
     fin datetime,
     PRIMARY KEY(idHebergement, idGroupe, debutH),
-    FOREIGN KEY(idHebergement) references HEBERGEMENT(idHebergement),
-    FOREIGN KEY(idGroupe) references GROUPE(idGroupe)
+    FOREIGN KEY(idHebergement) references HEBERGEMENT(idHebergement) ON DELETE CASCADE,
+    FOREIGN KEY(idGroupe) references GROUPE(idGroupe) ON DELETE CASCADE
 );
 
 CREATE TABLE BILLET(
@@ -175,71 +175,71 @@ CREATE TABLE BILLET(
     statutBillet VARCHAR(10) DEFAULT NULL,
     dateAnnulation DATETIME DEFAULT NULL,
     PRIMARY KEY (numBillet),
-    FOREIGN KEY (idTypeBillet) references TYPEBILLET(idTypeBillet)
+    FOREIGN KEY (idTypeBillet) references TYPEBILLET(idTypeBillet) ON DELETE CASCADE
 );
 
 CREATE TABLE RESERVATION(
     numBillet INT,
     idPersonne INT,
     PRIMARY KEY (idPersonne, numBillet),
-    FOREIGN KEY (idPersonne) references CLIENT(idPersonne),
-    FOREIGN KEY (numBillet) references BILLET(numBillet)
+    FOREIGN KEY (idPersonne) references CLIENT(idPersonne) ON DELETE CASCADE,
+    FOREIGN KEY (numBillet) references BILLET(numBillet) ON DELETE CASCADE
 );
 
 CREATE TABLE ACCES_JOUR(
     idJournee INT,
     numBillet INT,
     PRIMARY KEY(idJournee,numBillet),
-    FOREIGN KEY(idJournee) references JOURNEE(idJournee),
-    FOREIGN KEY(numBillet) references BILLET(numBillet)
+    FOREIGN KEY(idJournee) references JOURNEE(idJournee) ON DELETE CASCADE,
+    FOREIGN KEY(numBillet) references BILLET(numBillet) ON DELETE CASCADE
 );
 
 CREATE TABLE ACCES_FEST(
     idFest INT,
     numBillet INT,
     PRIMARY KEY(idFest,numBillet),
-    FOREIGN KEY(idFest) references FESTIVAL(idFest),
-    FOREIGN KEY(numBillet) references BILLET(numBillet)
+    FOREIGN KEY(idFest) references FESTIVAL(idFest) ON DELETE CASCADE,
+    FOREIGN KEY(numBillet) references BILLET(numBillet) ON DELETE CASCADE
 );
 
 CREATE TABLE ACCES_EVENT(
     idEvent INT,
     numBillet INT,
     PRIMARY KEY(idEvent,numBillet),
-    FOREIGN KEY(idEvent) references EVENEMENT(idEvent),
-    FOREIGN KEY(numBillet) references BILLET(numBillet)
+    FOREIGN KEY(idEvent) references EVENEMENT(idEvent) ON DELETE CASCADE,
+    FOREIGN KEY(numBillet) references BILLET(numBillet) ON DELETE CASCADE
 );
 
 CREATE TABLE PARTICIPE(
     idGroupe INT,
     idEvent INT,
     PRIMARY KEY(idGroupe, idEvent),
-    FOREIGN KEY(idGroupe) references GROUPE(idGroupe),
-    FOREIGN KEY(idEvent) references EVENEMENT(idEvent)
+    FOREIGN KEY(idGroupe) references GROUPE(idGroupe) ON DELETE CASCADE,
+    FOREIGN KEY(idEvent) references EVENEMENT(idEvent) ON DELETE CASCADE
 );
 
 CREATE TABLE SEDEROULE(
     idJournee INT,
     idEvent INT,
     PRIMARY KEY(idJournee, idEvent),
-    FOREIGN KEY(idJournee) references JOURNEE(idJournee),
-    FOREIGN KEY(idEvent) references EVENEMENT(idEvent)
+    FOREIGN KEY(idJournee) references JOURNEE(idJournee) ON DELETE CASCADE,
+    FOREIGN KEY(idEvent) references EVENEMENT(idEvent) ON DELETE CASCADE
 );
 
 CREATE TABLE ESTPROGRAMMEE(
     idJournee INT,
     idFest INT,
     PRIMARY KEY(idJournee, idFest),
-    FOREIGN KEY(idJournee) references JOURNEE(idJournee),
-    FOREIGN KEY(idFest) references FESTIVAL(idFest)
+    FOREIGN KEY(idJournee) references JOURNEE(idJournee) ON DELETE CASCADE,
+    FOREIGN KEY(idFest) references FESTIVAL(idFest) ON DELETE CASCADE
 );
 
 CREATE TABLE ESTSITUE(
     idHebergement INT,
     idFest INT,
     PRIMARY KEY(idHebergement, idFest),
-    FOREIGN KEY(idHebergement) references HEBERGEMENT(idHebergement),
-    FOREIGN KEY(idFest) references FESTIVAL(idFest)
+    FOREIGN KEY(idHebergement) references HEBERGEMENT(idHebergement) ON DELETE CASCADE,
+    FOREIGN KEY(idFest) references FESTIVAL(idFest) ON DELETE CASCADE
 );
 
 CREATE TABLE PRESENCE(
@@ -248,8 +248,8 @@ CREATE TABLE PRESENCE(
     arrivee TIME,
     depart TIME,
     PRIMARY KEY(idGroupe, idJournee),
-    FOREIGN KEY(idGroupe) references GROUPE(idGroupe),
-    FOREIGN KEY(idJournee) references JOURNEE(idJournee)
+    FOREIGN KEY(idGroupe) references GROUPE(idGroupe) ON DELETE CASCADE,
+    FOREIGN KEY(idJournee) references JOURNEE(idJournee) ON DELETE CASCADE
 );
 
 CREATE TABLE AIME(
@@ -257,16 +257,16 @@ CREATE TABLE AIME(
     idGenre INT,
     note TINYINT NOT NULL,
     PRIMARY KEY(idPersonne, idGenre),
-    FOREIGN KEY(idPersonne) references PERSONNE(idPersonne),
-    FOREIGN KEY(idGenre) references GENRE(idGenre)
+    FOREIGN KEY(idPersonne) references PERSONNE(idPersonne) ON DELETE CASCADE,
+    FOREIGN KEY(idGenre) references GENRE(idGenre) ON DELETE CASCADE
 );
 
 CREATE TABLE EST_SOUS_GENRE(
     idGenre INT,
     idGenre_parent INT,
     PRIMARY KEY(idGenre, idGenre_parent),
-    FOREIGN KEY(idGenre) references GENRE(idGenre),
-    FOREIGN KEY(idGenre_parent) references GENRE(idGenre)
+    FOREIGN KEY(idGenre) references GENRE(idGenre) ON DELETE CASCADE,
+    FOREIGN KEY(idGenre_parent) references GENRE(idGenre) ON DELETE CASCADE
 );
 
 CREATE TABLE CONNEXION(
@@ -280,8 +280,8 @@ CREATE TABLE COMPTEAPPARTIENT(
     identifiantConnexion VARCHAR(30),
     identifiantPersonne INT,
     PRIMARY KEY(identifiantConnexion, identifiantPersonne),
-    FOREIGN KEY(identifiantConnexion) references CONNEXION(identifiant),
-    FOREIGN KEY(identifiantPersonne) references PERSONNE(idPersonne)
+    FOREIGN KEY(identifiantConnexion) references CONNEXION(identifiant) ON DELETE CASCADE,
+    FOREIGN KEY(identifiantPersonne) references PERSONNE(idPersonne) ON DELETE CASCADE
 );
 
 DELIMITER |
