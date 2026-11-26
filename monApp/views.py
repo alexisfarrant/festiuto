@@ -69,36 +69,18 @@ def logout():
 @app.route("/billetterie/")
 def billetterie():
     q = request.args.get("q", "").strip()
-
-    types_billets = db.session.execute(text("""
-        SELECT idTypeBillet, nomType, prix
-        FROM TYPEBILLET
-        ORDER BY idTypeBillet
-    """)).mappings().all()
-
-    journees = db.session.execute(text("""
-        SELECT idJournee, debut, fin
-        FROM JOURNEE
-        ORDER BY debut
-    """)).mappings().all()
-
-    if q:
-        evenements_gratuits = db.session.execute(text("""
-            SELECT idEvent, nomEvent, nbPersonneMax
-            FROM EVENEMENT
-            WHERE estGratuit = true AND LOWER(nomEvent) LIKE :q
-            ORDER BY nomEvent
-        """), {"q": f"%{q.lower()}%"}).mappings().all()
-    else:
-        evenements_gratuits = db.session.execute(text("""
-            SELECT idEvent, nomEvent, nbPersonneMax
-            FROM EVENEMENT
-            WHERE estGratuit = true
-            ORDER BY nomEvent
-        """)).mappings().all()
-
-    return render_template("billetterieAccueil.html", title="Billetterie - Fest'IUT'O", q=q, types_billets=types_billets, journees=journees, evenements_gratuits=evenements_gratuits, utilisateur=current_user,
-    )
+    resultat = db.session.execute(text("""
+        SELECT e.idEvent, e.nomE, e.estGratuit, j.debut
+        FROM EVENEMENT e
+        JOIN SEDEROULE s ON s.idEvent = e.idEvent
+        JOIN JOURNEE j ON j.idJournee = s.idJournee
+        ORDER BY j.debut, e.heureE
+    """))
+    evenements = []
+    for (idEvent, nomE, estGratuit, debut) in resultat:
+        evenements.append({"idEvent": idEvent, "nomE": nomE,
+                           "estGratuit": estGratuit, "debut": debut})
+    return render_template("billetterie.html", title="Billetterie - Fest'IUT'O", q=q, evenements=evenements)
 
 if __name__== "__main__" :
     app.run()

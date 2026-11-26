@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Billeterie - Fest'IUT'O{% endblock %}
+
+{% block content %}
+<form class="d-flex" role="search" method="get" action="{{ url_for('billetterie') }}">
+    <input class="form-control me-2" type="search" name="q" value="{{ q }}"
+           placeholder="Rechercher un billet..." aria-label="Rechercher">
+    <button class="btn btn-light" type="submit">Rechercher</button>
+</form>
+{% endblock %}
