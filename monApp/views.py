@@ -66,9 +66,89 @@ def logout():
     logout_user()
     return redirect(url_for("index"))
 
+
+
 @app.route('/programmation/')
-def programmation() :
-    return render_template("programmation.html")
+def programmation():
+    offset = request.args.get("offset", default=0, type=int)
+    if offset < 0:
+        offset = 0
+
+    edition = db.session.execute(text("""
+        SELECT idFest, dateFest, duree, DATE_ADD(dateFest, INTERVAL (duree - 1) DAY) AS dateFin, nomVille, codePostal
+        FROM FESTIVAL
+        NATURAL JOIN VILLE
+        WHERE dateFest >= CURDATE()
+        ORDER BY dateFest ASC
+        LIMIT 1
+    """)).mappings().first()
+
+    nb_groupes = 0
+    jours_3 = []
+    evenements = []
+    has_prev = offset > 0
+    has_next = False
+
+    if edition:
+        nb_groupes = db.session.execute(text("""
+            SELECT COUNT(DISTINCT p.idGroupe)
+            FROM PARTICIPE p
+            NATURAL JOIN SEDEROULE
+            NATURAL JOIN ESTPROGRAMMEE
+            WHERE idFest = :id_fest
+        """), {"id_fest": edition["idFest"]}).scalar()
+
+        # Récupère 3 journées à partir de l'offset (+1 pour savoir s'il y a une suite)
+        jours_rows = db.session.execute(text("""
+            SELECT j.idJournee, j.debut, j.fin
+            FROM JOURNEE j
+            JOIN ESTPROGRAMMEE ep ON j.idJournee = ep.idJournee
+            WHERE ep.idFest = :id_fest
+            ORDER BY j.debut ASC
+            LIMIT :limite OFFSET :offset
+        """), {
+            "id_fest": edition["idFest"],
+            "limite": 4,
+            "offset": offset * 3
+        }).mappings().all()
+
+        has_next = len(jours_rows) > 3
+        jours_3 = jours_rows[:3]
+
+        if jours_3:
+            ids_jours = [j["idJournee"] for j in jours_3]
+            placeholders = ", ".join(f":j{i}" for i in range(len(ids_jours)))
+            params = {f"j{i}": jid for i, jid in enumerate(ids_jours)}
+
+            evenements = db.session.execute(text(f"""
+                SELECT
+                    sd.idJournee,
+                    e.idEvent,
+                    e.nomE,
+                    g.nomGroupe,
+                    TIME_FORMAT(e.heureE, '%H:%i') AS heure_debut,
+                    TIME_FORMAT(e.duree, '%H:%i:%s') AS duree_str,
+                    TIME_FORMAT(ADDTIME(e.heureE, e.duree), '%H:%i') AS heure_fin
+                FROM SEDEROULE sd
+                JOIN EVENEMENT e ON sd.idEvent = e.idEvent
+                LEFT JOIN PARTICIPE p ON e.idEvent = p.idEvent
+                LEFT JOIN GROUPE g ON p.idGroupe = g.idGroupe
+                WHERE sd.idJournee IN ({placeholders})
+                ORDER BY sd.idJournee ASC, e.heureE ASC
+            """), params).mappings().all()
+
+    return render_template(
+        "programmation.html",
+        edition=edition,
+        nb_groupes=nb_groupes,
+        jours=jours_3,
+        evenements=evenements,
+        offset=offset,
+        has_prev=has_prev,
+        has_next=has_next
+    )
+
+
 
 if __name__== "__main__" :
     app.run()
