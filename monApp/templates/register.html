@@ -20,10 +20,10 @@
             {{ form.Login() }}
         </div>
         <div class="section_password">
-            <div>
+            <div class="conteneur_password">
                 {{ form.Password() }}
             </div>
-            <div>
+            <div class="conteneur_password">
                 {{ form.ConfirmPassword() }}
                 {% for err in form.ConfirmPassword.errors %}
                     <span>{{ err }}</span>
