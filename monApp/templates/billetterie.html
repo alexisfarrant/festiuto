@@ -1,15 +1,28 @@
 {% extends "base.html" %}
-{% block title %}Billeterie - Fest'IUT'O{% endblock %}
+{% block title %}Billetterie - Fest'IUT'O{% endblock %}
 
 {% block content %}
-<form class="d-flex" role="search" method="get" action="{{ url_for('billetterie') }}">
-    <input class="form-control me-2" type="search" name="q" value="{{ q }}"
-           placeholder="Rechercher un billet..." aria-label="Rechercher">
-    <button class="btn btn-light" type="submit">Rechercher</button>
-    {% for e in evenements %}
-    <div class="carte-offre">
-        <h2>{{ e.nomE }},{{ e.debut.strftime('%d/%m/%Y') }}</h2>
+<section class="billetterie">
+
+    <form class="barre_recherche" role="search" method="get" action="{{ url_for('billetterie') }}">
+        <input class="input_recherche" type="search" name="q" value="{{ q }}"
+               placeholder="Rechercher un événement, un groupe..." aria-label="Rechercher">
+        <button class="btn_recherche" type="submit">Rechercher</button>
+    </form>
+
+    <div class="liste_evenements">
+        {% for e in evenements %}
+        <div class="carte_evenement">
+            <h2 class="nom_evenement">{{ e.nomE }}</h2>
+            <p class="date_evenement">{{ e.debut.strftime('%d/%m/%Y') }}</p>
+            <p class="groupes_evenement">{{ e.groupes or "Programme à venir" }}</p>
+        </div>
+        {% endfor %}
     </div>
-    {% endfor %}
-</form>
+
+    {% if not evenements %}
+    <p class="aucun_resultat">Aucun événement ne correspond à « {{ q }} ».</p>
+    {% endif %}
+
+</section>
 {% endblock %}
