@@ -1,46 +1,71 @@
-.title_hero, .text_hero{
-    color: white;
+    .title_hero, .text_hero{
+        color: white;
+    }
+
+    .btn_reserver_billets{
+        text-decoration: none;
+        color: white;
+        background-color: #5170ff;
+        border-radius: 3rem;
+        font-size: larger;
+        font-weight: bold;
+    }
+
+    .navbar{
+        background-color: #5170ff;
+    }
+
+    .title_hero{
+        font-size: 5rem;
+    }
+
+    .text_hero{
+        font-size: 2.5rem;
+    }
+
+    .navbar-brand{
+        color: white;
+        font-size: 3rem;
+        font-weight: 900;
+        line-height: 0.9;
+    }
+
+    .nav-link{
+        color: white;
+        font-size: 1.7rem;
+        font-weight: 400;
+    }
+
+    .drawer-body{
+        display: flex;
+        width: 80%;
+    }
+
+    .navbar-nav{
+        justify-content: space-between;
+    }
+
+.barre_recherche{
+    display: flex;
+    width: 50%;
+    margin: 2rem auto;
 }
 
-.btn_reserver_billets{
-    text-decoration: none;
-    color: white;
-    background-color: #5170ff;
+.input_recherche{
+    flex: 1;
+    padding: 0.5rem 1rem;
+    border: 1px solid black;
     border-radius: 3rem;
     font-size: larger;
-    font-weight: bold;
 }
 
-.navbar{
+.btn_recherche{
+    margin-left: 0.5rem;
+    padding: 0.5rem 1.5rem;
+    border: none;
+    border-radius: 3rem;
+    color: white;
     background-color: #5170ff;
-}
-
-.title_hero{
-    font-size: 5rem;
-}
-
-.text_hero{
-    font-size: 2.5rem;
-}
-
-.navbar-brand{
-    color: white;
-    font-size: 3rem;
-    font-weight: 900;
-    line-height: 0.9;
-}
-
-.nav-link{
-    color: white;
-    font-size: 1.7rem;
-    font-weight: 400;
-}
-
-.drawer-body{
-    display: flex;
-    width: 80%;
-}
-
-.navbar-nav{
-    justify-content: space-between;
+    font-size: larger;
+    font-weight: bold;
 }
