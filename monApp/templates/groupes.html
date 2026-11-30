@@ -16,8 +16,13 @@
                 <img class="photo-groupe" src="{{ url_for('static', filename='img/' ~ groupe['photo']) }}" alt="{{ groupe['photo'] }}">
             </div>
             <div class="groupe-droite">
-                <p>{{ groupe["description"] }}</p>
+                <p class="description">{{ groupe["description"] }}</p>
             </div>
+            <p>J'aime</p>
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider round"></span>
+            </label>
         </article>
         {% endfor %}
     </div>
