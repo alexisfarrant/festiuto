@@ -1,7 +1,5 @@
-from connexionPythonSQL import connexion;
 from sqlalchemy import text
-
-
+from .connexionPythonSQL import connexion
 
 def ajouteGroupeFavori(idPersonne: int, idGroupe: int):
     bd = connexion.engine.connect()
@@ -20,12 +18,12 @@ def supprimeGroupeFavori(idPersonne: int, idGroupe:int):
     bd.commit()
     connexion.close()
     
-def get_favoris_bd(id_personne):
+def getFavorisBd(idPersonne: int):
     bd = connexion.engine.connect()
-    bd.execute(
-        "SELECT idGroupe FROM GROUPEFAVORI WHERE idPersonne = %s",
-        (id_personne)
+    resultat = bd.execute(
+        text("SELECT idGroupe FROM GROUPEFAVORI WHERE idPersonne = :idPersonne"),
+        {"idPersonne": idPersonne}
     )
-    idGroupesFavoris = [ligne[0] for ligne in bd.fetchall()]
+    idGroupesFavoris = [ligne[0] for ligne in resultat.fetchall()]
     bd.close()
     return idGroupesFavoris

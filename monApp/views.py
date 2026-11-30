@@ -1,8 +1,9 @@
 from .app import app, db
 from .models import Connexion
+from .algo.groupesFavoris import *
 from .forms import LoginForm, RegisterForm
-from flask import render_template, redirect, url_for, request
-from flask_login import login_user, logout_user, login_required
+from flask import render_template, redirect, url_for, request, jsonify
+from flask_login import login_user, logout_user, login_required, current_user
 from werkzeug.security import generate_password_hash
 from sqlalchemy import text
 
@@ -66,13 +67,24 @@ def logout():
     logout_user()
     return redirect(url_for("index"))
 
+@app.route("/favoris/ajouter/<int:id_groupe>", methods=["POST"])
+def ajouter_favori(id_groupe):
+    if not current_user.is_authenticated:
+        return jsonify({"ok": False}), 401
+    ajouteGroupeFavori(current_user.identifiant, id_groupe)
+    return jsonify({"ok": True})
+
+@app.route("/favoris/retirer/<int:id_groupe>", methods=["POST"])
+def retirer_favori(id_groupe):
+    if not current_user.is_authenticated:
+        return jsonify({"ok": False}), 401
+    supprimeGroupeFavori(current_user.identifiant, id_groupe)
+    return jsonify({"ok": True})
+
 @app.route("/groupes/")
 def groupes():
-    res = db.session.execute(text("SELECT nomGroupe, descriptionGroupe, urlPhoto from GROUPE"))
-    groupes = []
-    for (nom, description, photo) in res:
-        groupes.append({"nom":nom, "description":description, "photo":photo})
-    return render_template("groupes.html", groupes=groupes)
-
-if __name__== "__main__" :
-    app.run()
+    liste = []
+    favoris = []
+    if current_user.is_authenticated:
+        favoris = getFavorisBd(current_user.identifiant)
+    return render_template("groupes.html", groupes=liste, favoris=favoris)

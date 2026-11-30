@@ -20,9 +20,34 @@
             </div>
             <p>J'aime</p>
             <label class="switch">
-                <input type="checkbox">
+                <input type="checkbox" class="switch-favori"
+                    data-id="{{ groupe['idGroupe'] }}"
+                    {{ 'checked' if groupe['idGroupe'] in favoris else '' }}>
                 <span class="slider round"></span>
             </label>
+            <script>
+            const estConnecte = {{ 'true' if current_user.is_authenticated else 'false' }};
+            const urlConnexion = "{{ url_for('login') }}";   // adaptez le nom de votre route
+
+            document.querySelectorAll(".switch-favori").forEach(function (sw) {
+                sw.addEventListener("change", async function () {
+                    if (!estConnecte) {
+                        sw.checked = false;
+                        window.location.href = urlConnexion;
+                        return;
+                    }
+
+                    const url = sw.checked ? "/favoris/ajouter/" : "/favoris/retirer/";
+                    try {
+                        const reponse = await fetch(url + sw.dataset.id, { method: "POST" });
+                        if (!reponse.ok) throw new Error("Erreur serveur");
+                    } catch (erreur) {
+                        sw.checked = !sw.checked;   // remet l'état précédent
+                        alert("L'action a échoué, réessayez.");
+                    }
+                });
+            });
+            </script>
         </article>
         {% endfor %}
     </div>
