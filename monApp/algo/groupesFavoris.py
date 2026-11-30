@@ -27,3 +27,12 @@ def getFavorisBd(idPersonne: int):
     idGroupesFavoris = [ligne[0] for ligne in resultat.fetchall()]
     bd.close()
     return idGroupesFavoris
+
+def getAllGroupes():
+    bd = connexion.engine.connect()
+    resultat = bd.execute(
+        text("SELECT idGroupe FROM GROUPE")
+    )
+    idGroupesFavoris = [ligne[0] for ligne in resultat.fetchall()]
+    bd.close()
+    return idGroupesFavoris
