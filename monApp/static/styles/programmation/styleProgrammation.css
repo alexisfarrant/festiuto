@@ -1,0 +1,79 @@
+.calendrier-3j-page {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.calendrier-3j-header h1 {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: #555;
+}
+
+.btn-nav-jours {
+    padding: 6px 12px;
+    border: 1px solid #999;
+    border-radius: 6px;
+    background-color: #efefef;
+    color: #333;
+    text-decoration: none;
+    font-size: 0.85rem;
+}
+
+.btn-nav-jours:hover {
+    background-color: #e2e2e2;
+}
+
+.col-jour-titre {
+    background-color: #efefef;
+    border-top: 1px solid #999;
+    border-right: 1px solid #999;
+    border-bottom: 1px solid #999;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #444;
+}
+
+.col-jour-titre:first-of-type {
+    border-left: 1px solid #999;
+}
+
+.grille-3j-corps {
+    background-color: #fff;
+    border-right: 1px solid #999;
+    border-bottom: 1px solid #999;
+}
+
+.cell-heure {
+    background-color: #efefef;
+    border-left: 1px solid #999;
+    border-right: 1px solid #999;
+    border-bottom: 1px solid #ccc;
+    font-size: 0.75rem;
+    color: #666;
+    user-select: none;
+}
+
+.col-jour {
+    border-right: 1px solid #999;
+}
+
+.col-jour:last-child {
+    border-right: none;
+}
+
+.ligne-fond {
+    border-bottom: 1px solid #ccc;
+}
+
+.bloc-activite {
+    background-color: #4169e1;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 600;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+}
+
+.bloc-activite.bloc-alt {
+    background-color: #f39237;
+}

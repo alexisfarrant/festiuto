@@ -6,17 +6,23 @@
 
     <form class="barre_recherche" role="search" method="get" action="{{ url_for('billetterie') }}">
         <input class="input_recherche" type="search" name="q" value="{{ q }}"
-               placeholder="Rechercher un événement, un groupe..." aria-label="Rechercher">
+               placeholder="Rechercher un événement.." aria-label="Rechercher">
         <button class="btn_recherche" type="submit">Rechercher</button>
     </form>
 
-    <div class="liste_evenements">
+    <div class="grille_evenements">
         {% for e in evenements %}
-        <div class="carte_evenement">
+        <a class="carte_evenement" href="#">
+            {% if e.estConcert %}
+                <span class="badge_evenement badge_concert">Concert</span>
+            {% else %}
+                <span class="badge_evenement badge_activite">Activité</span>
+            {% endif %}
             <h2 class="nom_evenement">{{ e.nomE }}</h2>
             <p class="date_evenement">{{ e.debut.strftime('%d/%m/%Y') }}</p>
             <p class="groupes_evenement">{{ e.groupes or "Programme à venir" }}</p>
-        </div>
+            <p class="prix_evenement">{% if e.estGratuit %}Gratuit{% else %}Payant{% endif %}</p>
+        </a>
         {% endfor %}
     </div>
 

@@ -8,8 +8,6 @@ from sqlalchemy import text
 
 import getpass
 
-from monApp.algo.models import *
-
 def ouvrir_connexion(user,passwd,host,database):
     """
     ouverture d'une connexion MySQL

@@ -1,0 +1,1 @@
+mysql -h servinfo-maria -u o22501394 -p --skip-ssl
