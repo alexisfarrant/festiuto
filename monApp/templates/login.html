@@ -10,6 +10,9 @@
 {% block content %}
 <div class="conteneur_connexion">
     <h1>Se connecter</h1>
+    {% if erreur %}
+        <p class="erreur">{{ erreur }}</p>
+    {% endif %}
     <form method="POST" action="{{ url_for('login') }}" class="formulaire_connexion">
         {{ form.hidden_tag() }}
         <div>

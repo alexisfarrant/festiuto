@@ -48,3 +48,28 @@ main, .formulaire_inscription, .conteneur_inscription{
 h2{
     margin-top: 1rem;
 }
+
+@media (max-width: 1000px) {
+    .conteneur_inscription{
+        margin: 1rem;
+    }
+
+    .section_info_perso, .section_password{
+        width: 100%;
+    }
+
+    #conteneur_date_naissance, #conteneur_identifiant{
+        width: 100%;
+    }
+
+    #Password, #ConfirmPassword{
+        width: 100%;
+        display: flex;
+    }
+    
+    .conteneur_password{
+        width: 100%;
+        display: flex;
+    }
+    
+}

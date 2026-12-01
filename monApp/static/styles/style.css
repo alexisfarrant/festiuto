@@ -7,6 +7,12 @@
     font-size: 3rem;
     font-weight: 900;
     line-height: 0.9;
+    --bs-navbar-active-color: white;
+    --bs-navbar-hover-color: white;
+}
+
+.navbar-brand:hover{
+    color: white;
 }
 
 .nav-link{
