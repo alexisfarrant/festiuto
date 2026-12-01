@@ -422,27 +422,49 @@ BEGIN
 END |
 
 -- trigger pour les horaires d'un evenement dans une journée (il ne dépasse pas)
-CREATE TRIGGER trigger_verif_horaires_evenement
+CREATE TRIGGER trigger_verif_chevauchement_evenement
 BEFORE INSERT ON SEDEROULE
 FOR EACH ROW
 BEGIN
-    DECLARE finJournee DATETIME;
-    DECLARE debutJournee DATETIME;
-    DECLARE finEvenement DATETIME;
+    DECLARE lieuNouveau INT;
+    DECLARE debutPrevuNouveau DATETIME;
+    DECLARE dureeNouveau TIME;
+    DECLARE installeNouveau TIME;
+    DECLARE demontageNouveau TIME;
+    DECLARE debutReelNouveau DATETIME;
+    DECLARE finReelleNouvelle DATETIME;
+    DECLARE nbChevauchements INT;
 
-    -- recupere la fin de la journée et le début de la journée
-    SELECT fin, debut INTO finJournee, debutJournee FROM JOURNEE
-    WHERE idJournee = NEW.idJournee;
+    SELECT e.idLieu,
+           ADDTIME(DATE(j.debut), e.heureE),
+           e.duree,
+           IFNULL(c.tpsInstalle, '00:00:00'),
+           IFNULL(c.tpsDemontage, '00:00:00')
+    INTO lieuNouveau, debutPrevuNouveau, dureeNouveau, installeNouveau, demontageNouveau
+    FROM EVENEMENT e
+    JOIN JOURNEE j ON j.idJournee = NEW.idJournee
+    LEFT JOIN CONCERT c ON c.idEvent = e.idEvent
+    WHERE e.idEvent = NEW.idEvent;
 
-    -- recupere la fin de l'evenement
-    SELECT ADDTIME(DATE(debutJournee), ADDTIME(heureE, duree)) INTO finEvenement
-    FROM EVENEMENT
-    WHERE idEvent = NEW.idEvent;
+    SET debutReelNouveau = SUBTIME(debutPrevuNouveau, installeNouveau);
+    SET finReelleNouvelle = ADDTIME(ADDTIME(debutPrevuNouveau, dureeNouveau), demontageNouveau);
 
-    IF finEvenement > finJournee THEN
-        SIGNAL SQLSTATE '45000' 
-        SET MESSAGE_TEXT = 'l''evenement dure plus longtemps que la journée';
+    SELECT COUNT(*)
+    INTO nbChevauchements
+    FROM SEDEROULE s
+    JOIN EVENEMENT e ON e.idEvent = s.idEvent
+    JOIN JOURNEE j ON j.idJournee = s.idJournee
+    LEFT JOIN CONCERT c ON c.idEvent = e.idEvent
+    WHERE s.idJournee = NEW.idJournee
+      AND s.idEvent <> NEW.idEvent
+      AND e.idLieu = lieuNouveau
+      AND debutReelNouveau < ADDTIME(ADDTIME(ADDTIME(DATE(j.debut), e.heureE), e.duree), IFNULL(c.tpsDemontage, '00:00:00'))
+      AND finReelleNouvelle > SUBTIME(ADDTIME(DATE(j.debut), e.heureE), IFNULL(c.tpsInstalle, '00:00:00'));
+
+    IF nbChevauchements > 0 THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Chevauchement détecté au même lieu (horaires, installation ou démontage)';
     END IF;
-
 END |
+
 DELIMITER ;
