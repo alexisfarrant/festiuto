@@ -429,6 +429,19 @@ BEGIN
 
 END |
 
+--verifie que la capaciet d'un lieu est supérieur ou égalce au nombre de personne inscris à un évenement dans le lieux dit.
+CREATE TRIGGER trigger_verif_capacite_max_lieu
+BEFORE INSERT ON EVENEMENT
+FOR EACH ROW
+BEGIN
+    DECLARE capLieu INT;
+    SELECT capacite INTO capLieu FROM LIEUX WHERE idLieu = NEW.idLieu;
+    IF NEW.nbPersonneMax > capLieu THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'nbPersonneMax depasse la capacite du lieu';
+    END IF;
+END |
+
 -- trigger pour les horaires d'un evenement dans une journée (il ne dépasse pas)
 CREATE TRIGGER trigger_verif_chevauchement_evenement
 BEFORE INSERT ON SEDEROULE
