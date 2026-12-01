@@ -17,7 +17,8 @@ CREATE TABLE JOURNEE(
     idJournee INT AUTO_INCREMENT,
     debut datetime,
     fin datetime,
-    PRIMARY KEY (idJournee)
+    PRIMARY KEY (idJournee),
+    CHECK (debut < fin)
 );
 
 CREATE TABLE LIEUX(
@@ -26,19 +27,21 @@ CREATE TABLE LIEUX(
     adresse VARCHAR(40),
     capacite INT,
     PRIMARY KEY (idLieu),
-    FOREIGN KEY (idVille) references VILLE(idVille)
+    FOREIGN KEY (idVille) references VILLE(idVille),
+    CHECK (capacite > 0)
 );
 
 CREATE TABLE EVENEMENT(
     idEvent INT AUTO_INCREMENT,
     idLieu INT,
     nomE VARCHAR(50),
-    heureE TIME, -- check que l'heure est < 24
+    heureE TIME,
     duree TIME,
     estGratuit BOOLEAN,
-    nbPersonneMax INT, -- trigger que le nb de personne max est inférieur ou égale à la capacité du lieux
+    nbPersonneMax INT,
     PRIMARY KEY (idEvent),  
-    FOREIGN KEY (idLieu) REFERENCES LIEUX(idLieu)
+    FOREIGN KEY (idLieu) REFERENCES LIEUX(idLieu),
+    CHECK (heureE < '24:00:00' AND duree > '00:00:00')
 );
 
 CREATE TABLE CONCERT(
@@ -59,17 +62,19 @@ CREATE TABLE TYPEBILLET(
     idTypeBillet INT AUTO_INCREMENT,
     nomType VARCHAR(20),
     defautPrix DECIMAL(6,2) NOT NULL,
-    PRIMARY KEY (idTypeBillet)
+    PRIMARY KEY (idTypeBillet),
+    CHECK (defautPrix >= 0)
 );
 
 CREATE TABLE PERSONNE(
     idPersonne INT AUTO_INCREMENT,
     prenomPersonne VARCHAR(20),
     nomPersonne VARCHAR(20),
-    dDN DATE, -- check la personne est bien née avant la date actuelle
+    dDN DATE,
     adressePersonne VARCHAR(50),
-    tel VARCHAR(13), -- on stocke le pays du numero (+33 pour la france)
-    PRIMARY KEY (idPersonne)
+    tel VARCHAR(13),
+    PRIMARY KEY (idPersonne),
+    CHECK (dDN < CURRENT_DATE())
 );
 
 CREATE TABLE CLIENT(
@@ -119,6 +124,7 @@ CREATE TABLE HEBERGEMENT(
     idHebergement INT AUTO_INCREMENT,
     nomHebergement VARCHAR(20),
     nbPlaces INT,
+    CHECK (nbPlaces > 0),
     PRIMARY KEY(idHebergement)
 );
 
@@ -162,7 +168,8 @@ CREATE TABLE HEBERGER(
     fin datetime,
     PRIMARY KEY(idHebergement, idGroupe, debutH),
     FOREIGN KEY(idHebergement) references HEBERGEMENT(idHebergement),
-    FOREIGN KEY(idGroupe) references GROUPE(idGroupe)
+    FOREIGN KEY(idGroupe) references GROUPE(idGroupe),
+    CHECK (debutH < fin)
 );
 
 CREATE TABLE BILLET(
@@ -175,7 +182,8 @@ CREATE TABLE BILLET(
     statutBillet VARCHAR(10) DEFAULT NULL,
     dateAnnulation DATETIME DEFAULT NULL,
     PRIMARY KEY (numBillet),
-    FOREIGN KEY (idTypeBillet) references TYPEBILLET(idTypeBillet)
+    FOREIGN KEY (idTypeBillet) references TYPEBILLET(idTypeBillet),
+    CHECK (prixBillet IS NULL OR prixBillet >= 0)
 );
 
 CREATE TABLE RESERVATION(
