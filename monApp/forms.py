@@ -28,7 +28,7 @@ class RegisterForm(FlaskForm):
     Nom = StringField('Nom', validators=[DataRequired(), Length(max=20)], render_kw={"placeholder": "Nom"})
     DateNaissance = DateField('Date de naissance', validators=[DataRequired()])
     Adresse = StringField('Adresse', validators=[Length(max=50)], render_kw={"placeholder": "Adresse"})
-    Tel = StringField('Téléphone (ex: +33612345678)', validators=[Length(max=13)], render_kw={"placeholder": "Numéro de téléphone"})
+    Tel = StringField('Téléphone (ex: +33612345678)', validators=[Length(max=13)], render_kw={"placeholder": "+33123456789"})
 
 class VilleForm(FlaskForm):
     NomVille = StringField('Nom de la ville', validators=[DataRequired(), Length(max=50)], render_kw={"placeholder": "Orléans"})

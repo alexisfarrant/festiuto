@@ -11,7 +11,7 @@ CREATE TABLE FESTIVAL(
     dateFest DATE UNIQUE,
     duree INT, -- en nombre journee
     idVille INT,
-    FOREIGN KEY(idVille) REFERENCES VILLE(idVille) ON DELETE CASCADE
+    FOREIGN KEY(idVille) REFERENCES VILLE(idVille)
 );
 
 CREATE TABLE JOURNEE(
@@ -27,7 +27,7 @@ CREATE TABLE LIEUX(
     adresse VARCHAR(40) UNIQUE,
     capacite INT,
     PRIMARY KEY (idLieu),
-    FOREIGN KEY (idVille) references VILLE(idVille) ON DELETE CASCADE
+    FOREIGN KEY (idVille) references VILLE(idVille)
 );
 
 CREATE TABLE EVENEMENT(
@@ -39,7 +39,7 @@ CREATE TABLE EVENEMENT(
     estGratuit BOOLEAN,
     nbPersonneMax INT, -- trigger que le nb de personne max est inférieur ou égale à la capacité du lieux
     PRIMARY KEY (idEvent),  
-    FOREIGN KEY (idLieu) REFERENCES LIEUX(idLieu) ON DELETE CASCADE
+    FOREIGN KEY (idLieu) REFERENCES LIEUX(idLieu)
 );
 
 CREATE TABLE CONCERT(
