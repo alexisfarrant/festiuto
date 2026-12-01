@@ -429,7 +429,7 @@ BEGIN
 
 END |
 
---verifie que la capaciet d'un lieu est supérieur ou égalce au nombre de personne inscris à un évenement dans le lieux dit.
+--verifie que la capacité d'un lieu est supérieur ou égal au nombre de personne inscris à un évenement dans le lieux dit.
 CREATE TRIGGER trigger_verif_capacite_max_lieu
 BEFORE INSERT ON EVENEMENT
 FOR EACH ROW
