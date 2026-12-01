@@ -53,6 +53,14 @@
     user-select: none;
 }
 
+.coin-heures {
+    background-color: #efefef;
+    border-top: 1px solid #999;
+    border-left: 1px solid #999;
+    border-right: 1px solid #999;
+    border-bottom: 1px solid #999;
+}
+
 .col-jour {
     border-right: 1px solid #999;
 }
@@ -66,7 +74,7 @@
 }
 
 .bloc-activite {
-    background-color: #4169e1;
+    background-color: #a0b5f3;
     border-radius: 8px;
     color: #fff;
     font-size: 0.82rem;
@@ -75,5 +83,5 @@
 }
 
 .bloc-activite.bloc-alt {
-    background-color: #f39237;
+    background-color: #f8be88;
 }
