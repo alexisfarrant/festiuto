@@ -13,7 +13,7 @@
         <article class="groupe">
             <div class="groupe-gauche">
                 <h3>{{ groupe["nom"]}}</h3>
-                <img class="photo-groupe" src="{{ url_for('static', filename='img/' ~ groupe['photo']) }}" alt="{{ groupe['photo'] }}">
+                <img class="photo-groupe" src="{{ groupe['photo'] }}" alt="{{ groupe['photo'] }}">
             </div>
             <div class="groupe-droite">
                 <p class="description">{{ groupe["description"] }}</p>
@@ -21,34 +21,35 @@
             <p>J'aime</p>
             <label class="switch">
                 <input type="checkbox" class="switch-favori"
-                    data-id="{{ groupe['idGroupe'] }}"
-                    {{ 'checked' if groupe['idGroupe'] in favoris else '' }}>
+                    data-id="{{ groupe['id'] }}"
+                    {{ 'checked' if groupe['id'] in favoris else '' }}>
                 <span class="slider round"></span>
             </label>
-            <script>
-            const estConnecte = {{ 'true' if current_user.is_authenticated else 'false' }};
-            const urlConnexion = "{{ url_for('login') }}";   // adaptez le nom de votre route
-
-            document.querySelectorAll(".switch-favori").forEach(function (sw) {
-                sw.addEventListener("change", async function () {
-                    if (!estConnecte) {
-                        sw.checked = false;
-                        window.location.href = urlConnexion;
-                        return;
-                    }
-
-                    const url = sw.checked ? "/favoris/ajouter/" : "/favoris/retirer/";
-                    try {
-                        const reponse = await fetch(url + sw.dataset.id, { method: "POST" });
-                        if (!reponse.ok) throw new Error("Erreur serveur");
-                    } catch (erreur) {
-                        sw.checked = !sw.checked;   // remet l'état précédent
-                        alert("L'action a échoué, réessayez.");
-                    }
-                });
-            });
-            </script>
+            
         </article>
         {% endfor %}
     </div>
+    <script>
+        const estConnecte = {{ 'true' if current_user.is_authenticated else 'false' }};
+        const urlConnexion = "{{ url_for('login') }}";
+
+        document.querySelectorAll(".switch-favori").forEach(function (sw) {
+            sw.addEventListener("change", async function () {
+                if (!estConnecte) {
+                    sw.checked = false;
+                    window.location.href = urlConnexion;
+                    return;
+                }
+
+                const url = sw.checked ? "/favoris/ajouter/" : "/favoris/retirer/";
+                try {
+                    const reponse = await fetch(url + sw.dataset.id, { method: "POST" });
+                    if (!reponse.ok) throw new Error("Erreur serveur");
+                } catch (erreur) {
+                    sw.checked = !sw.checked;
+                    alert("L'action a échoué, réessayez.");
+                }
+            });
+        });
+    </script>
 {% endblock %}

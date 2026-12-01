@@ -69,6 +69,7 @@ def logout():
 
 @app.route("/favoris/ajouter/<int:id_groupe>", methods=["POST"])
 def ajouter_favori(id_groupe):
+    
     if not current_user.is_authenticated:
         return jsonify({"ok": False}), 401
     ajouteGroupeFavori(current_user.identifiant, id_groupe)
@@ -83,7 +84,7 @@ def retirer_favori(id_groupe):
 
 @app.route("/groupes/")
 def groupes():
-    liste = []
+    liste = getAllGroupes()
     favoris = []
     if current_user.is_authenticated:
         favoris = getFavorisBd(current_user.identifiant)
