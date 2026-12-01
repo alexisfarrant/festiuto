@@ -18,12 +18,11 @@
             <div class="groupe-droite">
                 <p class="description">{{ groupe["description"] }}</p>
             </div>
-            <p>J'aime</p>
-            <label class="switch">
+            <label class="coeur">
                 <input type="checkbox" class="switch-favori"
                     data-id="{{ groupe['id'] }}"
                     {{ 'checked' if groupe['id'] in favoris else '' }}>
-                <span class="slider round"></span>
+                <span class="icone-coeur" aria-label="J'aime">♥</span>
             </label>
             
         </article>
