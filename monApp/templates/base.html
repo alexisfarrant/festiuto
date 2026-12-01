@@ -24,7 +24,7 @@
                                 <a class="nav-link {% block actifAccueil %}{% endblock %}" aria-current="page" href="{{ url_for("index") }}">Accueil</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link {% block actifProgammation %}{% endblock %}" href="#">Programmation</a>
+                                <a class="nav-link {% block actifProgammation %}{% endblock %}" href="{{ url_for("programmation") }}">Programmation</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link {% block actifBilleterie %}{% endblock %}" href="#">Billeterie</a>
