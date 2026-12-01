@@ -2,6 +2,8 @@
 
 {% block title %}Programmation{% endblock %}
 
+{% block actifAccueil %}active{% endblock %}
+
 {% block styles %}
 <link rel="stylesheet" href="{{ url_for('static', filename='styles/programmation/placementProgrammation.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='styles/programmation/styleProgrammation.css') }}">
@@ -14,7 +16,7 @@
 
 <section class="calendrier-3j-page">
     <div class="calendrier-3j-header">
-        <h1>Calendrier</h1>
+        <h1>Programmation</h1>
 
         {% if jours %}
             <div class="calendrier-3j-nav">
@@ -30,7 +32,7 @@
 
     {% if jours %}
         <div class="grille-3j-wrapper" style="--nb-heures: {{ nb_heures }}; --hauteur-heure: {{ hauteur_heure }}px;">
-            <!-- En-tête des 3 jours -->
+            <!-- En-tête : coin bouché + 3 jours -->
             <div class="grille-3j-entete">
                 <div class="coin-heures"></div>
                 {% for jour in jours %}
@@ -58,7 +60,7 @@
                                 <div class="ligne-fond" style="top: {{ (h - heure_debut_grille) * hauteur_heure }}px; height: {{ hauteur_heure }}px;"></div>
                             {% endfor %}
 
-                            <!-- Rectangles d'activités / événements du jour -->
+                            <!-- Cartes d'événements positionnées sur la grille horaire -->
                             {% for ev in evenements if ev.idJournee == jour.idJournee %}
                                 {% set h_parts = ev.heure_debut.split(':') %}
                                 {% set h_start = (h_parts[0]|int) + (h_parts[1]|int / 60.0) %}
@@ -67,11 +69,11 @@
                                 {% set h_dur = (d_parts[0]|int) + (d_parts[1]|int / 60.0) %}
 
                                 {% set top_px = ((h_start - heure_debut_grille) * hauteur_heure)|round(1) %}
-                                {% set height_px = ([h_dur * hauteur_heure, 28]|max)|round(1) %}
+                                {% set height_px = ([h_dur * hauteur_heure, 30]|max)|round(1) %}
 
-                                <div class="bloc-activite {{ 'bloc-alt' if loop.index is even else '' }}"
-                                    style="top: {{ top_px }}px; height: {{ height_px }}px;"
-                                    title="{{ ev.nomE }} ({{ ev.heure_debut }} - {{ ev.heure_fin }})">
+                                <div class="bloc-activite {{ 'bloc-concert' if ev.type_event == 'concert' else 'bloc-activite-orange' }}"
+                                     style="top: {{ top_px }}px; height: {{ height_px }}px;"
+                                     title="{{ ev.nomE }} ({{ ev.heure_debut }} - {{ ev.heure_fin }})">
                                     <span class="bloc-activite-titre">{{ ev.nomE }}</span>
                                 </div>
                             {% endfor %}

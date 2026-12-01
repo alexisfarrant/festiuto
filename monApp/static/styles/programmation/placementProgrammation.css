@@ -40,6 +40,7 @@
     flex: 1;
     padding: 8px 10px;
     text-align: center;
+    box-sizing: border-box;
 }
 
 .grille-3j-corps {
@@ -70,6 +71,8 @@
 .col-jour {
     position: relative;
     height: 100%;
+    padding: 0 6px;
+    box-sizing: border-box;
 }
 
 .ligne-fond {
@@ -84,7 +87,8 @@
     position: absolute;
     left: 6px;
     right: 6px;
-    padding: 4px 8px;
+    min-height: 24px;
+    padding: 2px 8px;
     box-sizing: border-box;
     display: flex;
     align-items: center;

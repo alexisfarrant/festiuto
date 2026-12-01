@@ -12,7 +12,7 @@
 .btn-nav-jours {
     padding: 6px 12px;
     border: 1px solid #999;
-    border-radius: 6px;
+    border-radius: 8px;
     background-color: #efefef;
     color: #333;
     text-decoration: none;
@@ -23,6 +23,14 @@
     background-color: #e2e2e2;
 }
 
+.coin-heures {
+    background-color: #efefef;
+    border-top: 1px solid #999;
+    border-left: 1px solid #999;
+    border-right: 1px solid #999;
+    border-bottom: 1px solid #999;
+}
+
 .col-jour-titre {
     background-color: #efefef;
     border-top: 1px solid #999;
@@ -31,10 +39,6 @@
     font-size: 0.85rem;
     font-weight: 600;
     color: #444;
-}
-
-.col-jour-titre:first-of-type {
-    border-left: 1px solid #999;
 }
 
 .grille-3j-corps {
@@ -53,14 +57,6 @@
     user-select: none;
 }
 
-.coin-heures {
-    background-color: #efefef;
-    border-top: 1px solid #999;
-    border-left: 1px solid #999;
-    border-right: 1px solid #999;
-    border-bottom: 1px solid #999;
-}
-
 .col-jour {
     border-right: 1px solid #999;
 }
@@ -74,14 +70,17 @@
 }
 
 .bloc-activite {
-    background-color: #a0b5f3;
-    border-radius: 8px;
+    border-radius: 10px;
     color: #fff;
-    font-size: 0.82rem;
+    font-size: 0.75rem;
     font-weight: 600;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
 }
 
-.bloc-activite.bloc-alt {
-    background-color: #f8be88;
+.bloc-activite.bloc-concert {
+    background-color: #4169e1;
+}
+
+.bloc-activite.bloc-activite-orange {
+    background-color: #f39237;
 }
