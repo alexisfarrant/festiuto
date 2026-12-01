@@ -98,7 +98,7 @@ CREATE TABLE GROUPE(
     idGroupe INT AUTO_INCREMENT,
     descriptionGroupe VARCHAR(200),
     nomGroupe VARCHAR(40),
-    urlPhoto VARCHAR(60),
+    urlPhoto VARCHAR(200),
     PRIMARY KEY (idGroupe)
 );
 
