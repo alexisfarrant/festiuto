@@ -57,3 +57,12 @@ class SupprimerForm(FlaskForm):
     TypeObjet = HiddenField(validators=[DataRequired()])
     IdObjet = HiddenField(validators=[DataRequired()])
     Submit = SubmitField('Supprimer')
+
+class RoleForm(FlaskForm):
+    Identifiant = HiddenField(validators=[DataRequired()])
+    Type = SelectField(choices=[("client", "Client"), ("admin", "Admin")])
+    Submit = SubmitField("Modifier")
+
+class SupprUtilisateurForm(FlaskForm):
+    Identifiant = HiddenField(validators=[DataRequired()])
+    Submit = SubmitField("Supprimer")

@@ -1,6 +1,6 @@
 from .app import app, db
 from .models import Connexion
-from .forms import LoginForm, RegisterForm, VilleForm, FestivalForm, JourneeForm, LieuForm, SupprimerForm
+from .forms import LoginForm, RegisterForm, VilleForm, FestivalForm, JourneeForm, LieuForm, SupprimerForm, RoleForm, SupprUtilisateurForm
 from flask import render_template, redirect, url_for, request, abort, flash
 from flask_login import login_user, logout_user, login_required, current_user
 from werkzeug.security import generate_password_hash
@@ -190,9 +190,6 @@ def programmation():
     )
 
 
-
-if __name__== "__main__" :
-    app.run()
 @app.route("/admin-festival", methods=["GET", "POST"])
 @login_required
 def admin_festival():
@@ -252,10 +249,10 @@ def admin_festival():
                 {"nom": form_ville.NomVille.data.strip(), "departement": form_ville.CodePostal.data}
             )
             db.session.commit()
-            flash("Ville ajoutée avec succès.", "success")
+            flash("Ville ajoutée avec succès", "success")
         except IntegrityError:
             db.session.rollback()
-            flash("La ville existe déjà.", "warning")
+            flash("La ville existe déjà", "warning")
 
         return redirect(url_for("admin_festival"))
 
@@ -266,16 +263,16 @@ def admin_festival():
                 {"date_f": form_fest.DateFest.data, "duree": form_fest.Duree.data,"id_v": form_fest.IdVille.data}
             )
             db.session.commit()
-            flash("Édition du festival créée.", "success")
+            flash("Édition du festival créée", "success")
         except IntegrityError:
             db.session.rollback()
-            flash("L'édition existe déjà.", "warning")
+            flash("L'édition existe déjà", "warning")
         
         return redirect(url_for("admin_festival"))
 
     if form_journee.Submit.data and form_journee.validate_on_submit():
         if form_journee.Debut.data >= form_journee.Fin.data:
-            flash("La date de fin doit être après la date de début.", "danger")
+            flash("La date de fin doit être après la date de début", "danger")
         else:
             existe = db.session.execute(
                 text("""
@@ -290,7 +287,7 @@ def admin_festival():
             ).first()
 
             if existe:
-                flash("Une journée existe déjà ou chevauche ce créneau pour cette édition.", "warning")
+                flash("Une journée existe déjà ou chevauche ce créneau pour cette édition", "warning")
             else:
                 res = db.session.execute(
                     text("INSERT INTO JOURNEE (debut, fin) VALUES (:debut, :fin)"),
@@ -315,10 +312,10 @@ def admin_festival():
                 }
             )
             db.session.commit()
-            flash("Lieu ajouté avec succès.", "success")
+            flash("Lieu ajouté avec succès", "success")
         except IntegrityError:
             db.session.rollback()
-            flash("Le lieu existe déjà.", "warning")
+            flash("Le lieu existe déjà", "warning")
         return redirect(url_for("admin_festival"))
 
     if form_suppr.Submit.data and form_suppr.validate_on_submit():
@@ -329,12 +326,12 @@ def admin_festival():
             if type_obj == "ville":
                 db.session.execute(text("DELETE FROM VILLE WHERE idVille = :id"), {"id": id_obj})
                 db.session.commit()
-                flash("Ville supprimée.", "success")
+                flash("Ville supprimée", "success")
 
             elif type_obj == "lieu":
                 db.session.execute(text("DELETE FROM LIEUX WHERE idLieu = :id"), {"id": id_obj})
                 db.session.commit()
-                flash("Lieu supprimé.", "success")
+                flash("Lieu supprimé", "success")
 
             elif type_obj == "journee":
                 db.session.execute(text("DELETE FROM ESTPROGRAMMEE WHERE idJournee = :id"), {"id": id_obj})
@@ -345,7 +342,7 @@ def admin_festival():
             elif type_obj == "festival":
                 supprimer_festival(id_obj)
                 db.session.commit()
-                flash("L'édition du festival à été supprimée.", "success")
+                flash("L'édition du festival à été supprimée", "success")
 
         except IntegrityError:
             db.session.rollback()
@@ -354,3 +351,57 @@ def admin_festival():
         return redirect(url_for("admin_festival"))
 
     return render_template("adminFestival.html",form_ville=form_ville,form_fest=form_fest,form_journee=form_journee,form_lieu=form_lieu, form_suppr=form_suppr, villes=villes, festivals=festivals, journees=journees, lieux=lieux)
+
+@app.route("/admin-utilisateur", methods=["GET", "POST"])
+@login_required
+def admin_utilisateur():
+    if current_user.typeUtilisateur != "admin":
+        abort(403)
+
+    form_role = RoleForm(prefix="role")
+    form_suppr = SupprUtilisateurForm(prefix="suppr")
+
+    if form_role.Submit.data and form_role.validate_on_submit():
+        identifiant = form_role.Identifiant.data
+        
+        if (identifiant == current_user.identifiant):
+            flash("Vous ne pouvez pas modifier votre rôle", "danger")
+            return redirect(url_for("admin_utilisateur"))
+        
+        
+        db.session.execute(text("UPDATE CONNEXION SET typeUtilisateur = :t WHERE identifiant = :i"), {"t": form_role.Type.data, "i": identifiant})
+        db.session.commit()
+        flash("Rôle modifié", "success")
+        return redirect(url_for("admin_utilisateur"))
+
+    if form_suppr.Submit.data and form_suppr.validate_on_submit():
+        identifiant = form_suppr.Identifiant.data
+
+        if (identifiant == current_user.identifiant):
+            flash("Vous ne pouvez pas vous supprimer vous même", "danger")
+            return redirect(url_for("admin_utilisateur"))
+
+        try:
+            id_personne = db.session.execute(text("SELECT identifiantPersonne FROM COMPTEAPPARTIENT WHERE identifiantConnexion = :i"),{"i": identifiant}).scalar()
+
+            db.session.execute(text("DELETE FROM CONNEXION WHERE identifiant = :i"), {"i": identifiant})
+
+            if id_personne:
+                db.session.execute(text("DELETE FROM PERSONNE WHERE idPersonne = :p"), {"p": id_personne})
+
+
+            db.session.commit()
+            flash("Utilisateur supprimé", "success")
+        except IntegrityError:
+            db.session.rollback()
+            flash("Impossible de supprimer", "danger")
+        return redirect(url_for("admin_utilisateur"))
+
+    utilisateurs = db.session.execute(text("""
+        SELECT identifiant, typeUtilisateur, prenomPersonne, nomPersonne
+        FROM CONNEXION c
+        JOIN COMPTEAPPARTIENT ca ON ca.identifiantConnexion = c.identifiant
+        JOIN PERSONNE p ON p.idPersonne = ca.identifiantPersonne
+    """)).mappings().all()
+
+    return render_template("adminUtilisateur.html",utilisateurs=utilisateurs,form_role=form_role,form_suppr=form_suppr)

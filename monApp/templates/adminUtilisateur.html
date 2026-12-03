@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Page d'Administration{% endblock %}
+
+{% block actifAdmin %}active{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/adminUtilisateur/placementAdminUtilisateur.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/adminUtilisateur/styleAdminUtilisateur.css') }}">
+{% endblock %}
+
+
+{% block content %}
+    <div class="conteneur_admin_utilisateur">
+        <h1>Gestion des utilisateurs</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endwith %}
+        <table class="tableau_utilisateur">
+            <thead>
+                <tr><th>Identifiant</th><th>Nom</th><th>Rôle</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+            {% for u in utilisateurs %}
+                <tr>
+                <td>{{ u.identifiant }}</td>
+                <td>{{ u.prenomPersonne or "" }} {{ u.nomPersonne or "" }}</td>
+                <td>
+                    <form method="post" style="display:inline">
+                    {{ form_role.csrf_token }}
+                    <input type="hidden" name="role-Identifiant" value="{{ u.identifiant }}">
+                    <select name="role-Type">
+                        <option value="client" {% if u.typeUtilisateur == "client" %}selected{% endif %}>Client</option>
+                        <option value="admin" {% if u.typeUtilisateur == "admin" %}selected{% endif %}>Admin</option>
+                    </select>
+                    <input type="hidden" name="role-Submit" value="1">
+                    <button class="btn_valider" type="submit">Modifier</button>
+                    </form>
+                </td>
+                <td>
+                    <form method="post" style="display:inline"
+                        onsubmit="return confirm('Supprimer {{ u.identifiant }} ?');">
+                    {{ form_suppr.csrf_token }}
+                    <input type="hidden" name="suppr-Identifiant" value="{{ u.identifiant }}">
+                    <input type="hidden" name="suppr-Submit" value="1">
+                    <button id="suppr-Submit" type="submit">Supprimer</button>
+                    </form>
+                </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+            
+    </div>
+{% endblock %}
