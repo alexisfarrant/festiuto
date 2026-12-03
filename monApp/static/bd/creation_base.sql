@@ -293,6 +293,14 @@ CREATE TABLE COMPTEAPPARTIENT(
     FOREIGN KEY(identifiantPersonne) references PERSONNE(idPersonne) ON DELETE CASCADE
 );
 
+ALTER TABLE TYPEBILLET ADD COLUMN defautPrix DECIMAL(6,2) NOT NULL DEFAULT 0;
+
+UPDATE TYPEBILLET SET defautPrix = 40.00 WHERE nomType = 'journee';
+UPDATE TYPEBILLET SET defautPrix = 10.00 WHERE nomType = 'evenement';
+UPDATE TYPEBILLET SET defautPrix = 90.00 WHERE nomType = 'festival';
+
+SELECT * FROM TYPEBILLET;
+
 DELIMITER |
 
 -- triggers pour verifier si un billet a deja un acces sinon on refuse
