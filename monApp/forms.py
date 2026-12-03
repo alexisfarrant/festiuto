@@ -66,3 +66,6 @@ class RoleForm(FlaskForm):
 class SupprUtilisateurForm(FlaskForm):
     Identifiant = HiddenField(validators=[DataRequired()])
     Submit = SubmitField("Supprimer")
+
+class ReservationForm(FlaskForm):
+    pass
