@@ -16,12 +16,11 @@ def _aimeGenreBas(arbreGenre: Genre, coef):
 def _aimerGenreHaut(arbreGlobal: Genre, arbreGenre: Genre, genreAEviter: Genre, coef):
     if arbreGenre.get_id() != 0:
         arbreGenre.add_score(coef)
-    if len(arbreGenre.get_sous_genres())>0:
-        for genre in arbreGenre.get_sous_genres():
-            if genre.get_id() != genreAEviter.get_id():
-                genre.add_score(coef/2)
-                _aimeGenreBas(genre, coef/4)
-    if arbreGenre.get_id() != 0:
+        if len(arbreGenre.get_sous_genres())>0:
+            for genre in arbreGenre.get_sous_genres():
+                if genre.get_id() != genreAEviter.get_id():
+                    genre.add_score(coef/2)
+                    _aimeGenreBas(genre, coef/4)
         parent = arbreGenre.get_id_parent()
         parent = arbreGlobal.get_genre(parent)
         _aimerGenreHaut(arbreGlobal, parent, arbreGenre, coef/2)
