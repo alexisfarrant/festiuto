@@ -25,3 +25,47 @@ VALUES
     (2, 14),
     (3, 15),
     (3, 16);
+
+
+INSERT INTO EVENEMENT (idEvent, idLieu, nomE, heureE, duree, estGratuit, nbPersonneMax)
+VALUES
+    (17, 1, 'Concert pop du soir', '16:00:00', '01:30:00', false, 600),
+    (18, 1, 'Live rock & métal', '21:30:00', '02:00:00', false, 900),
+    (19, 1, 'Session jazz acoustique', '12:00:00', '01:00:00', true, 150),
+    (20, 1, 'Atelier beatmaking', '11:30:00', '01:30:00', true, 40),
+    (21, 1, 'Rencontre & dédicace artistes', '15:00:00', '01:00:00', true, 80),
+    (22, 1, 'Initiation danse k-pop', '16:30:00', '01:00:00', false, 60);
+
+INSERT INTO CONCERT (idEvent, tpsInstalle, tpsDemontage)
+VALUES
+    (17, '01:00:00', '00:30:00'),
+    (18, '01:30:00', '00:45:00'),
+    (19, '00:45:00', '00:20:00');
+
+INSERT INTO ACTIVITE (idEvent)
+VALUES
+    (20),
+    (21),
+    (22);
+
+INSERT INTO SEDEROULE (idJournee, idEvent)
+VALUES
+    (1, 17),
+    (1, 20),
+    (2, 18),
+    (2, 21),
+    (3, 19),
+    (3, 22);
+
+INSERT INTO PARTICIPE (idGroupe, idEvent)
+VALUES
+    (1, 17),
+    (1, 21);
+
+INSERT INTO APPARTIENT (idConcert, idGenre)
+VALUES
+    (17, 1),
+    (17, 7),
+    (18, 3),
+    (18, 6),
+    (19, 9);

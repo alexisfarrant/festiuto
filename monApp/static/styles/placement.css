@@ -35,6 +35,19 @@
     align-items: center;
 }
 
+.grille_evenements{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 1.5rem;
+    max-width: 75rem;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.carte_evenement{
+    width: auto;
+}
+
 @media (max-width: 1000px) {
     .info_connexion{
         position: relative;

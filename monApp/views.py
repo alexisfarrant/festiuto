@@ -107,6 +107,27 @@ def logout():
     logout_user()
     return redirect(url_for("index"))
 
+@app.route("/billetterie/")
+def billetterie():
+    q = request.args.get("q", "").strip()
+    resultat = db.session.execute(text("""
+        SELECT e.idEvent, e.nomE, e.estGratuit, j.debut, EXISTS (SELECT 1 FROM CONCERT c WHERE c.idEvent = e.idEvent) AS estConcert,
+            (SELECT GROUP_CONCAT(nomGroupe SEPARATOR ', ')
+                FROM GROUPE
+                WHERE idGroupe IN (SELECT idGroupe FROM PARTICIPE WHERE idEvent = e.idEvent)) AS groupes
+        FROM EVENEMENT e
+        JOIN SEDEROULE s ON s.idEvent = e.idEvent
+        JOIN JOURNEE j ON j.idJournee = s.idJournee
+        WHERE e.nomE LIKE :q
+        ORDER BY j.debut, e.heureE
+    """), {"q": f"%{q}%"})
+    evenements = []
+    for (idEvent, nomE, estGratuit, debut, estConcert ,groupes) in resultat:
+        evenements.append({"idEvent": idEvent, "nomE": nomE,
+                        "estGratuit": estGratuit, "debut": debut, "estConcert":estConcert,
+                        "groupes": groupes})
+    print(len(evenements))
+    return render_template("billetterie.html", title="Billetterie - Fest'IUT'O", q=q, evenements=evenements)
 
 
 @app.route('/programmation/')

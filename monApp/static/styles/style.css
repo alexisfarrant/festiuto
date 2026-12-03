@@ -1,3 +1,151 @@
+    .title_hero, .text_hero{
+        color: white;
+    }
+
+    .btn_reserver_billets{
+        text-decoration: none;
+        color: white;
+        background-color: #5170ff;
+        border-radius: 3rem;
+        font-size: larger;
+        font-weight: bold;
+    }
+
+    .navbar{
+        background-color: #5170ff;
+    }
+
+    .title_hero{
+        font-size: 5rem;
+    }
+
+    .text_hero{
+        font-size: 2.5rem;
+    }
+
+    .navbar-brand{
+        color: white;
+        font-size: 3rem;
+        font-weight: 900;
+        line-height: 0.9;
+    }
+
+    .nav-link{
+        color: white;
+        font-size: 1.7rem;
+        font-weight: 400;
+    }
+
+    .drawer-body{
+        display: flex;
+        width: 80%;
+    }
+
+    .navbar-nav{
+        justify-content: space-between;
+    }
+
+.barre_recherche{
+    display: flex;
+    width: 50%;
+    margin: 2rem auto;
+}
+
+.input_recherche{
+    flex: 1;
+    padding: 0.5rem 1rem;
+    border: 1px solid black;
+    border-radius: 3rem;
+    font-size: larger;
+}
+
+.btn_recherche{
+    margin-left: 0.5rem;
+    padding: 0.5rem 1.5rem;
+    border: none;
+    border-radius: 3rem;
+    color: white;
+    background-color: #5170ff;
+    font-size: larger;
+    font-weight: bold;
+}
+
+.badge_concert{
+    background-color: #5170ff;
+    color: white;
+}
+.badge_activite{
+    background-color: #ff9f40;
+    color: white;
+}
+.badge_evenement{
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border-radius: 3rem;
+    font-weight: bold;
+}
+
+.carte_evenement{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 16rem;
+    padding: 1.5rem 1rem;
+    border: 1px solid lightgray;
+    border-radius: 1.5rem;
+    text-decoration: none;
+    color: black;
+    background-color: white;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.carte_evenement:hover{
+    transform: translateY(-0.3rem);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.badge_evenement{
+    display: inline-block;
+    padding: 0.2rem 1rem;
+    border-radius: 3rem;
+    color: white;
+    font-weight: bold;
+}
+
+.badge_concert{
+    background-color: #5170ff;
+}
+
+.badge_activite{
+    background-color: #ff9f40;
+}
+
+.nom_evenement{
+    margin: 1rem 0 0.5rem;
+    font-size: 1.4rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+.date_evenement{
+    margin: 0;
+    font-weight: bold;
+    color: #5170ff;
+}
+
+.groupes_evenement{
+    margin: 0.5rem 0;
+    color: gray;
+    text-align: center;
+}
+
+.prix_evenement{
+    margin: 0;
+    font-weight: bold;
+}
+
+/* fin page billeterie */
+
 #navbar{
     background-color: #5170ff;
 }
