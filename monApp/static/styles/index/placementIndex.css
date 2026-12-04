@@ -1,0 +1,61 @@
+.hero {
+    min-height: 45vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.btn_reserver_billets, .btn_programmation, .btn_groupes{
+    padding: 1rem;
+}
+
+main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1{
+    margin: 3rem 0 0 0;
+    text-align: center;
+}
+
+.carte_edition{
+    padding: 1rem;
+    margin: 3rem 1rem 3rem 1rem;
+    display: flex;
+    flex-basis: 45%;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+.prochaine_edition{
+    display: flex;
+    flex-direction: row;
+}
+
+.carte_edition img {
+    width: 20rem;
+    height: 8rem;
+    overflow: hidden;
+}
+
+.nb_groupes{
+    position: absolute;
+    text-align: center;
+}
+
+.section_billets{
+    display: flex;
+    flex-direction: row;
+    width: 60%;
+}
+
+@media (max-width: 1000px) {
+    .section_billets{
+        width: 90%;
+        flex-direction: column;
+    }
+}

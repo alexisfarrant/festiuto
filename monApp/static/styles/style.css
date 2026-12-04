@@ -1,0 +1,243 @@
+#navbar{
+    background-color: #5170ff;
+}
+
+.navbar-brand{
+    color: white;
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 0.9;
+    --bs-navbar-active-color: white;
+    --bs-navbar-hover-color: white;
+}
+
+.navbar-brand:hover{
+    color: white;
+}
+
+.nav-link{
+    color: white;
+    font-size: 1.7rem;
+    font-weight: 400;
+    padding: 0;
+    padding-bottom: 6px;
+}
+
+.nav-link:hover{
+    color: #dad2d2;
+    transform: scale(1.05);
+    transition: color 0.3s ease 0s, transform 0.3s ease 0s;
+}
+
+.navbar-nav .active{
+    border-bottom: 0.3rem white solid;
+    border-radius: 0;
+}
+
+.navbar-nav{
+    --bs-navbar-active-color: white;
+    --bs-navbar-hover-color: white;
+}
+
+.nom_connexion{
+    font-size: 1.7rem;
+    font-weight: 400;
+}
+
+footer{
+    background-color: #5170ff;
+}
+
+.lien_footer{
+    color: white;
+}
+
+.lien_footer:hover{
+    color: #dad2d2;
+    transition: color 0.3s ease 0s;
+}
+
+/* fin page billeterie */
+
+
+
+/* reservations */
+
+/* page reservation */
+.page_reservation{
+    max-width: 60rem;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.lien_retour{
+    text-decoration: none;
+    color: #5170ff;
+    font-weight: bold;
+}
+
+.entete_reservation{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 1.5rem 0 2rem;
+    text-align: center;
+}
+
+.titre_reservation{
+    margin: 1rem 0 0.5rem;
+    font-weight: bold;
+}
+
+.infos_reservation{
+    margin: 0.2rem 0;
+    color: gray;
+}
+
+.message_connexion{
+    text-align: center;
+    font-weight: bold;
+}
+
+.options_reservation{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.5rem;
+}
+
+.option_reservation{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem 1rem;
+    border: 1px solid lightgray;
+    border-radius: 1.5rem;
+    text-align: center;
+}
+
+.option_reservation h2{
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.prix_option{
+    font-size: 2rem;
+    font-weight: bold;
+    color: #5170ff;
+    margin: 0.5rem 0;
+}
+
+.btn_reserver{
+    margin-top: auto;
+    padding: 0.5rem 1.5rem;
+    border: none;
+    border-radius: 3rem;
+    color: white;
+    background-color: #5170ff;
+    font-weight: bold;
+}
+
+.btn_reserver:disabled{
+    background-color: lightgray;
+}
+
+.deja_fait{
+    margin-top: auto;
+    font-weight: bold;
+    color: gray;
+}
+
+
+/* page billetterie */
+
+.barre_recherche{
+    display: flex;
+    width: 50%;
+    margin: 2rem auto;
+}
+
+.input_recherche{
+    flex: 1;
+    padding: 0.5rem 1rem;
+    border: 1px solid black;
+    border-radius: 3rem;
+    font-size: larger;
+}
+
+.btn_recherche{
+    margin-left: 0.5rem;
+    padding: 0.5rem 1.5rem;
+    border: none;
+    border-radius: 3rem;
+    color: white;
+    background-color: #5170ff;
+    font-size: larger;
+    font-weight: bold;
+}
+
+.grille_evenements{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.carte_evenement{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 16rem;
+    padding: 1.5rem 1rem;
+    border: 1px solid lightgray;
+    border-radius: 1.5rem;
+    text-decoration: none;
+    color: black;
+    background-color: white;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.carte_evenement:hover{
+    transform: translateY(-0.3rem);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.badge_evenement{
+    display: inline-block;
+    padding: 0.2rem 1rem;
+    border-radius: 3rem;
+    color: white;
+    font-weight: bold;
+}
+
+.badge_concert{ background-color: #5170ff; }
+.badge_activite{ background-color: #ff9f40; }
+
+.nom_evenement{
+    margin: 1rem 0 0.5rem;
+    font-size: 1.4rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+.date_evenement{
+    margin: 0;
+    font-weight: bold;
+    color: #5170ff;
+}
+
+.groupes_evenement{
+    margin: 0.5rem 0;
+    color: gray;
+    text-align: center;
+}
+
+.prix_evenement{
+    margin: 0;
+    font-weight: bold;
+}
+
+.aucun_resultat{
+    text-align: center;
+    color: gray;
+}

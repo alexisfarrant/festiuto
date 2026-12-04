@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}{{ evenement.nomE }} - Réservation - Fest'IUT'O{% endblock %}
+{% block actifBilleterie %}active{% endblock %}
+{% block content %}
+<section class="page_reservation">
+
+    <a class="lien_retour" href="{{ url_for('billetterie') }}">← Retour à la billetterie</a>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for categorie, message in messages %}
+        <div class="alert alert-{{ categorie }}" role="alert">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="entete_reservation">
+        {% if evenement.estConcert %}
+            <span class="badge_evenement badge_concert">Concert</span>
+        {% else %}
+            <span class="badge_evenement badge_activite">Activité</span>
+        {% endif %}
+        <h1 class="titre_reservation">{{ evenement.nomE }}</h1>
+        <p class="infos_reservation">{{ evenement.adresse }} · {{ evenement.heure }} - {{ evenement.heureFin }}</p>
+        {% if groupes %}<p class="groupes_evenement">{{ groupes }}</p>{% endif %}
+        <p class="infos_reservation">
+            {% for j in journees %}{{ j.debut.strftime('%d/%m/%Y') }}{% if not loop.last %}, {% endif %}{% endfor %}
+        </p>
+    </div>
+
+    {% if not current_user.is_authenticated %}
+    <p class="message_connexion">
+        <a href="{{ url_for('login', next=request.path) }}">Connectez-vous</a> pour réserver.
+    </p>
+    {% elif id_client is none %}
+    <p class="message_connexion">Seuls les comptes clients peuvent réserver.</p>
+    {% endif %}
+
+    <form method="post" class="options_reservation">
+        {{ form.hidden_tag() }}
+
+        {% if evenement.estGratuit and not preinscription_requise %}
+        <div class="option_reservation">
+            <h2>Entrée libre</h2>
+            <p>Cet événement est gratuit et ouvert à tous, sans inscription.</p>
+        </div>
+        {% endif %}
+
+        {% if preinscription_requise %}
+        <div class="option_reservation">
+            <h2>Pré-inscription gratuite</h2>
+            <p>Places restantes : {{ places_restantes }} / {{ evenement.nbPersonneMax }}</p>
+            {% if deja_preinscrit %}
+                <p class="deja_fait">Vous êtes déjà pré-inscrit.</p>
+            {% elif places_restantes <= 0 %}
+                <p class="deja_fait">Événement complet.</p>
+            {% else %}
+                <button class="btn_reserver" type="submit" name="choix" value="preinscription"
+                        {% if id_client is none %}disabled{% endif %}>Se pré-inscrire</button>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% if not evenement.estGratuit %}
+        <div class="option_reservation">
+            <h2>Cet événement seul</h2>
+            <p class="prix_option">{{ prix['evenement'] }} €</p>
+            <p>Places restantes : {{ places_restantes }} / {{ evenement.nbPersonneMax }}</p>
+            {% if places_restantes <= 0 %}
+                <p class="deja_fait">Complet.</p>
+            {% else %}
+                <button class="btn_reserver" type="submit" name="choix" value="evenement"
+                        {% if id_client is none %}disabled{% endif %}>Réserver</button>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% for j in journees %}
+        <div class="option_reservation">
+            <h2>La journée du {{ j.debut.strftime('%d/%m/%Y') }}</h2>
+            <p class="prix_option">{{ prix['journee'] }} €</p>
+            <p>Accès à tous les événements de la journée.</p>
+            <button class="btn_reserver" type="submit" name="choix" value="journee-{{ j.idJournee }}"
+                    {% if id_client is none %}disabled{% endif %}>Réserver</button>
+        </div>
+        {% endfor %}
+
+        <div class="option_reservation">
+            <h2>Tout le festival</h2>
+            <p class="prix_option">{{ prix['festival'] }} €</p>
+            <p>Accès à toutes les journées et à tous les événements.</p>
+            <button class="btn_reserver" type="submit" name="choix" value="festival"
+                    {% if id_client is none %}disabled{% endif %}>Réserver</button>
+        </div>
+    </form>
+
+</section>
+{% endblock %}

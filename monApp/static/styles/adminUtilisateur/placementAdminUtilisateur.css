@@ -1,0 +1,16 @@
+main{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.tableau_utilisateur {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.tableau_utilisateur th,
+.tableau_utilisateur td {
+    padding: 8px 12px;
+    text-align: left;
+}

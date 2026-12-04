@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Page d'accueil{% endblock %}
+
+{% block actifAccueil %}active{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/index/placementIndex.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/index/styleIndex.css') }}">
+{% endblock %}
+
+{% block hero %}
+<section class="hero d-flex align-items-center justify-content-center text-center text-white" style="background-image: url('{{ url_for('static', filename='img/hero.png') }}');">
+    <div class="container">
+        <h1 class="title_hero">Fest'IUT'O</h1>
+        <p class="text_hero">Vivez l’expérience ultime du festival</p>
+        <a href="{{ url_for("billetterie") }}" class="btn_reserver_billets">Réservez vos billets</a>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+    <h1>Prochaine édition de Fest'IUT'O</h1>
+    {% if edition %}
+        <div class="prochaine_edition">
+            <div class="carte_edition">
+                <p class="lieu"><i class="bi bi-geo-alt-fill"></i><strong> Lieu :</strong> {{ edition.nomVille }} ({{ edition.codePostal }})</p>
+            </div>
+            <div class="carte_edition">
+                {% if edition.duree > 1 %}
+                    <p class="date"><i class="bi bi-calendar-event"></i><strong> Dates :</strong> Du {{ edition.dateFest.strftime('%d/%m/%Y') }} au {{ edition.dateFin.strftime('%d/%m/%Y') }}</p>
+                {% else %}
+                    <p class="date"><i class="bi bi-calendar-event"></i><strong> Date :</strong> Le {{ edition.dateFest.strftime('%d/%m/%Y') }}</p>
+                {% endif %}
+            </div>
+        </div>
+        <a href="{{ url_for("programmation") }}" class="btn_programmation">Voir la programmation</a>
+        <div class="carte_edition">
+            <img src="{{ url_for('static', filename='img/concert.jpg')}}">
+            <p class="nb_groupes">{{ nb_groupes }} Groupes annoncés</p>
+        </div>
+        <a href="{{ url_for("groupes") }}" class="btn_groupes">Voir les groupes présents</a>
+        <div class="section_billets">
+            {% for b in billets %}
+                <div class="carte_edition">
+                    <h3>{{ b.nomType }}</h3>
+                    {% if b.prixMin is not none %}
+                        <p class="prix_billet">À partir de <strong>{{ "%.2f"|format(b.prixMin) }} €</strong></p>
+                    {% else %}
+                        <p class="prix_billet">Tarif à venir</p>
+                    {% endif %}
+
+                    {% if b.nbDispo > 0 %}
+                        <p class="dispo_billet">{{ b.nbDispo }} billet{{ 's' if b.nbDispo > 1 else '' }} disponible{{ 's' if b.nbDispo > 1 else '' }}</p>
+                        <a href="{{ url_for("billetterie") }}" class="btn_reserver_billets">Réserver</a>
+                    {% else %}
+                        <p class="dispo_billet complet">Complet</p>
+                    {% endif %}
+                </div>
+            {% else %}
+                <p>La billetterie ouvrira prochainement.</p>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Aucune édition à venir pour le moment.</p>
+    {% endif %}
+{% endblock %}

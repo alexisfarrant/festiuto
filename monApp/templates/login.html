@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Connexion - Fest'IUT'O{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/login/placementLogin.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/login/styleLogin.css') }}">
+{% endblock %}
+
+
+{% block content %}
+<div class="conteneur_connexion">
+    <h1>Se connecter</h1>
+    {% if erreur %}
+        <p class="erreur">{{ erreur }}</p>
+    {% endif %}
+    <form method="POST" action="{{ url_for('login') }}" class="formulaire_connexion">
+        {{ form.hidden_tag() }}
+        <div>
+            {{ form.Login(size=25) }}
+        </div>
+        <div>
+            {{ form.Password(size=25) }}
+        </div>
+        <input type="submit" value="Se connecter" class="btn_connexion">
+    </form>
+    <p>Pas encore de compte ? <a href="{{ url_for('register') }}">S'inscrire</a></p>
+</div>
+{% endblock %}

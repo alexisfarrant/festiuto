@@ -1,0 +1,104 @@
+.calendrier-3j-page {
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+.calendrier-3j-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.calendrier-3j-nav {
+    display: flex;
+    gap: 10px;
+}
+
+.grille-3j-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.grille-3j-entete {
+    display: flex;
+    min-width: 680px;
+}
+
+.coin-heures {
+    width: 64px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.col-jour-titre {
+    flex: 1;
+    padding: 8px 10px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.grille-3j-corps {
+    display: flex;
+    min-width: 680px;
+    height: calc(var(--nb-heures) * var(--hauteur-heure));
+}
+
+.col-heures {
+    width: 64px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.cell-heure {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.cols-jours {
+    flex: 1;
+    display: grid;
+}
+
+.col-jour {
+    position: relative;
+    height: 100%;
+    padding: 0 6px;
+    box-sizing: border-box;
+}
+
+.ligne-fond {
+    position: absolute;
+    left: 0;
+    right: 0;
+    box-sizing: border-box;
+    pointer-events: none;
+}
+
+.bloc-activite {
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    min-height: 24px;
+    padding: 2px 8px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.bloc-activite-titre {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

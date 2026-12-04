@@ -1,0 +1,75 @@
+main, .formulaire_inscription, .conteneur_inscription{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.conteneur_inscription{
+    padding: 2rem;
+    margin: 4rem 0 4rem 0;
+}
+
+#Login, #Password, #ConfirmPassword, #Prenom, #Nom, #DateNaissance, #Adresse, #Tel{
+    margin: 0.5rem;
+}
+
+.btn_inscription{
+    margin: 1rem;
+    padding: 0.5rem;
+}
+
+.section_info_perso, .section_password{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    width: 50%;
+}
+
+.conteneur_field{
+    display: flex;
+    width: 45%;
+    flex-grow: 1;
+}
+
+#Prenom, #Nom, #Adresse, #Tel {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#Login, #DateNaissance{
+    width: 100%;
+}
+
+#conteneur_date_naissance, #conteneur_identifiant{
+    width: 50%;
+    display: flex;
+}
+
+h2{
+    margin-top: 1rem;
+}
+
+@media (max-width: 1000px) {
+    .conteneur_inscription{
+        margin: 1rem;
+    }
+
+    .section_info_perso, .section_password{
+        width: 100%;
+    }
+
+    #conteneur_date_naissance, #conteneur_identifiant{
+        width: 100%;
+    }
+
+    #Password, #ConfirmPassword{
+        width: 100%;
+        display: flex;
+    }
+    
+    .conteneur_password{
+        width: 100%;
+        display: flex;
+    }
+    
+}
