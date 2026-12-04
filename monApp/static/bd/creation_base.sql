@@ -74,8 +74,7 @@ CREATE TABLE PERSONNE(
     dDN DATE,
     adressePersonne VARCHAR(50),
     tel VARCHAR(13),
-    PRIMARY KEY (idPersonne),
-    CHECK (dDN < CURRENT_DATE())
+    PRIMARY KEY (idPersonne)
 );
 
 CREATE TABLE CLIENT(
@@ -293,7 +292,6 @@ CREATE TABLE COMPTEAPPARTIENT(
     FOREIGN KEY(identifiantPersonne) references PERSONNE(idPersonne) ON DELETE CASCADE
 );
 
-ALTER TABLE TYPEBILLET ADD COLUMN defautPrix DECIMAL(6,2) NOT NULL DEFAULT 0;
 
 UPDATE TYPEBILLET SET defautPrix = 40.00 WHERE nomType = 'journee';
 UPDATE TYPEBILLET SET defautPrix = 10.00 WHERE nomType = 'evenement';

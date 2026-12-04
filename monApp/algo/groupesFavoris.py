@@ -17,7 +17,6 @@ def ajouteGroupeFavori(idPersonne: int, idGroupe: int):
         {"idPersonne": ligne[0], "idGroupe": idGroupe}
     )
     db.session.commit()
-    connexion.close()
 
 
 def supprimeGroupeFavori(idPersonne: int, idGroupe:int):
@@ -35,7 +34,6 @@ def supprimeGroupeFavori(idPersonne: int, idGroupe:int):
         {"idPersonne":ligne[0],"idGroupe":idGroupe}
         )
     db.session.commit()
-    connexion.close()
     
 def getFavorisBd(idPersonne: int):
     """Récupère la liste des identifiants des groupes favoris d'une personne
