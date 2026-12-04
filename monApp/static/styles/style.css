@@ -204,3 +204,89 @@ footer{
     color: #dad2d2;
     transition: color 0.3s ease 0s;
 }
+
+/* reservations */
+
+/* page reservation */
+.page_reservation{
+    max-width: 60rem;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.lien_retour{
+    text-decoration: none;
+    color: #5170ff;
+    font-weight: bold;
+}
+
+.entete_reservation{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 1.5rem 0 2rem;
+    text-align: center;
+}
+
+.titre_reservation{
+    margin: 1rem 0 0.5rem;
+    font-weight: bold;
+}
+
+.infos_reservation{
+    margin: 0.2rem 0;
+    color: gray;
+}
+
+.message_connexion{
+    text-align: center;
+    font-weight: bold;
+}
+
+.options_reservation{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.5rem;
+}
+
+.option_reservation{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem 1rem;
+    border: 1px solid lightgray;
+    border-radius: 1.5rem;
+    text-align: center;
+}
+
+.option_reservation h2{
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.prix_option{
+    font-size: 2rem;
+    font-weight: bold;
+    color: #5170ff;
+    margin: 0.5rem 0;
+}
+
+.btn_reserver{
+    margin-top: auto;
+    padding: 0.5rem 1.5rem;
+    border: none;
+    border-radius: 3rem;
+    color: white;
+    background-color: #5170ff;
+    font-weight: bold;
+}
+
+.btn_reserver:disabled{
+    background-color: lightgray;
+}
+
+.deja_fait{
+    margin-top: auto;
+    font-weight: bold;
+    color: gray;
+}
