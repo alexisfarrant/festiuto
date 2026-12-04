@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+
+{% block title %}Page d'Administration{% endblock %}
+
+{% block actifAdmin %}active{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/adminFestival/placementAdminFestival.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/adminFestival/styleAdminFestival.css') }}">
+{% endblock %}
+
+
+{% block content %}
+    <div class="conteneur_admin_festival">
+        <h1>Gestion du festival</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="carte_admin">
+            <h2 class="titre_carte">Ajouter une ville</h2>
+            <form method="POST" action="{{ url_for('admin_festival') }}">
+                {{ form_ville.hidden_tag() }}
+                <div>
+                    {{ form_ville.NomVille.label(class="form-label") }}
+                    {{ form_ville.NomVille(class="form-control") }}
+                </div>
+                <div>
+                    {{ form_ville.CodePostal.label(class="form-label") }}
+                    {{ form_ville.CodePostal(class="form-control") }}
+                </div>
+                <input type="submit" name="ville-Submit" value="Ajouter la ville" class="btn_valider">
+            </form>
+        </div>
+            
+        <div class="carte_admin">
+            <h2 class="titre_carte">Créer une édition du festival</h2>
+            <form method="POST" action="{{ url_for('admin_festival') }}">
+                {{ form_fest.hidden_tag() }}
+                <div>
+                    {{ form_fest.DateFest.label(class="form-label") }}
+                    {{ form_fest.DateFest(class="form-control") }}
+                </div>
+                <div>
+                    {{ form_fest.Duree.label(class="form-label") }}
+                    {{ form_fest.Duree(class="form-control") }}
+                </div>
+                <div>
+                    {{ form_fest.IdVille.label(class="form-label") }}
+                    {{ form_fest.IdVille(class="form-select") }}
+                </div>
+                <input type="submit" name="fest-Submit" value="Créer le festival" class="btn_valider">
+            </form>
+        </div>
+            
+
+            
+        <div class="carte_admin">
+            <h2 class="titre_carte">Ajouter une journée au festival</h2>
+            <form method="POST" action="{{ url_for('admin_festival') }}">
+                {{ form_journee.hidden_tag() }}
+                <div>
+                    {{ form_journee.IdFest.label(class="form-label") }}
+                    {{ form_journee.IdFest(class="form-select") }}
+                </div>
+                <div>
+                    {{ form_journee.Debut.label(class="form-label") }}
+                    {{ form_journee.Debut(class="form-control") }}
+                </div>
+                <div>
+                    {{ form_journee.Fin.label(class="form-label") }}
+                    {{ form_journee.Fin(class="form-control") }}
+                </div>
+                <input type="submit" name="journee-Submit" value="Ajouter la journée" class="btn_valider">
+            </form>
+        </div>
+            
+
+            
+        <div class="carte_admin">
+            <h2 class="titre_carte">Ajouter un lieu</h2>
+            <form method="POST" action="{{ url_for('admin_festival') }}">
+                {{ form_lieu.hidden_tag() }}
+                <div>
+                    {{ form_lieu.IdVille.label(class="form-label") }}
+                    {{ form_lieu.IdVille(class="form-select") }}
+                </div>
+                <div>
+                    {{ form_lieu.Adresse.label(class="form-label") }}
+                    {{ form_lieu.Adresse(class="form-control") }}
+                </div>
+                <div>
+                    {{ form_lieu.Capacite.label(class="form-label") }}
+                    {{ form_lieu.Capacite(class="form-control") }}
+                </div>
+                <input type="submit" name="lieu-Submit" value="Ajouter le lieu" class="btn_valider">
+            </form>
+        </div>
+
+    </div>
+
+    <div class="conteneur_admin_festival">
+        <h1>Données enregistrées</h1>
+
+        <div class="carte_admin">
+            <h2 class="titre_carte">Villes</h2>
+            <ul>
+                {% for v in villes %}
+                <li>
+                    <span>{{ v.nomVille }} ({{ v.codePostal }})</span>
+                    <form method="POST" onsubmit="return confirm('Supprimer la ville ?');">
+                        {{ form_suppr.csrf_token }}
+                        {{ form_suppr.TypeObjet(value="ville") }}
+                        {{ form_suppr.IdObjet(value=v.idVille) }}
+                        {{ form_suppr.Submit() }}
+                    </form>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+                
+        <div class="carte_admin">
+            <h2 class="titre_carte">Lieux</h2>
+            <ul>
+                {% for l in lieux %}
+                <li>
+                    <span>{{ l.adresse }} - {{ l.nomVille }} ({{ l.capacite }} pers.)</span>
+                    <form method="POST" onsubmit="return confirm('Supprimer le lieu ?');">
+                        {{ form_suppr.csrf_token }}
+                        {{ form_suppr.TypeObjet(value="lieu") }}
+                        {{ form_suppr.IdObjet(value=l.idLieu) }}
+                        {{ form_suppr.Submit() }}
+                    </form>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+            
+        <div class="carte_admin">
+            <h2 class="titre_carte">Éditions du festival</h2>
+            <ul>
+                {% for f in festivals %}
+                <li>
+                    <span>{{ f.nomVille }} - {{ f.dateFest.strftime('%d/%m/%Y') }} ({{ f.duree }}j)</span>
+                    <form method="POST" onsubmit="return confirm('Supprimer le festival ?');">
+                        {{ form_suppr.csrf_token }}
+                        {{ form_suppr.TypeObjet(value="festival") }}
+                        {{ form_suppr.IdObjet(value=f.idFest) }}
+                        {{ form_suppr.Submit() }}
+                    </form>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        
+        <div class="carte_admin">
+            <h2 class="titre_carte">Journées</h2>
+            <ul>
+                {% for j in journees %}
+                <li>
+                    <span>
+                        <strong>{{ j.nomVille }}</strong> :
+                        {{ j.debut.strftime('%d/%m %H:%M') }} : {{ j.fin.strftime('%d/%m %H:%M') }}
+                    </span>
+                    <form method="POST" onsubmit="return confirm('Supprimer la journée ?');">
+                        {{ form_suppr.csrf_token }}
+                        {{ form_suppr.TypeObjet(value="journee") }}
+                        {{ form_suppr.IdObjet(value=j.idJournee) }}
+                        {{ form_suppr.Submit() }}
+                    </form>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+            
+    </div>
+{% endblock %}

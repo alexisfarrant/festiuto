@@ -30,10 +30,10 @@ VALUES (1, '1:12:00', '0:30:00');
 INSERT INTO ACTIVITE (idEvent)
 VALUES (2);
 
-INSERT INTO TYPEBILLET (idTypeBillet, nomType)
-VALUES (1, 'journee'),
-    (2, 'evenement'),
-    (3, 'festival');
+INSERT INTO TYPEBILLET (idTypeBillet, nomType, defautPrix)
+VALUES (1, 'journee', 40.00),
+    (2, 'evenement', 10.00),
+    (3, 'festival', 90.00);
 
 INSERT INTO PERSONNE (idPersonne, prenomPersonne, nomPersonne, dDN, adressePersonne, tel)
 VALUES (1, 'test', 'test', '2007-09-03', '3 rue de vendôme, 45000 Orléans', '+test'),
@@ -136,3 +136,10 @@ VALUES (6, 5),   -- heavy metal < hard rock < rock
 
 INSERT INTO AIME (idPersonne, idGenre, note)
 VALUES (1, 7, 9);
+
+INSERT INTO GROUPE (idGroupe, descriptionGroupe, nomGroupe, urlPhoto)
+VALUES (2, 'trio synth-pop aux sonorités des années 80', 'Neon Pulse', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrKr2oV0mATtNhdawpOG6t41NkvHJfVQH_TI5-KDnDuQ&s'),
+       (3, 'quatuor de hard rock et heavy metal', 'Iron Hawks', 'https://img.test/ironhawks.jpg'),
+       (4, 'groupe de k-pop à 4 membres, chorégraphies énergiques', 'Seoul Starlight', 'https://img.test/starlight.jpg'),
+       (5, 'quartet de jazz, bebop et cool jazz', 'Blue Corner Quartet', 'https://img.test/bluecorner.jpg'),
+       (6, 'groupe de classic rock inspiré des années 70', 'Les Vagabonds', 'https://img.test/vagabonds.jpg');

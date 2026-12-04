@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Billetterie - Fest'IUT'O{% endblock %}
+{% block actifBilleterie %}{% endblock %}
+{% block content %}
+<section class="billetterie">
+
+    <form class="barre_recherche" role="search" method="get" action="{{ url_for('billetterie') }}">
+        <input class="input_recherche" type="search" name="q" value="{{ q }}"
+               placeholder="Rechercher un événement.." aria-label="Rechercher">
+        <button class="btn_recherche" type="submit">Rechercher</button>
+    </form>
+
+    <div class="grille_evenements">
+        {% for e in evenements %}
+        <a class="carte_evenement" href="#">
+            {% if e.estConcert %}
+                <span class="badge_evenement badge_concert">Concert</span>
+            {% else %}
+                <span class="badge_evenement badge_activite">Activité</span>
+            {% endif %}
+            <h2 class="nom_evenement">{{ e.nomE }}</h2>
+            <p class="date_evenement">{{ e.debut.strftime('%d/%m/%Y') }}</p>
+            <p class="groupes_evenement">{{ e.groupes or "Programme à venir" }}</p>
+            <p class="prix_evenement">{% if e.estGratuit %}Gratuit{% else %}Payant{% endif %}</p>
+        </a>
+        {% endfor %}
+    </div>
+
+    {% if not evenements %}
+    <p class="aucun_resultat">Aucun événement ne correspond à « {{ q }} ».</p>
+    {% endif %}
+
+</section>
+{% endblock %}

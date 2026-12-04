@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Programmation{% endblock %}
+
+{% block actifProgammation %}active{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/programmation/placementProgrammation.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/programmation/styleProgrammation.css') }}">
+{% endblock %}
+
+{% block content %}
+{% set heure_debut_grille = 8 %}
+{% set nb_heures = 15 %}
+{% set hauteur_heure = 44 %}
+
+<section class="calendrier-3j-page">
+    <div class="calendrier-3j-header">
+        <h1>Programmation</h1>
+
+        {% if jours %}
+            <div class="calendrier-3j-nav">
+                {% if has_prev %}
+                    <a class="btn-nav-jours" href="{{ url_for('programmation', offset=offset - 1) }}">3 jours précédents</a>
+                {% endif %}
+                {% if has_next %}
+                    <a class="btn-nav-jours" href="{{ url_for('programmation', offset=offset + 1) }}">3 jours suivants</a>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+
+    {% if jours %}
+        <div class="grille-3j-wrapper" style="--nb-heures: {{ nb_heures }}; --hauteur-heure: {{ hauteur_heure }}px;">
+            <!-- En-tête : coin bouché + 3 jours -->
+            <div class="grille-3j-entete">
+                <div class="coin-heures"></div>
+                {% for jour in jours %}
+                    <div class="col-jour-titre">
+                        {{ jour.debut.strftime('%d/%m/%Y') if jour.debut else 'Jour ' ~ loop.index }}
+                    </div>
+                {% endfor %}
+            </div>
+
+            <!-- Corps horaire + colonnes des 3 jours -->
+            <div class="grille-3j-corps">
+                <div class="col-heures">
+                    {% for h in range(heure_debut_grille, heure_debut_grille + nb_heures) %}
+                        <div class="cell-heure" style="height: {{ hauteur_heure }}px;">
+                            {{ "%02d:00"|format(h) }}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="cols-jours" style="grid-template-columns: repeat({{ jours|length }}, minmax(0, 1fr));">
+                    {% for jour in jours %}
+                        <div class="col-jour">
+                            <!-- Lignes horizontales de fond -->
+                            {% for h in range(heure_debut_grille, heure_debut_grille + nb_heures) %}
+                                <div class="ligne-fond" style="top: {{ (h - heure_debut_grille) * hauteur_heure }}px; height: {{ hauteur_heure }}px;"></div>
+                            {% endfor %}
+
+                            <!-- Cartes d'événements positionnées sur la grille horaire -->
+                            {% for ev in evenements if ev.idJournee == jour.idJournee %}
+                                {% set h_parts = ev.heure_debut.split(':') %}
+                                {% set h_start = (h_parts[0]|int) + (h_parts[1]|int / 60.0) %}
+
+                                {% set d_parts = ev.duree_str.split(':') %}
+                                {% set h_dur = (d_parts[0]|int) + (d_parts[1]|int / 60.0) %}
+
+                                {% set top_px = ((h_start - heure_debut_grille) * hauteur_heure)|round(1) %}
+                                {% set height_px = ([h_dur * hauteur_heure, 30]|max)|round(1) %}
+
+                                <div class="bloc-activite {{ 'bloc-concert' if ev.type_event == 'concert' else 'bloc-activite-orange' }}"
+                                     style="top: {{ top_px }}px; height: {{ height_px }}px;"
+                                     title="{{ ev.nomE }} ({{ ev.heure_debut }} - {{ ev.heure_fin }})">
+                                    <span class="bloc-activite-titre">{{ ev.nomE }}</span>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <p>Aucune journée programmée pour le moment.</p>
+    {% endif %}
+</section>
+{% endblock %}
