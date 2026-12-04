@@ -12,7 +12,7 @@
 
     <div class="grille_evenements">
         {% for e in evenements %}
-        <a class="carte_evenement" href="#">
+        <a class="carte_evenement" href="{{ url_for('reservation', id_event=e.idEvent) }}">
             {% if e.estConcert %}
                 <span class="badge_evenement badge_concert">Concert</span>
             {% else %}
