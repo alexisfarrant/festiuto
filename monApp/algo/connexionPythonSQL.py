@@ -31,11 +31,13 @@ def ouvrir_connexion(user,passwd,host,database):
 
 connexion = ouvrir_connexion("o22506000","o22506000","servinfo-maria","DBo22506000")
 
+from .arbre_genres import Genre
+
 def listGenre(connexion):
     genres=[]
     result = connexion.execute(text("select idGenre, nomGenre from GENRE"))
     for(id,nom) in result:
-        genres.append(Genre(idGenre=id,nomGenre=nom))
+        genres.append(Genre(id=id,nom=nom,id_parent=0))
     return genres
 
 print(listGenre(connexion))

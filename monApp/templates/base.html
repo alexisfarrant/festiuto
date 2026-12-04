@@ -31,7 +31,7 @@
                                 <a class="nav-link {% block actifBilleterie %}{% endblock %}" href="{{ url_for("billetterie") }}">Billeterie</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link {% block actifGroupes %}{% endblock %}" href="#">Groupes</a>
+                                <a class="nav-link {% block actifGroupes %}{% endblock %}" href="{{ url_for("groupes") }}">Groupes</a>
                             </li>
                             {% if current_user.is_authenticated and current_user.typeUtilisateur == 'admin' %}
                             <li class="nav-item dropdown">
