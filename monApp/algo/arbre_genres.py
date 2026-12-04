@@ -1,4 +1,4 @@
-from monApp.algo.connexionPythonSQL import *
+from .connexionPythonSQL import ouvrir_connexion
 
 la_connexion = ouvrir_connexion("o22501394", "o22501394", "servinfo-maria", "DBo22501394")
 
