@@ -3,6 +3,12 @@ from ..app import db
 from .connexionPythonSQL import connexion
 
 def ajouteGroupeFavori(idPersonne: int, idGroupe: int):
+    """Ajoute à la table GROUPEFAVORI une relation entre une personne et un groupe
+
+    Args:
+        idPersonne (int): l'identifiant de connection de la personne
+        idGroupe (int): l'identifiant du groupe
+    """
     resultat = db.session.execute(text("SELECT identifiantPersonne FROM COMPTEAPPARTIENT WHERE identifiantConnexion=:idPersonne"), {"idPersonne": idPersonne})
     ligne = resultat.fetchone()
     if ligne is None:
@@ -16,6 +22,12 @@ def ajouteGroupeFavori(idPersonne: int, idGroupe: int):
 
 
 def supprimeGroupeFavori(idPersonne: int, idGroupe:int):
+    """Supprime de la table GROUPEFAVORI la relation en une personne et un groupe
+
+    Args:
+        idPersonne (int): l'identifiant de connection de la personne
+        idGroupe (int): l'identifiant du groupe
+    """
     resultat = db.session.execute(text("SELECT identifiantPersonne FROM COMPTEAPPARTIENT WHERE identifiantConnexion=:idPersonne"), {"idPersonne": idPersonne})
     ligne = resultat.fetchone()
     if ligne is None:
@@ -27,6 +39,14 @@ def supprimeGroupeFavori(idPersonne: int, idGroupe:int):
     connexion.close()
     
 def getFavorisBd(idPersonne: int):
+    """Récupère la liste des identifiants des groupes favoris d'une personne
+
+    Args:
+        idPersonne (int): l'identifiant de connection d'une personne
+
+    Returns:
+        list(int): la liste des identifiants des groupes favoris de la personne
+    """
     resultat = db.session.execute(text("SELECT identifiantPersonne FROM COMPTEAPPARTIENT WHERE identifiantConnexion=:idPersonne"), {"idPersonne": idPersonne})
     ligne = resultat.fetchone()
     if ligne is None:
@@ -41,6 +61,11 @@ def getFavorisBd(idPersonne: int):
     return idGroupesFavoris
 
 def getAllGroupes():
+    """Récupère les informations de tout les groupes présents dans la base de données
+
+    Returns:
+        list(dict(int,String)): une liste de dictionnaires regroupant toutes les informations sur les groupes de la base de données
+    """
     listeGroupes= []
     resultat = db.session.execute(
         text("SELECT idGroupe, descriptionGroupe, nomGroupe, urlPhoto FROM GROUPE")
