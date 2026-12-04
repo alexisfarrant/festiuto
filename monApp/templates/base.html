@@ -25,19 +25,13 @@
                                 <a class="nav-link {% block actifAccueil %}{% endblock %}" aria-current="page" href="{{ url_for("index") }}">Accueil</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link {% block actifProgammation %}{% endblock %}" href="#">Programmation</a>
-                            </li>
-                            <li class="nav-item">
                                 <a class="nav-link {% block actifProgammation %}{% endblock %}" href="{{ url_for("programmation") }}">Programmation</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link {% block actifBilleterie %}{% endblock %}" href="{{ url_for("billetterie") }}">Billeterie</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link {% block actifArtistes %}{% endblock %}" href="{{ url_for("groupes") }}">Groupes</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link {% block actifGroupes %}{% endblock %}" href="#">Groupes</a>
+                                <a class="nav-link {% block actifGroupes %}{% endblock %}" href="{{ url_for("groupes") }}">Groupes</a>
                             </li>
                             {% if current_user.is_authenticated and current_user.typeUtilisateur == 'admin' %}
                             <li class="nav-item dropdown">

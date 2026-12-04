@@ -1,6 +1,5 @@
 from sqlalchemy import text
 from ..app import db
-from .connexionPythonSQL import connexion
 
 def ajouteGroupeFavori(idPersonne: int, idGroupe: int):
     """Ajoute à la table GROUPEFAVORI une relation entre une personne et un groupe

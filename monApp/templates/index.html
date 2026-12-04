@@ -34,12 +34,12 @@
                 {% endif %}
             </div>
         </div>
-        <a href="#" class="btn_programmation">Voir la programmation</a>
+        <a href="{{ url_for("programmation") }}" class="btn_programmation">Voir la programmation</a>
         <div class="carte_edition">
             <img src="{{ url_for('static', filename='img/concert.jpg')}}">
             <p class="nb_groupes">{{ nb_groupes }} Groupes annoncés</p>
         </div>
-        <a href="#" class="btn_groupes">Voir les groupes présents</a>
+        <a href="{{ url_for("groupes") }}" class="btn_groupes">Voir les groupes présents</a>
         <div class="section_billets">
             {% for b in billets %}
                 <div class="carte_edition">
@@ -52,7 +52,7 @@
 
                     {% if b.nbDispo > 0 %}
                         <p class="dispo_billet">{{ b.nbDispo }} billet{{ 's' if b.nbDispo > 1 else '' }} disponible{{ 's' if b.nbDispo > 1 else '' }}</p>
-                        <a href="#" class="btn_reserver_billets">Réserver</a>
+                        <a href="{{ url_for("billetterie") }}" class="btn_reserver_billets">Réserver</a>
                     {% else %}
                         <p class="dispo_billet complet">Complet</p>
                     {% endif %}
