@@ -1,12 +1,15 @@
 from .app import app, db
 from .models import Connexion
-from .forms import LoginForm, RegisterForm, VilleForm, FestivalForm, JourneeForm, LieuForm, SupprimerForm, RoleForm, SupprUtilisateurForm
+from sqlalchemy.exc import IntegrityError, DBAPIError
+from .forms import LoginForm, RegisterForm, VilleForm, FestivalForm, JourneeForm, LieuForm, SupprimerForm, RoleForm, SupprUtilisateurForm, ReservationForm
 from flask import render_template, redirect, url_for, request, abort, flash
 from flask_login import login_user, logout_user, login_required, current_user
 from werkzeug.security import generate_password_hash
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 from .supression import supprimer_festival
+import uuid
+from sqlalchemy.exc import IntegrityError, DBAPIError
 
 @app.route('/')
 def index():
@@ -426,3 +429,149 @@ def admin_utilisateur():
     """)).mappings().all()
 
     return render_template("adminUtilisateur.html",utilisateurs=utilisateurs,form_role=form_role,form_suppr=form_suppr)
+
+#test
+
+def get_id_client():
+    if not current_user.is_authenticated: #on vérifie que le client est connecté 
+        return None
+    return db.session.execute(text("""
+        SELECT cl.idPersonne
+        FROM COMPTEAPPARTIENT ca
+        JOIN CLIENT cl ON cl.idPersonne = ca.identifiantPersonne
+        WHERE ca.identifiantConnexion = :l
+    """), {"l": current_user.identifiant}).scalar()
+
+
+def creer_billet(id_client, nom_type, prix):
+    """sert à créer un billet
+
+    Args:
+        id_client (int): identifiant du client (unique)
+        nom_type (str): le nom du client
+        prix (float): le prix du client
+
+    Returns:
+        _type_: _description_
+    """    
+    id_type = db.session.execute(
+        text("SELECT idTypeBillet FROM TYPEBILLET WHERE nomType = :n"), {"n": nom_type}
+    ).scalar()
+    res = db.session.execute(
+        text("INSERT INTO BILLET (prixBillet, idTypeBillet, UUID) VALUES (:p, :t, :u)"),
+        {"p": prix, "t": id_type, "u": str(uuid.uuid4())}
+    )
+    num_billet = res.lastrowid
+    db.session.execute(
+        text("INSERT INTO RESERVATION (numBillet, idPersonne) VALUES (:b, :c)"),
+        {"b": num_billet, "c": id_client}
+    )
+    return num_billet
+
+
+@app.route("/billetterie/evenement/<int:id_event>/", methods=["GET", "POST"])
+def reservation(id_event):
+    evenement = db.session.execute(text("""
+        SELECT e.idEvent, e.nomE, e.estGratuit, e.nbPersonneMax, l.capacite, l.adresse,
+               TIME_FORMAT(e.heureE, '%H:%i') AS heure,
+               TIME_FORMAT(ADDTIME(e.heureE, e.duree), '%H:%i') AS heureFin,
+               EXISTS (SELECT 1 FROM CONCERT c WHERE c.idEvent = e.idEvent) AS estConcert
+        FROM EVENEMENT e
+        JOIN LIEUX l ON l.idLieu = e.idLieu
+        WHERE e.idEvent = :id
+    """), {"id": id_event}).mappings().first()
+    if evenement is None:
+        abort(404)
+
+    journees = db.session.execute(text("""
+        SELECT j.idJournee, j.debut, ep.idFest
+        FROM SEDEROULE s
+        JOIN JOURNEE j ON j.idJournee = s.idJournee
+        JOIN ESTPROGRAMMEE ep ON ep.idJournee = j.idJournee
+        WHERE s.idEvent = :id
+        ORDER BY j.debut
+    """), {"id": id_event}).mappings().all()
+
+    groupes = ", ".join(r[0] for r in db.session.execute(text(
+        "SELECT nomGroupe FROM GROUPE NATURAL JOIN PARTICIPE WHERE idEvent = :id"
+    ), {"id": id_event}))
+
+    prix = {r[0]: r[1] for r in db.session.execute(
+        text("SELECT nomType, defautPrix FROM TYPEBILLET"))}
+
+    # gratuit + jauge inférieure à la capacité du lieu => pré-inscription
+    preinscription_requise = bool(evenement["estGratuit"]) and evenement["nbPersonneMax"] < evenement["capacite"]
+
+    if evenement["estGratuit"]:
+        pris = db.session.execute(text("SELECT COUNT(*) FROM PREINSCRIPTION WHERE idEvent = :id"), {"id": id_event}).scalar()
+    else:
+        pris = db.session.execute(text("SELECT COUNT(*) FROM ACCES_EVENT WHERE idEvent = :id"), {"id": id_event}).scalar()
+    places_restantes = evenement["nbPersonneMax"] - pris
+
+    id_client = get_id_client()
+    deja_preinscrit = False
+    if id_client is not None:
+        deja_preinscrit = db.session.execute(
+            text("SELECT 1 FROM PREINSCRIPTION WHERE idEvent = :e AND idPersonne = :p"),
+            {"e": id_event, "p": id_client}).first() is not None
+
+    form = ReservationForm()
+    if form.validate_on_submit():
+        if not current_user.is_authenticated:
+            return redirect(url_for("login", next=request.path))
+        if id_client is None:
+            flash("Seuls les comptes clients peuvent réserver.", "danger")
+            return redirect(url_for("reservation", id_event=id_event))
+
+        choix = request.form.get("choix", "")
+        try:
+            if choix == "preinscription" and preinscription_requise:
+                if deja_preinscrit:
+                    flash("Vous êtes déjà pré-inscrit.", "warning")
+                    return redirect(url_for("reservation", id_event=id_event))
+                db.session.execute(
+                    text("INSERT INTO PREINSCRIPTION (idEvent, idPersonne) VALUES (:e, :p)"),
+                    {"e": id_event, "p": id_client})
+                message = "Pré-inscription enregistrée."
+
+            elif choix == "evenement" and not evenement["estGratuit"]:
+                if places_restantes <= 0:
+                    flash("Cet événement est complet.", "danger")
+                    return redirect(url_for("reservation", id_event=id_event))
+                num = creer_billet(id_client, "evenement", prix["evenement"])
+                db.session.execute(
+                    text("INSERT INTO ACCES_EVENT (idEvent, numBillet) VALUES (:e, :b)"),
+                    {"e": id_event, "b": num})
+                message = "Billet événement réservé."
+
+            elif choix.startswith("journee-"):
+                reste = choix.split("-")[1]
+                if not reste.isdigit() or int(reste) not in [j["idJournee"] for j in journees]:
+                    abort(400)
+                num = creer_billet(id_client, "journee", prix["journee"])
+                db.session.execute(
+                    text("INSERT INTO ACCES_JOUR (idJournee, numBillet) VALUES (:j, :b)"),
+                    {"j": int(reste), "b": num})
+                message = "Billet journée réservé."
+
+            elif choix == "festival":
+                num = creer_billet(id_client, "festival", prix["festival"])
+                db.session.execute(
+                    text("INSERT INTO ACCES_FEST (idFest, numBillet) VALUES (:f, :b)"),
+                    {"f": journees[0]["idFest"], "b": num})
+                message = "Pass festival réservé."
+
+            else:
+                abort(400)
+
+            db.session.commit()
+            flash(message, "success")
+        except DBAPIError as erreur:
+            db.session.rollback()
+            flash("Réservation impossible : " + str(erreur.orig.args[-1]), "danger")
+        return redirect(url_for("reservation", id_event=id_event))
+
+    return render_template("reservation.html", evenement=evenement, journees=journees,
+                           groupes=groupes, prix=prix, preinscription_requise=preinscription_requise,
+                           places_restantes=places_restantes, deja_preinscrit=deja_preinscrit,
+                           id_client=id_client, form=form)
