@@ -7,6 +7,8 @@ Premièrement vous avez besoin de télécharger l’archive du projet disponible
 
 Remarque: Vous avez besoin d’être connecté au réseau internet de l’IUT afin d'accéder à la base de donnée déjà créé, sinon un fichier de création et d’insertion SQL sont disponible dans le dossier bd/ sous static/ , veuillez ensuite adapter la ligne 
 
+Note: pour transformer votre compte utilisateur en compte admin faites : UPDATE CONNEXION SET typeUtilisateur="admin" WHERE identifiant=<votreIdentifiant>;
+
 
 ## Commandes flask
 
